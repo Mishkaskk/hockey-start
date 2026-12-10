@@ -17,6 +17,10 @@
     const context = canvas.getContext("2d");
     if (!context) return;
 
+    const styles = getComputedStyle(canvas);
+    const color = name => styles.getPropertyValue(name).trim();
+    const axisColor = color("--chart-grid");
+    const textColor = color("--chart-text");
     const ratio = window.devicePixelRatio || 1;
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
@@ -52,7 +56,7 @@
 
     context.lineWidth = 1;
     for (let level = 1; level <= 5; level += 1) {
-      polygon(angles.map(() => radius * level / 5), "#c9dcea");
+      polygon(angles.map(() => radius * level / 5), axisColor);
     }
     context.font = "600 12px system-ui, sans-serif";
     context.textBaseline = "middle";
@@ -61,24 +65,24 @@
       context.beginPath();
       context.moveTo(centerX, centerY);
       context.lineTo(x, y);
-      context.strokeStyle = "#c9dcea";
+      context.strokeStyle = axisColor;
       context.stroke();
 
       const text = data.skills[index][1];
       const textWidth = context.measureText(text).width;
       const [labelX, labelY] = point(index, radius + 12);
       const shift = Math.cos(angle) > .3 ? 0 : Math.cos(angle) < -.3 ? textWidth : textWidth / 2;
-      context.fillStyle = "#102744";
+      context.fillStyle = textColor;
       context.fillText(text, Math.max(2, Math.min(width - textWidth - 2, labelX - shift)), labelY);
     });
 
     context.lineWidth = 2;
     if (benchmark) {
       context.setLineDash([5, 3]);
-      polygon(benchmark.map(value => value * radius / 10), "#aa2b29", "#aa2b2914");
+      polygon(benchmark.map(value => value * radius / 10), color("--chart-reference"), color("--chart-reference-fill"));
       context.setLineDash([]);
     }
-    polygon(values.map(value => value * radius / 10), "#195db2", "#195db22c");
+    polygon(values.map(value => value * radius / 10), color("--chart-value"), color("--chart-value-fill"));
   }
 
   function buildSliders() {
@@ -250,6 +254,7 @@
         byId("history-status").focus();
       });
       window.addEventListener("resize", draw);
+      window.addEventListener("hk:themechange", draw);
       if (typeof ResizeObserver === "function") {
         new ResizeObserver(draw).observe(byId("profile-radar").parentElement);
       }

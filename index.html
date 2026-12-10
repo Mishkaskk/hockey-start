@@ -3,7 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#102744">
+  <script src="js/storage.js"></script>
+  <script>
+    (function () {
+      var saved = window.HK.storage.get("theme");
+      document.documentElement.dataset.theme = saved === "light" || saved === "dark"
+        ? saved
+        : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    }());
+  </script>
   <title>Хоккейный старт</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -22,6 +32,14 @@
         <a href="#/gear">Экипировка</a>
         <a href="#/training">Тренировки</a>
         <a href="#/about">О проекте</a>
+        <label class="theme-control">
+          <span aria-hidden="true">◐</span>
+          <select id="theme-choice" aria-label="Тема оформления">
+            <option value="auto">Авто (как на устройстве)</option>
+            <option value="light">Светлая</option>
+            <option value="dark">Тёмная</option>
+          </select>
+        </label>
       </nav>
     </div>
   </header>
@@ -86,19 +104,19 @@
               <svg viewBox="0 0 360 170" role="img" aria-labelledby="rink-title rink-description">
                 <title id="rink-title">Хоккейная площадка и позиции</title>
                 <desc id="rink-description">Слева зона защиты с вратарём и двумя защитниками, в центре средняя зона, справа зона атаки с тремя нападающими. Синие линии разделяют зоны.</desc>
-                <rect x="4" y="6" width="352" height="158" rx="34" fill="#eef7ff" stroke="#435b73" stroke-width="2"/>
-                <path d="M119 7v156m122-156v156" stroke="#195db2" stroke-width="3"/>
-                <path d="M180 7v156" stroke="#aa2b29" stroke-width="2"/>
-                <circle cx="180" cy="91" r="20" fill="none" stroke="#aa2b29"/>
-                <path d="M15 72h12v38H15m330-38h-12v38h12" fill="none" stroke="#aa2b29" stroke-width="2"/>
-                <g fill="#102744" text-anchor="middle" font-size="13" font-weight="650">
+                <rect x="4" y="6" width="352" height="158" rx="34" class="rink-plan-board" stroke-width="2"/>
+                <path d="M119 7v156m122-156v156" class="rink-plan-blue" stroke-width="3"/>
+                <path d="M180 7v156" class="rink-plan-red" stroke-width="2"/>
+                <circle cx="180" cy="91" r="20" fill="none" class="rink-plan-red"/>
+                <path d="M15 72h12v38H15m330-38h-12v38h12" fill="none" class="rink-plan-red" stroke-width="2"/>
+                <g class="rink-plan-zone" text-anchor="middle" font-size="13" font-weight="650">
                   <text x="65" y="31">Защита</text><text x="180" y="31">Средняя зона</text><text x="294" y="31">Атака</text>
                 </g>
-                <g fill="#102744">
+                <g class="rink-plan-marker">
                   <circle cx="44" cy="91" r="10"/><circle cx="89" cy="65" r="10"/><circle cx="89" cy="116" r="10"/>
                   <circle cx="278" cy="65" r="10"/><circle cx="306" cy="91" r="10"/><circle cx="278" cy="116" r="10"/>
                 </g>
-                <g fill="#fff" text-anchor="middle" font-size="12">
+                <g class="rink-plan-letter" text-anchor="middle" font-size="12">
                   <text x="44" y="95">В</text><text x="89" y="69">З</text><text x="89" y="120">З</text>
                   <text x="278" y="69">Н</text><text x="306" y="95">Н</text><text x="278" y="120">Н</text>
                 </g>
@@ -479,6 +497,7 @@
   <script src="data/kb.js"></script>
   <script src="js/core.js"></script>
   <script src="js/nav.js"></script>
+  <script src="js/theme.js"></script>
   <script src="js/basics.js"></script>
   <script src="js/quiz.js"></script>
   <script src="js/profile.js"></script>

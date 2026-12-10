@@ -33,6 +33,8 @@
   document.getElementById("project-city").textContent = config.city || config.unset;
   document.getElementById("checked-date").textContent = config.checkedDate || config.unchecked;
 
+  HK.storage.showNotice();
+  HK.theme.start();
   const closeMenu = HK.nav.start();
   HK.basics.start();
   const showProfile = HK.profile.start();

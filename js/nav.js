@@ -7,7 +7,7 @@
     start() {
       const button = document.querySelector(".menu-button");
       const nav = document.getElementById("site-nav");
-      const desktop = window.matchMedia("(min-width: 62rem)");
+      const desktop = window.matchMedia("(min-width: 72rem)");
 
       function toggle(open) {
         button.setAttribute("aria-expanded", String(open));
