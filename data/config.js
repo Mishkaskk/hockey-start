@@ -24,6 +24,9 @@
     seasonMonths: 10,
     // Ориентир автора, не научная норма.
     budgetThresholds: [5, 15],
-    pricesCheckedDate: ""
+    lastPricesCheck: "2026-12-10",
+    priceSources: ["Forma Hockey"],
+    // Ориентир автора, проверить по объявлениям.
+    usedPriceFactors: [0.4, 0.6]
   };
 }());

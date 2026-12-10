@@ -43,7 +43,7 @@
     const costs = prices.recurring;
     const rate = (key, fallback) => state[key] == null ? fallback : [state[key], state[key]];
     const selected = HK.gear.kit(state.role, state.mode);
-    const gearPrice = id => prices[id][HK.gear.priceCondition(id, state.mode, mixed[id]?.condition)];
+    const gearPrice = id => HK.gear.priceRange(id, HK.gear.priceCondition(id, state.mode, mixed[id]?.condition));
     const start = selected.map(({ id }) => gearPrice(id)).reduce(add, [0, 0]);
     const seasonWeeks = months * 4;
     const sessions = state.practices * seasonWeeks;
@@ -240,8 +240,10 @@
       Object.entries({ "cost-home-title": data.homeTitle, "cost-home-text": data.homeText,
         "cost-home-step-title": data.homeStep[0], "cost-home-step-text": data.homeStep[1],
         "cost-gear-notice": data.gearNotice, "cost-gear-total": data.gearTotal, "cost-about": data.about,
-        "cost-checked": data.checked + " · " + (config.pricesCheckedDate || data.unchecked)
+        "cost-checked": data.priceSources + " " + config.priceSources.join(", ") + " (" + config.lastPricesCheck + "). " + data.priceCaution + " " + data.priceCoverage
       }).forEach(([id, text]) => { byId(id).textContent = text; });
+      const coverage = data.priceDate + " · " + config.lastPricesCheck + ". " + data.priceCoverage;
+      byId("gear-price-coverage").textContent = coverage;
       sectionLink(byId("cost-basics-link"), "#/cost", data.basicsLink);
       const page = byId("cost-content");
       const intro = element("article", undefined, page);
@@ -271,6 +273,7 @@
       });
       const examples = element("div", undefined, blocks[2]);
       examples.className = "exercise-grid cost-examples";
+      element("p", coverage, blocks[1]);
       const show = calculator(blocks[1], examples);
       [[blocks[3], data.saveTips], [blocks[5], data.limited]].forEach(([block, items]) => {
         const list = element("ul", undefined, block);

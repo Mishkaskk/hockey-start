@@ -23,12 +23,20 @@
   }
 
   function priceCondition(id, mode, choice) {
-    return prices[id].used && (mode === "used" || (mode === "mixed" && choice === "used")) ? "used" : "new";
+    return prices[id].allowUsed && (mode === "used" || (mode === "mixed" && choice === "used")) ? "used" : "new";
+  }
+
+  function priceRange(id, condition) {
+    const { min, max } = prices[id];
+    if (condition !== "used") return [min, max];
+    const [low, high] = HK.data.config.usedPriceFactors;
+    return [Math.round(min * low), Math.round(max * high)];
   }
 
   HK.gear = {
     kit,
     priceCondition,
+    priceRange,
     start() {
       const storageKey = "gearBudget";
       const saved = HK.storage.get(storageKey) || {};
@@ -56,7 +64,7 @@
         for (const [id, control] of controls) {
           if (!control.plan) continue;
           const state = preference(id);
-          const range = prices[id][condition(id)];
+          const range = priceRange(id, condition(id));
           control.plan.price.textContent = formatRange(range);
           if (!state.bought) {
             remaining[0] += range[0];
@@ -118,8 +126,10 @@
         const entry = prices[item.id];
         const priceInfo = element("div", undefined, body);
         priceInfo.className = "gear-price-info";
-        element("p", data.conditions.new + " · " + formatRange(entry.new), priceInfo);
-        element("p", entry.used ? data.conditions.used + " · " + formatRange(entry.used) : data.noUsed, priceInfo);
+        element("p", data.conditions.new + " · " + formatRange(priceRange(item.id, "new")), priceInfo);
+        if (entry.typical !== null) element("p", data.typicalPrice + " · " + formatRubles(entry.typical), priceInfo);
+        element("p", entry.allowUsed ? data.usedEstimate + " · " + formatRange(priceRange(item.id, "used")) : data.noUsed, priceInfo);
+        element("p", entry.note, priceInfo).className = "privacy";
         element("p", HK.data.config.priceNote, priceInfo).className = "privacy";
         element("h3", "Уход и замена", body);
         element("p", item.care, body);
@@ -132,7 +142,7 @@
         const offer = element("td", undefined, row);
         const entry = prices[item.id];
         const state = preference(item.id);
-        if (mode.value === "mixed" && entry.used) {
+        if (mode.value === "mixed" && entry.allowUsed) {
           const label = element("label", "Состояние", offer);
           label.className = "stack-label";
           const select = element("select", undefined, label);
@@ -199,14 +209,6 @@
       byId("gear-condition-note").textContent = data.conditionNotice;
       byId("gear-first-note").textContent = data.firstNote;
       byId("gear-paid-note").textContent = data.paidHint;
-      data.brands.forEach(([name, description, url]) => {
-        const card = element("article", undefined, byId("gear-brands"));
-        card.className = "directory-card form-stack";
-        element("h3", name, card);
-        element("p", description, card);
-        HK.sourceLink("Открыть каталог ↗", url, card)
-          .setAttribute("aria-label", "Каталог " + name + " (новая вкладка)");
-      });
       addList(byId("gear-shopping"), data.shopping);
       addList(byId("gear-mistakes"), data.mistakes);
       [role, mode].forEach(select => select.addEventListener("change", () => {
