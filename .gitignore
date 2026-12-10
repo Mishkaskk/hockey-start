@@ -1,0 +1,17 @@
+# Локальные настройки, журналы и результаты проверок
+.env
+.env.*
+*.log
+*.tmp
+.netlify/
+.vscode/
+.idea/
+node_modules/
+coverage/
+playwright-report/
+test-results/
+
+# Служебные файлы ОС
+.DS_Store
+Thumbs.db
+Desktop.ini
