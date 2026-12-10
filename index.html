@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102744">
+  <title>Хоккейный старт</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#/home"><span class="brand-icon" aria-hidden="true">🏒</span><span data-site-name>Хоккейный старт</span></a>
+      <button class="menu-button" type="button" aria-controls="site-nav" aria-expanded="false">Меню <span aria-hidden="true">☰</span></button>
+      <nav id="site-nav" aria-label="Основное меню">
+        <a href="#/home">Главная</a>
+        <a href="#/basics">Азы хоккея</a>
+        <a href="#/quiz">Тест</a>
+        <a href="#/profile">Профиль</a>
+        <a href="#/choose">Выбор секции</a>
+        <a href="#/gear">Экипировка</a>
+        <a href="#/training">Тренировки</a>
+        <a href="#/about">О проекте</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="notice wrap" role="status" id="storage-notice"></div>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <section data-route="home" aria-labelledby="home-title">
+      <div class="hero">
+        <div class="hero-copy">
+          <h1 id="home-title" tabindex="-1" data-site-name>Хоккейный старт</h1>
+          <p>Первые шаги на льду для детей от 6 до 14 лет и их родителей. Разберитесь в правилах, найдите подходящую секцию и подготовьтесь к первой тренировке.</p>
+          <div class="actions">
+            <a class="primary" href="#/basics">Я совсем новичок, с чего начать?</a>
+            <a class="hero-link" href="#/choose">Найти секцию <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="rink">
+          <span class="rink-line rink-left"></span><span class="rink-line rink-center"></span><span class="rink-line rink-right"></span>
+          <span class="rink-circle"></span><span class="puck"></span>
+        </div><span class="hockey-sticker">🏒</span><span class="ice-sticker">❄</span>
+        </div>
+      </div>
+
+      <div class="home-block" id="home-progress" hidden>
+        <h2>Ваш прогресс</h2>
+        <p id="progress-position" hidden></p>
+        <p id="progress-steps" hidden></p>
+      </div>
+
+      <div class="home-block">
+        <h2>Что хотите узнать?</h2>
+        <div class="cards">
+          <a class="card" href="#/basics"><span class="card-icon" aria-hidden="true">🏒</span><h3>Азы хоккея</h3><p>Правила игры и первые шаги на льду.</p><span class="arrow" aria-hidden="true">→</span></a>
+          <a class="card" href="#/choose"><span class="card-icon" aria-hidden="true">📍</span><h3>Выбор секции</h3><p>Как найти группу и о чём спросить тренера.</p><span class="arrow" aria-hidden="true">→</span></a>
+          <a class="card" href="#/gear"><span class="card-icon" aria-hidden="true">⛸️</span><h3>Экипировка</h3><p>Что пригодится на первых занятиях.</p><span class="arrow" aria-hidden="true">→</span></a>
+          <a class="card" href="#/quiz"><span class="card-icon" aria-hidden="true">🥅</span><h3>Тест на позицию</h3><p>Какая роль на льду вам ближе?</p><span class="arrow" aria-hidden="true">→</span></a>
+          <a class="card" href="#/training"><span class="card-icon" aria-hidden="true">⏱️</span><h3>Тренировки</h3><p>Из чего состоит занятие в хоккейной группе.</p><span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <div class="home-block">
+        <h2>С чего начать</h2>
+        <ol class="steps">
+          <li><div><h3>Обсудите цель</h3><p>Спросите ребёнка, что ему интересно: научиться кататься, играть с друзьями или попробовать себя в команде.</p></div></li>
+          <li><div><h3>Найдите группу новичков</h3><p>Спросите тренера о пробном занятии, расписании и прокате. Уточняйте в вашей спортшколе.</p></div></li>
+          <li><div><h3>Подготовьтесь к первому льду</h3><p>Обсудите допуск с врачом и узнайте у тренера, какую экипировку взять на занятие.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="inner-page learning" data-route="basics" aria-labelledby="basics-title" hidden>
+      <h1 id="basics-title" tabindex="-1">Азы хоккея</h1>
+      <p class="intro">Разберитесь в игре, сравните секции и отметьте первые шаги.</p>
+      <div class="accordion">
+        <details class="panel" open>
+          <summary>Что такое хоккей</summary>
+          <div class="detail-body">
+            <div id="basics-rules"></div>
+            <dl class="rule-list" id="basics-key-terms"></dl>
+            <figure class="rink-plan">
+              <svg viewBox="0 0 360 170" role="img" aria-labelledby="rink-title rink-description">
+                <title id="rink-title">Хоккейная площадка и позиции</title>
+                <desc id="rink-description">Слева зона защиты с вратарём и двумя защитниками, в центре средняя зона, справа зона атаки с тремя нападающими. Синие линии разделяют зоны.</desc>
+                <rect x="4" y="6" width="352" height="158" rx="34" fill="#eef7ff" stroke="#435b73" stroke-width="2"/>
+                <path d="M119 7v156m122-156v156" stroke="#195db2" stroke-width="3"/>
+                <path d="M180 7v156" stroke="#aa2b29" stroke-width="2"/>
+                <circle cx="180" cy="91" r="20" fill="none" stroke="#aa2b29"/>
+                <path d="M15 72h12v38H15m330-38h-12v38h12" fill="none" stroke="#aa2b29" stroke-width="2"/>
+                <g fill="#102744" text-anchor="middle" font-size="13" font-weight="650">
+                  <text x="65" y="31">Защита</text><text x="180" y="31">Средняя зона</text><text x="294" y="31">Атака</text>
+                </g>
+                <g fill="#102744">
+                  <circle cx="44" cy="91" r="10"/><circle cx="89" cy="65" r="10"/><circle cx="89" cy="116" r="10"/>
+                  <circle cx="278" cy="65" r="10"/><circle cx="306" cy="91" r="10"/><circle cx="278" cy="116" r="10"/>
+                </g>
+                <g fill="#fff" text-anchor="middle" font-size="12">
+                  <text x="44" y="95">В</text><text x="89" y="69">З</text><text x="89" y="120">З</text>
+                  <text x="278" y="69">Н</text><text x="306" y="95">Н</text><text x="278" y="120">Н</text>
+                </g>
+              </svg>
+              <figcaption>В — вратарь, З — защитники, Н — нападающие. Во время игры они перемещаются по площадке.</figcaption>
+            </figure>
+          </div>
+        </details>
+        <details class="panel">
+          <summary>Когда начинать</summary>
+          <div class="detail-body">
+            <p id="basics-readiness"></p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Возраст и ожидания"><table>
+              <thead><tr><th scope="col">Возраст</th><th scope="col">Чего ожидать</th></tr></thead><tbody id="basics-ages"></tbody>
+            </table></div>
+            <p>Уточняйте в вашей спортшколе.</p>
+          </div>
+        </details>
+        <details class="panel">
+          <summary>Бюджетная или коммерческая секция</summary>
+          <div class="detail-body">
+            <p>ДЮСШ — детско-юношеская спортивная школа, СШОР — спортивная школа олимпийского резерва. Уточняйте в вашей спортшколе.</p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Сравнение секций"><table class="comparison-table">
+              <thead><tr><th scope="col">Критерий</th><th scope="col">Бюджетная</th><th scope="col">Коммерческая</th></tr></thead><tbody id="basics-comparison"></tbody>
+            </table></div>
+            <div class="split">
+              <div><h3>Как попасть в бюджетную секцию</h3><ol id="basics-budget"></ol></div>
+              <div><h3>Как попасть в коммерческую секцию</h3><ol id="basics-private"></ol></div>
+            </div>
+            <p>Уточняйте в вашей спортшколе.</p>
+            <h3>Что выбрать вам</h3>
+            <form id="basics-survey" class="form-stack">
+              <div id="basics-survey-questions" class="split"></div>
+              <button class="primary" type="submit">Получить рекомендацию</button>
+              <p id="basics-advice" role="status"></p>
+            </form>
+          </div>
+        </details>
+        <details class="panel">
+          <summary>Путь новичка за 6 шагов</summary>
+          <div class="detail-body form-stack">
+            <div id="basics-steps"></div>
+            <div class="progress-group">
+              <progress id="steps-progress" max="6" value="0" aria-label="Выполненные шаги"></progress>
+              <span id="steps-count" role="status"></span>
+            </div>
+            <div class="steps-next" id="steps-next" aria-live="polite">
+              <p id="steps-next-text"></p>
+              <a class="secondary step-link" id="steps-next-link" hidden></a>
+            </div>
+            <button type="button" class="secondary" id="steps-reset">Сбросить отметки</button>
+          </div>
+        </details>
+        <details class="panel">
+          <summary>Словарик новичка</summary>
+          <div class="detail-body form-stack">
+            <label for="terms-search">Поиск по словарю</label>
+            <input id="terms-search" type="search" placeholder="Например, пас">
+            <p id="terms-empty" role="status" hidden>Термины не найдены. Попробуйте другое слово.</p>
+            <dl class="terms-grid" id="terms-list"></dl>
+          </div>
+        </details>
+      </div>
+    </section>
+    <section class="inner-page learning" data-route="quiz" aria-labelledby="quiz-title" hidden>
+      <h1 id="quiz-title" tabindex="-1">Тест на позицию</h1>
+      <p class="intro">Выбирайте то, что вам ближе. Отвечать можно вместе с родителем.</p>
+      <div class="panel quiz-panel">
+        <form id="quiz-form" class="form-stack">
+          <div class="progress-group">
+            <progress id="quiz-progress" value="1" max="12" aria-label="Номер вопроса"></progress>
+            <span id="quiz-counter"></span>
+          </div>
+          <fieldset id="quiz-question" aria-labelledby="quiz-prompt">
+            <legend id="quiz-prompt" tabindex="-1"></legend>
+            <div id="quiz-options" class="form-stack"></div>
+          </fieldset>
+          <div class="actions">
+            <button class="secondary" type="button" id="quiz-back">Назад</button>
+            <button class="primary" type="submit" id="quiz-next">Далее</button>
+          </div>
+        </form>
+        <div id="quiz-result" class="form-stack" hidden>
+          <h2 id="quiz-result-title" tabindex="-1"></h2>
+          <div id="quiz-score" class="form-stack"></div>
+          <p id="quiz-guidance"></p>
+          <div class="actions">
+            <button class="secondary" type="button" id="quiz-restart">Пройти заново</button>
+            <a class="primary" href="#/profile" id="quiz-profile">Перейти в профиль</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="inner-page learning" data-route="profile" aria-labelledby="profile-title" hidden>
+      <h1 id="profile-title" tabindex="-1">Профиль игрока</h1>
+      <p class="intro">Оцените свои навыки от 1 до 10 и посмотрите, что стоит потренировать.</p>
+      <div class="profile-grid">
+        <form class="panel form-stack" id="profile-form">
+          <div class="form-fields">
+            <label>Имя (необязательно)<input name="name" maxlength="60" autocomplete="given-name"></label>
+            <label>Возраст<input name="age" type="number" min="5" max="16" required></label>
+            <label>Желаемая позиция<select name="position" required><option value="">Выберите позицию</option></select></label>
+          </div>
+          <div id="profile-sliders" class="form-stack"></div>
+          <button type="submit" class="primary">Обновить характеристики</button>
+          <p class="privacy">Сайт ничего не отправляет в интернет, данные хранятся только в вашем браузере.</p>
+          <p id="profile-status" role="status"></p>
+        </form>
+        <article class="panel radar-panel">
+          <h2>Диаграмма навыков</h2>
+          <canvas id="profile-radar" role="img" aria-label="Радар навыков. Значения приведены в таблице" aria-describedby="radar-legend"></canvas>
+          <p class="radar-legend" id="radar-legend"><span>Ваш профиль</span><span>Ориентир позиции</span></p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Значения навыков">
+            <table><thead><tr><th scope="col">Навык</th><th scope="col">Ваш балл</th><th scope="col">Ориентир</th></tr></thead><tbody id="profile-values"></tbody></table>
+          </div>
+        </article>
+      </div>
+      <article class="panel home-block">
+        <h2>Что прокачать</h2>
+        <div id="profile-advice" class="detail-body"></div>
+      </article>
+      <article class="panel home-block">
+        <div class="actions history-heading">
+          <h2>История изменений</h2>
+          <button class="secondary" type="button" id="history-clear">Очистить историю</button>
+        </div>
+        <p id="history-status" role="status" tabindex="-1"></p>
+        <div id="profile-history" class="detail-body"></div>
+      </article>
+    </section>
+    <section class="inner-page learning" data-route="choose" aria-labelledby="choose-title" hidden>
+      <h1 id="choose-title" tabindex="-1">Выбор секции</h1>
+      <p class="intro">Сравните до трёх групп и запишите, что узнали на пробных занятиях.</p>
+      <div class="section-grid">
+        <article class="panel form-stack">
+          <h2>Мои секции</h2>
+          <p id="choose-empty"></p>
+          <div id="choose-list" class="section-list"></div>
+          <p id="choose-limit" hidden></p>
+          <form id="choose-form" class="form-stack">
+            <h3 id="choose-form-title">Добавить секцию</h3>
+            <div class="form-fields">
+              <label>Название<input name="sectionName" maxlength="80" required></label>
+              <label>Тип секции<select name="sectionType"></select></label>
+              <label>Стоимость в месяц, ₽ (необязательно)<input name="monthlyPrice" type="number" min="0" max="10000000" step="0.01" inputmode="decimal"></label>
+              <label>Заметки (необязательно)<textarea name="notes" rows="3" maxlength="600"></textarea></label>
+            </div>
+            <div class="actions">
+              <button class="primary" type="submit" id="choose-save">Добавить секцию</button>
+              <button class="secondary" type="button" id="choose-cancel" hidden>Отмена</button>
+            </div>
+          </form>
+          <p data-price-note></p>
+          <p id="choose-status" role="status" tabindex="-1"></p>
+        </article>
+        <article class="panel form-stack">
+          <h2>Чек-лист</h2>
+          <label class="stack-label">Какую секцию оцениваем<select id="choose-target"></select></label>
+          <div class="progress-group">
+            <progress id="choose-progress" max="100" value="0" aria-label="Оценка секции"></progress>
+            <span id="choose-score" role="status"></span>
+          </div>
+          <p>«Да» даёт 1 балл, «Частично» — половину, «Нет» — 0. Итог считается по проверенным пунктам. Смотрите также, сколько пунктов уже проверено.</p>
+          <label class="choice pending-choice"><input type="checkbox" id="choose-pending"> Только непроверенные</label>
+          <p id="choose-complete" role="status" hidden>Все критерии проверены. Снимите фильтр, чтобы просмотреть ответы.</p>
+          <div id="choose-checklist" class="form-stack"></div>
+        </article>
+      </div>
+      <article class="panel home-block form-stack directory" id="section-directory">
+        <h2>Каталог секций</h2>
+        <p>Подборка школ Москвы и Санкт-Петербурга из открытых источников. Уточняйте в вашей спортшколе наличие мест, возраст набора, документы и оплату.</p>
+        <div class="split">
+          <label class="stack-label">Город<select id="directory-city"><option value="">Все города</option></select></label>
+          <label class="stack-label">Тип<select id="directory-type"><option value="">Все типы</option></select></label>
+        </div>
+        <p id="directory-count" role="status"></p>
+        <div class="directory-grid" id="directory-list"></div>
+        <p>Ссылки на официальные страницы открываются в новой вкладке и требуют подключения к интернету.</p>
+      </article>
+      <article class="panel home-block form-stack" id="choose-comparison" hidden>
+        <h2>Сравнение секций</h2>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Таблица сравнения секций">
+          <table class="comparison-table choose-table"><thead id="choose-table-head"></thead><tbody id="choose-table-body"></tbody></table>
+        </div>
+        <p data-price-note></p>
+      </article>
+      <div class="split home-block">
+        <details class="panel help-panel">
+          <summary>Вопросы, которые стоит задать тренеру</summary>
+          <ol id="choose-questions"></ol>
+          <p>Уточняйте в вашей спортшколе.</p>
+        </details>
+        <details class="panel help-panel">
+          <summary>Красные флаги</summary>
+          <ul id="choose-flags"></ul>
+          <p>Если условия вызывают сомнения, обсудите их с руководителем секции до оплаты и выхода ребёнка на лёд.</p>
+        </details>
+      </div>
+    </section>
+    <section class="inner-page learning" data-route="gear" aria-labelledby="gear-title" hidden>
+      <h1 id="gear-title" tabindex="-1">Экипировка</h1>
+      <p class="intro">Составьте список покупок, проверьте посадку защиты и прикиньте расходы.</p>
+      <article class="panel form-stack">
+        <h2>Калькулятор бюджета</h2>
+        <div class="split">
+          <label class="stack-label">Для кого собираем<select id="gear-role">
+            <option value="player">Полевой игрок</option>
+            <option value="goalie">Вратарь</option>
+          </select></label>
+          <label class="stack-label">Режим расчёта<select id="gear-mode"></select></label>
+        </div>
+        <p id="gear-goalie-note" hidden></p>
+        <dl class="budget-totals" aria-live="polite">
+          <div><dt>Весь комплект</dt><dd id="gear-total"></dd></div>
+          <div><dt>Ещё не купили</dt><dd id="gear-remaining"></dd></div>
+          <div><dt>Уже потратили</dt><dd id="gear-spent"></dd></div>
+          <div id="gear-estimate-box" hidden><dt>Куплено без точной суммы</dt><dd id="gear-estimate"></dd></div>
+        </dl>
+        <p data-price-note></p>
+        <p id="gear-condition-note"></p>
+        <p id="gear-first-note"></p>
+        <p id="gear-paid-note"></p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Список покупок для расчёта">
+          <table class="gear-table">
+            <thead><tr><th scope="col">Предмет</th><th scope="col">Состояние и цена</th><th scope="col">Покупка и расходы</th></tr></thead>
+            <tbody id="gear-plan"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <div class="split home-block">
+        <article class="panel"><h2>Купить в первую очередь</h2><ul id="gear-first"></ul></article>
+        <article class="panel"><h2>Можно подождать</h2><ul id="gear-later"></ul><p id="gear-later-note"></p></article>
+      </div>
+
+      <div class="home-block">
+        <h2>Как подобрать экипировку</h2>
+        <div class="accordion" id="gear-cards"></div>
+      </div>
+
+      <article class="panel home-block form-stack">
+        <h2>Производители экипировки</h2>
+        <p>Сравнивайте модели по посадке, возрастной линейке и таблице размеров. Ссылки открывают официальные каталоги в новой вкладке.</p>
+        <div class="directory-grid" id="gear-brands"></div>
+      </article>
+
+      <div class="split home-block">
+        <details class="panel help-panel">
+          <summary>Где покупать и как не ошибиться</summary>
+          <ul id="gear-shopping"></ul>
+        </details>
+        <details class="panel help-panel">
+          <summary>Типичные ошибки родителей</summary>
+          <ul id="gear-mistakes"></ul>
+        </details>
+      </div>
+    </section>
+    <section class="inner-page learning" data-route="training" aria-labelledby="training-title" hidden>
+      <h1 id="training-title" tabindex="-1">Тренировки</h1>
+      <p class="intro">Как проходит занятие, что делают игроки и как поддержать ребёнка на первых тренировках.</p>
+
+      <article class="panel">
+        <h2>Как проходит занятие</h2>
+        <p>Это пример. Длительность и последовательность блоков подбирает тренер под возраст и уровень группы.</p>
+        <ol class="lesson-list" id="training-lesson"></ol>
+      </article>
+
+      <div class="split home-block">
+        <article class="panel">
+          <h2>ОФП и лёд по возрастам</h2>
+          <div class="table-scroll training-table-wrap" tabindex="0" role="region" aria-label="Тренировки по возрастам">
+            <table class="training-age-table">
+              <thead><tr><th scope="col">Возраст</th><th scope="col">ОФП</th><th scope="col">Лёд</th></tr></thead>
+              <tbody id="training-ages"></tbody>
+            </table>
+          </div>
+        </article>
+        <article class="panel">
+          <h2>Типичная неделя</h2>
+          <p>Пример графика для новичка. Уточняйте в вашей спортшколе.</p>
+          <div class="table-scroll training-table-wrap" tabindex="0" role="region" aria-label="Пример расписания на неделю">
+            <table><thead><tr><th scope="col">День</th><th scope="col">Занятие</th></tr></thead><tbody id="training-week"></tbody></table>
+          </div>
+        </article>
+      </div>
+
+      <div class="home-block">
+        <h2>Кто что делает на льду</h2>
+        <dl id="training-positions" class="terms-grid training-positions"></dl>
+      </div>
+      <div class="home-block">
+        <h2>О чём переживают перед тренировками</h2>
+        <div id="training-worries" class="accordion"></div>
+      </div>
+    </section>
+
+    <section class="inner-page" data-route="about" aria-labelledby="about-title" hidden>
+      <h1 id="about-title" tabindex="-1">О проекте</h1>
+      <p class="intro">Школьный индивидуальный проект для детей от 6 до 14 лет, которые интересуются хоккеем, и их родителей.</p>
+      <div class="about-grid">
+        <article class="panel">
+          <h2>Цель проекта</h2>
+          <p>Помочь семье подготовиться к первым занятиям хоккеем. Сайт объясняет, с чего начать, какие вопросы задать в секции и что обсудить с ребёнком после тренировки.</p>
+        </article>
+        <article class="panel">
+          <h2>Как пользоваться сайтом</h2>
+          <p>Пройдите три шага на главной и откройте нужную тему в меню. Если ребёнок уже ходит на лёд, обсуждайте с ним, что получается и что хочется попробовать.</p>
+        </article>
+        <article class="panel">
+          <h2>Конфиденциальность</h2>
+          <p>Сайт работает офлайн. Профиль, отметки и история чата остаются в вашем браузере. Интернет нужен при ручном переходе на сайты школ и производителей.</p>
+        </article>
+        <article class="panel">
+          <h2>Границы проекта</h2>
+          <p>Сайт не заменяет тренера и врача. План занятий обсудите с тренером. С вопросами о здоровье, травмах и допуске обращайтесь к врачу.</p>
+        </article>
+        <article class="panel sources">
+          <h2>Источники и проверка данных</h2>
+          <p>Материалы сайта можно сверять с этими источниками:</p>
+          <ul>
+            <li>Официальные сайты спортшкол и ледовых дворцов</li>
+            <li>Правила игры и учебные материалы хоккейных федераций</li>
+            <li>Таблицы размеров и инструкции производителей экипировки</li>
+            <li>Каталоги специализированных хоккейных магазинов</li>
+            <li>Консультация тренера детской группы</li>
+            <li>Консультация врача по допуску к занятиям</li>
+          </ul>
+          <p><strong>Последняя проверка данных</strong> <span id="checked-date"></span></p>
+        </article>
+        <article class="panel">
+          <h2>Об авторе</h2>
+          <dl><dt>Автор</dt><dd id="project-author"></dd><dt>Город</dt><dd id="project-city"></dd></dl>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div><strong data-site-name>Хоккейный старт</strong> <span id="project-year"></span><p>Информация носит справочный характер, перед занятиями проконсультируйтесь с тренером и врачом</p></div>
+      <a href="#/about">О проекте</a>
+    </div>
+  </footer>
+
+  <button class="chat-launcher" id="chat-open" type="button" aria-controls="chat-dialog" aria-expanded="false" aria-haspopup="dialog">
+    <span aria-hidden="true">💬</span><span>Помощник</span>
+  </button>
+  <dialog class="chat-dialog" id="chat-dialog" aria-labelledby="chat-title">
+    <header class="chat-header">
+      <div><h2 id="chat-title" tabindex="-1">Хоккейный помощник</h2><p>Работает офлайн</p></div>
+      <button class="chat-icon-button" id="chat-close" type="button" aria-label="Закрыть чат">×</button>
+    </header>
+    <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-label="История сообщений" tabindex="0"></div>
+    <div class="chat-controls">
+      <div class="chat-suggestions" id="chat-suggestions" aria-label="Готовые вопросы"></div>
+      <form class="chat-form" id="chat-form">
+        <label for="chat-question">Ваш вопрос</label>
+        <div>
+          <input id="chat-question" name="question" type="text" maxlength="300" autocomplete="off" placeholder="Например, как выбрать коньки?">
+          <button type="submit" class="primary" aria-label="Отправить вопрос">➜</button>
+        </div>
+      </form>
+      <div class="chat-footer">
+        <button id="chat-clear" class="chat-chip" type="button">Очистить чат</button>
+        <p id="chat-status" role="status"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="data/config.js"></script>
+  <script src="data/basics.js"></script>
+  <script src="data/quiz.js"></script>
+  <script src="data/profile.js"></script>
+  <script src="data/prices.js"></script>
+  <script src="data/choose.js"></script>
+  <script src="data/gear.js"></script>
+  <script src="data/training.js"></script>
+  <script src="data/kb.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/basics.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/choose.js"></script>
+  <script src="js/gear.js"></script>
+  <script src="js/training.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

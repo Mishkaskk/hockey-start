@@ -1,0 +1,213 @@
+(function () {
+  "use strict";
+  const HK = window.HK;
+  const data = HK.data.gear;
+  const prices = HK.data.prices;
+  const { element, formatRubles } = HK;
+  const byId = id => document.getElementById(id);
+  const items = data.items.map(([id, name, role, first, purpose, fit, inspect, used, care]) =>
+    ({ id, name, role, first, purpose, fit, inspect, used, care })
+  );
+
+  function formatRange([low, high]) {
+    return low === high ? formatRubles(low) : formatRubles(low) + " – " + formatRubles(high);
+  }
+
+  function addList(container, entries) {
+    entries.forEach(entry => element("li", entry, container));
+  }
+
+  HK.gear = {
+    start() {
+      const storageKey = "gearBudget";
+      const saved = HK.storage.get(storageKey) || {};
+      const selections = saved.items && typeof saved.items === "object" ? saved.items : {};
+      const role = byId("gear-role");
+      const mode = byId("gear-mode");
+      const controls = new Map();
+
+      function preference(id) {
+        return selections[id] && typeof selections[id] === "object" ? selections[id] : {};
+      }
+
+      function save() {
+        HK.storage.set(storageKey, { role: role.value, mode: mode.value, items: selections });
+      }
+
+      function condition(id) {
+        if (!prices[id].used) return "new";
+        if (mode.value === "used") return "used";
+        if (mode.value === "mixed" && preference(id).condition === "used") return "used";
+        return "new";
+      }
+
+      function totals() {
+        const remaining = [0, 0];
+        const estimated = [0, 0];
+        let paidCents = 0;
+        let hasEstimated = false;
+
+        for (const [id, control] of controls) {
+          if (!control.plan) continue;
+          const state = preference(id);
+          const range = prices[id][condition(id)];
+          control.plan.price.textContent = formatRange(range);
+          if (!state.bought) {
+            remaining[0] += range[0];
+            remaining[1] += range[1];
+          } else if (Number.isFinite(state.paid) && state.paid >= 0) {
+            paidCents += Math.round(state.paid * 100);
+          } else {
+            hasEstimated = true;
+            estimated[0] += range[0];
+            estimated[1] += range[1];
+          }
+        }
+        const paid = paidCents / 100;
+        byId("gear-total").textContent = formatRange([remaining[0] + estimated[0] + paid, remaining[1] + estimated[1] + paid]);
+        byId("gear-remaining").textContent = formatRange(remaining);
+        byId("gear-spent").textContent = formatRubles(paid);
+        byId("gear-estimate").textContent = formatRange(estimated);
+        byId("gear-estimate-box").hidden = !hasEstimated;
+      }
+
+      function purchaseControl(item, parent) {
+        const label = element("label", undefined, parent);
+        label.className = "choice gear-purchased";
+        const input = element("input", undefined, label);
+        input.type = "checkbox";
+        input.checked = preference(item.id).bought === true;
+        input.setAttribute("aria-label", data.bought + " — " + item.name);
+        element("span", data.bought, label);
+
+        input.addEventListener("change", () => {
+          selections[item.id] = { ...preference(item.id), bought: input.checked };
+          const { plan, card } = controls.get(item.id);
+          card.checked = input.checked;
+          if (plan) {
+            plan.check.checked = input.checked;
+            plan.paidLabel.hidden = !input.checked;
+          }
+          save();
+          totals();
+        });
+        return input;
+      }
+
+      function makeCard(item, parent) {
+        const card = element("details", undefined, parent);
+        card.className = "panel";
+        element("summary", item.name, card);
+        const body = element("div", undefined, card);
+        body.className = "detail-body";
+        element("p", item.purpose, body);
+        element("p", item.first ? "Первоочередная позиция для комплекта. Требования уточните у тренера." :
+          "Дополнительная позиция. Покупку можно обсудить с тренером.", body);
+        element("h3", "Как подобрать размер", body);
+        addList(element("ol", undefined, body), item.fit);
+        element("h3", "Что проверить при покупке", body);
+        element("p", item.inspect, body);
+        element("h3", "Можно ли брать б/у", body);
+        element("p", item.used || data.usedInspect, body);
+        const entry = prices[item.id];
+        const priceInfo = element("div", undefined, body);
+        priceInfo.className = "gear-price-info";
+        element("p", data.conditions.new + " · " + formatRange(entry.new), priceInfo);
+        element("p", entry.used ? data.conditions.used + " · " + formatRange(entry.used) : data.noUsed, priceInfo);
+        element("p", HK.data.config.priceNote, priceInfo).className = "privacy";
+        element("h3", "Уход и замена", body);
+        element("p", item.care, body);
+        return purchaseControl(item, body);
+      }
+
+      function makePlanRow(item, parent) {
+        const row = element("tr", undefined, parent);
+        element("th", item.name, row).scope = "row";
+        const offer = element("td", undefined, row);
+        const entry = prices[item.id];
+        const state = preference(item.id);
+        if (mode.value === "mixed" && entry.used) {
+          const label = element("label", "Состояние", offer);
+          label.className = "stack-label";
+          const select = element("select", undefined, label);
+          select.setAttribute("aria-label", "Состояние — " + item.name);
+          Object.entries(data.conditions).forEach(([key, text]) => { element("option", text, select).value = key; });
+          select.value = condition(item.id);
+          select.addEventListener("change", () => {
+            selections[item.id] = { ...preference(item.id), condition: select.value };
+            save();
+            totals();
+          });
+        } else {
+          element("span", data.conditions[condition(item.id)], offer);
+        }
+        const price = element("p", "", offer);
+        const purchase = element("td", undefined, row);
+        const check = purchaseControl(item, purchase);
+        const paidLabel = element("label", data.paid, purchase);
+        paidLabel.className = "stack-label";
+        paidLabel.hidden = !check.checked;
+        const paid = element("input", undefined, paidLabel);
+        paid.type = "number";
+        paid.min = 0;
+        paid.max = 10000000;
+        paid.step = "0.01";
+        paid.inputMode = "decimal";
+        paid.setAttribute("aria-label", data.paid + " — " + item.name);
+        paid.value = Number.isFinite(state.paid) ? state.paid : "";
+        paid.addEventListener("input", () => {
+          if (!paid.validity.valid) return;
+          selections[item.id] = { ...preference(item.id), paid: paid.value === "" ? null : paid.valueAsNumber };
+          save();
+          totals();
+        });
+        return { check, paidLabel, price };
+      }
+
+      function render() {
+        const plan = byId("gear-plan");
+        const cards = byId("gear-cards");
+        const first = byId("gear-first");
+        const later = byId("gear-later");
+        controls.clear();
+        plan.replaceChildren();
+        cards.replaceChildren();
+        first.replaceChildren();
+        later.replaceChildren();
+        byId("gear-goalie-note").hidden = role.value !== "goalie";
+        const compatible = items.filter(item => item.role === role.value || item.role === "both");
+        compatible.forEach(item => {
+          const card = makeCard(item, cards);
+          const row = mode.value !== "minimum" || item.first ? makePlanRow(item, plan) : null;
+          controls.set(item.id, { card, plan: row });
+          element("li", item.name, item.first ? first : later);
+        });
+        byId("gear-later-note").textContent = later.children.length ? data.laterNote : data.nothingLater;
+        totals();
+      }
+
+      Object.entries(data.modes).forEach(([key, label]) => { element("option", label, mode).value = key; });
+      role.value = saved.role === "goalie" ? "goalie" : "player";
+      mode.value = Object.prototype.hasOwnProperty.call(data.modes, saved.mode) ? saved.mode : "minimum";
+      byId("gear-goalie-note").textContent = data.goalieNote;
+      byId("gear-condition-note").textContent = data.conditionNotice;
+      byId("gear-first-note").textContent = data.firstNote;
+      byId("gear-paid-note").textContent = data.paidHint;
+      data.brands.forEach(([name, description, url]) => {
+        const card = element("article", undefined, byId("gear-brands"));
+        card.className = "directory-card form-stack";
+        element("h3", name, card);
+        element("p", description, card);
+        HK.sourceLink("Открыть каталог ↗", url, card)
+          .setAttribute("aria-label", "Каталог " + name + " (новая вкладка)");
+      });
+      addList(byId("gear-shopping"), data.shopping);
+      addList(byId("gear-mistakes"), data.mistakes);
+      [role, mode].forEach(select => select.addEventListener("change", () => {
+        save();
+        render();
+      }));
+      render();
+    }
+  };
+}());

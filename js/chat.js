@@ -1,0 +1,200 @@
+(function () {
+  "use strict";
+  const HK = window.HK;
+  const data = HK.data.kb;
+  const { element } = HK;
+  const byId = id => document.getElementById(id);
+  const stop = new Set("а бы в во для до за из и или к как какой какая какие когда ли мне мой моему на надо нужно о об от по про с со у что это где".split(" "));
+  const endings = /(?:иями|ами|ями|ыми|ими|ого|его|ому|ему|иях|ах|ях|ов|ев|ей|ом|ем|ой|ая|яя|ое|ее|ые|ие|ую|юю|ть|а|я|ы|и|у|ю|е|о)$/;
+  const medical = /\b(?:medication|concussion)\b|(?:^| )(?:травм\S*|ушиб\S*|перелом\S*|сотряс\S*|вывих\S*|диагноз\S*|лекарств\S*|таблет\S*|лечить|лечение|болит|болят|боль|кровь|тошнит|ибупрофен\S*|парацетамол\S*|нурофен\S*|анальгин\S*|аспирин\S*|обезбол\S*|опух\S*|отек\S*|синяк\S*|рвота|головокруж\S*)(?: |$)/;
+
+  function normalize(value) {
+    return value.toLowerCase().replace(/ё/g, "е").replace(/[^a-zа-я0-9]+/g, " ").trim();
+  }
+
+  function tokens(value) {
+    return value.split(" ").filter(word => word && !stop.has(word)).map(word => {
+      const stem = word.replace(endings, "");
+      return stem.length >= 3 ? stem : word;
+    });
+  }
+
+  const catalog = data.records.map(record => {
+    const phrases = [...record.questions, ...record.synonyms].map(normalize);
+    const aliases = [...new Set([...phrases, ...record.keywords.map(normalize)].flatMap(tokens))];
+    return { record, phrases, aliases };
+  });
+  const catalogById = new Map(data.records.map(record => [record.id, record]));
+  const questionFor = id => catalogById.get(id)?.questions[0];
+  const quickQuestions = data.quick.map(questionFor);
+  const weights = new Map();
+  catalog.forEach(entry => {
+    entry.aliases.forEach(word => { weights.set(word, (weights.get(word) || 0) + 1); });
+  });
+
+  function rank(query) {
+    const words = [...new Set(tokens(query))];
+    return catalog.map(({ record, phrases, aliases }) => {
+      const phraseScore = phrases.reduce((best, phrase) => {
+        if (phrase === query) return Math.max(best, 30);
+        if (!(" " + query + " ").includes(" " + phrase + " ")) return best;
+        return Math.max(best, phrase.includes(" ") ? 9 + tokens(phrase).length : 4);
+      }, 0);
+      const matched = words.filter(word => aliases.includes(word));
+      const coverage = matched.length / Math.max(1, words.length);
+      const tokenScore = matched.reduce((sum, word) => sum + (weights.get(word) <= 3 ? 3 : 1.4), 0);
+      return { record, score: phraseScore + tokenScore + coverage * matched.length };
+    }).sort((a, b) => b.score - a.score);
+  }
+
+  function profileAnswer(profile) {
+    const benchmark = profile && Object.prototype.hasOwnProperty.call(HK.data.profile.benchmarks, profile.position);
+    if (!benchmark || !Array.isArray(profile.values) || profile.values.length !== HK.data.profile.skills.length ||
+      !profile.values.every(value => Number.isInteger(value) && value >= 1 && value <= 10)) return "";
+    const gaps = HK.profile.getGaps(profile.values, HK.data.profile.benchmarks[profile.position]);
+    if (!gaps.length) return HK.data.profile.balanced;
+    const exercises = gaps.map(({ index }) => {
+      const [skill, , tasks] = HK.data.profile.skills[index];
+      return skill + " — " + tasks[0];
+    });
+    return ["По сохранённому профилю можно начать с этих навыков:", ...exercises, HK.data.profile.exerciseNote].join("\n");
+  }
+
+  // При серверной интеграции можно заменить тело getAnswer вызовом собственного API.
+  // Например: return await approvedServerClient.ask({ text: userText });
+  // Секрет ключа остаётся на сервере; профиль передаётся только с явного согласия.
+  async function getAnswer(userText, context = {}) {
+    const query = normalize(typeof userText === "string" ? userText : "");
+    if (!query) return { text: data.empty, suggestions: quickQuestions };
+    if (medical.test(query)) return { text: data.medical, suggestions: [questionFor("trial"), questionFor("helmet"), questionFor("docs")] };
+
+    const ranked = rank(query);
+    const { record, score } = ranked[0];
+    if (score < 5.5) {
+      const nearby = ranked.filter(item => item.score > 0).slice(0, 3).map(item => item.record.questions[0]);
+      const suggestions = [...new Set([...nearby, ...quickQuestions])].slice(0, 4);
+      return { text: data.fallback, suggestions };
+    }
+    const asksExercises = /(?:^| )упражнен\S*(?: |$)/.test(query);
+    const personal = (record.id === "improve" || record.id === "off-ice" || asksExercises) && profileAnswer(context.profile);
+    return { text: personal || record.answer, suggestions: record.related.map(questionFor) };
+  }
+
+  HK.chat = {
+    getAnswer,
+    start() {
+      const dialog = byId("chat-dialog");
+      const launcher = byId("chat-open");
+      const form = byId("chat-form");
+      const input = byId("chat-question");
+      const suggestions = byId("chat-suggestions");
+      const log = byId("chat-log");
+      const clear = byId("chat-clear");
+      const status = byId("chat-status");
+      const key = "chatHistory";
+      const limit = 40;
+      const saved = HK.storage.get(key);
+      let history = Array.isArray(saved) ? saved.filter(message => message &&
+        ["user", "bot"].includes(message.role) && typeof message.text === "string").slice(-limit) : [];
+      let session = 0;
+      let busy = false;
+
+      function messageNode({ role, text }) {
+        const node = element("div", undefined, log);
+        node.className = "chat-message chat-" + role;
+        element("strong", role === "user" ? "Вы" : "Помощник", node);
+        element("p", text, node);
+      }
+
+      function append(role, text) {
+        const message = { role, text };
+        if (!history.length) log.replaceChildren();
+        history.push(message);
+        if (history.length > limit) {
+          history.shift();
+          log.firstElementChild.remove();
+        }
+        messageNode(message);
+        HK.storage.set(key, history);
+        clear.disabled = false;
+        log.scrollTop = log.scrollHeight;
+      }
+
+      function showSuggestions(questions) {
+        suggestions.replaceChildren();
+        questions.forEach(question => {
+          const button = element("button", question, suggestions);
+          button.type = "button";
+          button.className = "chat-chip";
+          button.addEventListener("click", () => submit(question));
+        });
+      }
+
+      async function submit(raw) {
+        if (busy) return;
+        const text = raw.trim().slice(0, input.maxLength);
+        if (!text) {
+          status.textContent = data.empty;
+          input.focus();
+          return;
+        }
+        busy = true;
+        const initialSession = session;
+        status.textContent = "";
+        input.value = "";
+        input.focus();
+        append("user", text);
+        try {
+          const answer = await getAnswer(text, { profile: HK.storage.get("profile") });
+          if (initialSession !== session) return;
+          append("bot", answer.text);
+          showSuggestions(answer.suggestions);
+        } catch {
+          if (initialSession === session) status.textContent = data.failure;
+        } finally {
+          if (initialSession === session) busy = false;
+        }
+      }
+
+      function showIntro() {
+        if (!history.length) messageNode({ role: "bot", text: data.intro });
+      }
+
+      history.forEach(messageNode);
+      showIntro();
+      showSuggestions(quickQuestions);
+      clear.disabled = !history.length;
+
+      launcher.addEventListener("click", () => {
+        if (dialog.open) return;
+        dialog.showModal();
+        launcher.setAttribute("aria-expanded", "true");
+        byId("chat-title").focus();
+        log.scrollTop = log.scrollHeight;
+      });
+      dialog.addEventListener("close", () => {
+        launcher.setAttribute("aria-expanded", "false");
+        launcher.focus();
+      });
+      byId("chat-close").addEventListener("click", () => dialog.close());
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        submit(input.value);
+      });
+      input.addEventListener("input", () => { status.textContent = ""; });
+      clear.addEventListener("click", () => {
+        if (!history.length || !window.confirm(data.clearConfirm)) return;
+        session += 1;
+        busy = false;
+        history = [];
+        HK.storage.set(key, history);
+        log.replaceChildren();
+        showIntro();
+        showSuggestions(quickQuestions);
+        clear.disabled = true;
+        status.textContent = data.cleared;
+        input.focus();
+      });
+    }
+  };
+}());
