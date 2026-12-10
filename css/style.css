@@ -539,3 +539,22 @@ textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .rink-plan-red { stroke: var(--rink-plan-red); }
 .rink-plan-zone, .rink-plan-marker { fill: var(--ink); }
 .rink-plan-letter { fill: var(--surface); }
+
+/* Смета сезона и карта расходов */
+.cost-callout { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
+#cost-content { margin-top: 1rem; }
+#cost-content .panel { min-width: 0; }
+.cost-fields label { display: block; }
+.cost-fields p { font-size: .9rem; }
+#cost-content dt { font-weight: 750; }
+#cost-content dd { margin-inline-start: 0; }
+#cost-content .detail-body dt:not(:first-child) { margin-top: .55rem; }
+.cost-chart { display: grid; gap: .65rem; list-style: none; padding: 0; margin: 0; }
+.cost-chart li > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem .6rem; }
+.cost-chart progress { margin-top: .25rem; }
+.cost-examples article > p { white-space: pre-line; }
+
+@media (min-width: 72rem) {
+  #site-nav { justify-content: flex-end; }
+  .theme-control select { max-width: 13rem; }
+}

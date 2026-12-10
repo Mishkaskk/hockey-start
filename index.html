@@ -34,6 +34,7 @@
         <a href="#/quiz">Тест</a>
         <a href="#/profile">Профиль</a>
         <a href="#/choose">Выбор секции</a>
+        <a href="#/cost" data-cost-title></a>
         <a href="#/gear">Экипировка</a>
         <a href="#/training">Тренировки</a>
         <a href="#/about">О проекте</a>
@@ -69,6 +70,10 @@
         </div>
       </div>
 
+      <article class="panel home-block cost-callout">
+        <div><h2 id="cost-home-title"></h2><p id="cost-home-text"></p></div>
+        <a class="primary" href="#/cost" data-cost-title></a>
+      </article>
       <div class="home-block" id="home-progress" hidden>
         <h2>Ваш прогресс</h2>
         <p id="progress-position" hidden></p>
@@ -90,7 +95,7 @@
         <h2>С чего начать</h2>
         <ol class="steps">
           <li><div><h3>Обсудите цель</h3><p>Спросите ребёнка, что ему интересно: научиться кататься, играть с друзьями или попробовать себя в команде.</p></div></li>
-          <li><div><h3>Найдите группу новичков</h3><p>Спросите тренера о пробном занятии, расписании и прокате. Уточняйте в вашей спортшколе.</p></div></li>
+          <li><div><h3 id="cost-home-step-title"></h3><p id="cost-home-step-text"></p></div></li>
           <li><div><h3>Подготовьтесь к первому льду</h3><p>Обсудите допуск с врачом и узнайте у тренера, какую экипировку взять на занятие.</p></div></li>
         </ol>
       </div>
@@ -103,7 +108,7 @@
         <details class="panel" open>
           <summary>Что такое хоккей</summary>
           <div class="detail-body">
-            <div id="basics-rules"></div>
+            <div id="basics-rules"></div><div id="cost-basics-link"></div>
             <dl class="rule-list" id="basics-key-terms"></dl>
             <figure class="rink-plan">
               <svg viewBox="0 0 360 170" role="img" aria-labelledby="rink-title rink-description">
@@ -161,11 +166,11 @@
           </div>
         </details>
         <details class="panel">
-          <summary>Путь новичка за 6 шагов</summary>
+          <summary>Путь новичка за 7 шагов</summary>
           <div class="detail-body form-stack">
             <div id="basics-steps"></div>
             <div class="progress-group">
-              <progress id="steps-progress" max="6" value="0" aria-label="Выполненные шаги"></progress>
+              <progress id="steps-progress" max="7" value="0" aria-label="Выполненные шаги"></progress>
               <span id="steps-count" role="status"></span>
             </div>
             <div class="steps-next" id="steps-next" aria-live="polite">
@@ -321,11 +326,18 @@
         </details>
       </div>
     </section>
+    <section class="inner-page learning" data-route="cost" aria-labelledby="cost-title" hidden>
+      <h1 id="cost-title" tabindex="-1" data-cost-title></h1>
+      <div id="cost-content" class="form-stack"></div>
+    </section>
+
     <section class="inner-page learning" data-route="gear" aria-labelledby="gear-title" hidden>
       <h1 id="gear-title" tabindex="-1">Экипировка</h1>
       <p class="intro">Составьте список покупок, проверьте посадку защиты и прикиньте расходы.</p>
       <article class="panel form-stack">
+        <p class="steps-next" id="cost-gear-notice"></p>
         <h2>Калькулятор бюджета</h2>
+        <p><span id="cost-gear-total"></span> <a class="source-link" href="#/cost" data-cost-title></a></p>
         <div class="split">
           <label class="stack-label">Для кого собираем<select id="gear-role">
             <option value="player">Полевой игрок</option>
@@ -440,6 +452,8 @@
         </article>
         <article class="panel sources">
           <h2>Источники и проверка данных</h2>
+          <p id="cost-about"></p>
+          <p id="cost-checked"></p>
           <p>Материалы сайта можно сверять с этими источниками:</p>
           <ul>
             <li>Официальные сайты спортшкол и ледовых дворцов</li>
@@ -499,6 +513,7 @@
   <script src="data/choose.js"></script>
   <script src="data/gear.js"></script>
   <script src="data/training.js"></script>
+  <script src="data/cost.js"></script>
   <script src="data/kb.js"></script>
   <script src="js/core.js"></script>
   <script src="js/nav.js"></script>
@@ -509,6 +524,7 @@
   <script src="js/choose.js"></script>
   <script src="js/gear.js"></script>
   <script src="js/training.js"></script>
+  <script src="js/cost.js"></script>
   <script src="js/chat.js"></script>
   <script src="js/main.js"></script>
 </body>

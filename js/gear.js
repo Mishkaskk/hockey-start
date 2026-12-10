@@ -17,7 +17,18 @@
     entries.forEach(entry => element("li", entry, container));
   }
 
+  function kit(role, mode) {
+    return items.filter(item => (item.role === role || item.role === "both") &&
+      (mode !== "minimum" || item.first));
+  }
+
+  function priceCondition(id, mode, choice) {
+    return prices[id].used && (mode === "used" || (mode === "mixed" && choice === "used")) ? "used" : "new";
+  }
+
   HK.gear = {
+    kit,
+    priceCondition,
     start() {
       const storageKey = "gearBudget";
       const saved = HK.storage.get(storageKey) || {};
@@ -34,12 +45,7 @@
         HK.storage.set(storageKey, { role: role.value, mode: mode.value, items: selections });
       }
 
-      function condition(id) {
-        if (!prices[id].used) return "new";
-        if (mode.value === "used") return "used";
-        if (mode.value === "mixed" && preference(id).condition === "used") return "used";
-        return "new";
-      }
+      function condition(id) { return priceCondition(id, mode.value, preference(id).condition); }
 
       function totals() {
         const remaining = [0, 0];
@@ -175,7 +181,7 @@
         first.replaceChildren();
         later.replaceChildren();
         byId("gear-goalie-note").hidden = role.value !== "goalie";
-        const compatible = items.filter(item => item.role === role.value || item.role === "both");
+        const compatible = kit(role.value, "new");
         compatible.forEach(item => {
           const card = makeCard(item, cards);
           const row = mode.value !== "minimum" || item.first ? makePlanRow(item, plan) : null;

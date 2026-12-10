@@ -39,7 +39,7 @@
   }
 
   function buildChecklist() {
-    const saved = HK.storage.get("beginnerSteps");
+    const saved = HK.basics.readSteps();
     const checkboxes = data.steps.map((step, index) => {
       const label = element("label", undefined, byId("basics-steps"));
       label.className = "choice";
@@ -96,6 +96,16 @@
   }
 
   HK.basics = {
+    readSteps() {
+      const saved = HK.storage.get("beginnerSteps");
+      if (Array.isArray(saved) && saved.length === data.steps.length - 1) {
+        const migrated = saved.slice();
+        migrated.splice(data.budgetStepIndex, 0, false);
+        HK.storage.set("beginnerSteps", migrated);
+        return migrated;
+      }
+      return saved;
+    },
     start() {
       data.rules.forEach(rule => element("p", rule, byId("basics-rules")));
       data.terms.slice(0, 5).forEach(([term, definition]) => {

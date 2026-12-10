@@ -7,7 +7,7 @@
   function renderProgress() {
     const profile = HK.storage.get("profile");
     const result = HK.storage.get("quizResult");
-    const steps = HK.storage.get("beginnerSteps");
+    const steps = HK.basics.readSteps();
     const positionKey = (profile && profile.position) || (result && result.position);
     const position = Object.prototype.hasOwnProperty.call(config.positions, positionKey)
       ? config.positions[positionKey]
@@ -43,10 +43,12 @@
   HK.choose.start();
   HK.gear.start();
   HK.training.start();
+  const showCost = HK.cost.start();
   HK.chat.start();
   HK.router.start(route => {
     closeMenu();
     if (route === "home") renderProgress();
     if (route === "profile") showProfile();
+    if (route === "cost") showCost();
   });
 }());

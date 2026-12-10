@@ -77,7 +77,7 @@
     }
     const asksExercises = /(?:^| )упражнен\S*(?: |$)/.test(query);
     const personal = (record.id === "improve" || record.id === "off-ice" || asksExercises) && profileAnswer(context.profile);
-    return { text: personal || record.answer, suggestions: record.related.map(questionFor) };
+    return { text: personal || record.answer, suggestions: record.related.map(questionFor), link: record.link || (record.id === "cost" ? "cost" : undefined) };
   }
 
   HK.chat = {
@@ -99,15 +99,21 @@
       let session = 0;
       let busy = false;
 
-      function messageNode({ role, text }) {
+      function messageNode({ role, text, link }) {
         const node = element("div", undefined, log);
         node.className = "chat-message chat-" + role;
         element("strong", role === "user" ? "Вы" : "Помощник", node);
         element("p", text, node);
+        if (role === "bot" && link === "cost") {
+          const anchor = element("a", HK.data.cost.title, node);
+          anchor.href = "#/cost";
+          anchor.className = "source-link";
+          anchor.addEventListener("click", () => dialog.close());
+        }
       }
 
-      function append(role, text) {
-        const message = { role, text };
+      function append(role, text, link) {
+        const message = { role, text, link };
         if (!history.length) log.replaceChildren();
         history.push(message);
         if (history.length > limit) {
@@ -147,7 +153,7 @@
         try {
           const answer = await getAnswer(text, { profile: HK.storage.get("profile") });
           if (initialSession !== session) return;
-          append("bot", answer.text);
+          append("bot", answer.text, answer.link);
           showSuggestions(answer.suggestions);
         } catch {
           if (initialSession === session) status.textContent = data.failure;

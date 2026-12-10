@@ -20,6 +20,10 @@
     },
     progressPosition: "Позиция игрока",
     progressSteps: "Шаги пути новичка",
-    beginnerStepCount: 6
+    beginnerStepCount: 7,
+    seasonMonths: 10,
+    // Ориентир автора, не научная норма.
+    budgetThresholds: [5, 15],
+    pricesCheckedDate: ""
   };
 }());

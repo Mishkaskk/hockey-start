@@ -33,13 +33,18 @@
         element("dd", description, item);
       });
 
-      data.worries.forEach(([title, answer]) => {
+      data.worries.forEach(([title, answer, hash]) => {
         const detail = element("details", undefined, byId("training-worries"));
         detail.className = "panel";
         element("summary", title, detail);
         const body = element("div", undefined, detail);
         body.className = "detail-body";
         element("p", answer, body);
+        if (hash) {
+          const link = element("a", HK.data.cost.title, body);
+          link.href = hash;
+          link.className = "source-link";
+        }
       });
     }
   };
