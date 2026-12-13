@@ -1,16 +1,18 @@
 (function () {
   "use strict";
 
-  const HK = window.HK = window.HK || {};
+  const HK = globalThis.HK = globalThis.HK || {};
   HK.data = HK.data || {};
   HK.data.config = {
-    siteVersion: "1.1.0",
+    siteVersion: "1.2.0",
     updatedAt: "13.12.2026",
     siteName: "Хоккейный старт",
     year: 2026,
     author: "",
     city: "",
     checkedDate: "10 декабря 2026 г.",
+    updateAvailable: "Доступна новая версия.",
+    updateAction: "Обновить",
     storageUnavailable: "Сохранение недоступно в этом режиме браузера",
     priceNote: "Цены ориентировочные, зависят от города и магазина, уточняйте",
     unset: "Не указано",

@@ -83,9 +83,13 @@
     return control;
   }
 
+  function backupText(exportedAt) {
+    return JSON.stringify({ exportedAt, data: storage.snapshot() }, null, 2);
+  }
+
   function download() {
     const exportedAt = new Date().toISOString();
-    const blob = new Blob([JSON.stringify({ exportedAt, data: storage.snapshot() }, null, 2)],
+    const blob = new Blob([backupText(exportedAt)],
       { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const anchor = element("a", undefined, document.body);
@@ -251,10 +255,7 @@
       const kit = HK.gear.kit(gear.role, gear.mode);
       const bought = HK.gear.kit(gear.role, "new").filter(({ id }) => items[id]?.bought);
       const remaining = kit.filter(({ id }) => !items[id]?.bought);
-      const total = remaining.reduce(([minimum, maximum], { id }) => {
-        const [low, high] = HK.gear.priceRange(id, HK.gear.priceCondition(id, gear.mode, items[id]?.condition));
-        return [minimum + low, maximum + high];
-      }, [0, 0]);
+      const total = HK.gear.calculateBudget(gear.role, gear.mode, items).remaining;
       element("p", data.bought + ": " + (bought.map(item => item.name).join(", ") || data.none), budget);
       element("p", data.remaining + ": " + total.map(HK.formatRubles).join(" – "), budget);
       element("p", data.priority + ": " + (remaining.filter(item => item.first).map(item => item.name).join(", ") || data.none), budget);
@@ -273,6 +274,8 @@
   }
 
   HK.plan = {
+    backupText,
+    parse,
     render,
     start() {
       document.querySelectorAll("[data-plan-link]").forEach(node => { node.textContent = data.title; });

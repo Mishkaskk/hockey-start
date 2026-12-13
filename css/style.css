@@ -640,7 +640,6 @@ details > :is(.detail-body, ul, ol) { transform-origin: top; }
 #audience-cards { margin-bottom: .85rem; }
 .audience-card { display: flex; align-items: center; min-height: 3rem; font-weight: 750; }
 #text-settings { flex-wrap: wrap; }
-#text-settings select, .theme-control select { min-width: 0; max-width: 100%; }
 #unanswered-list { overflow-wrap: anywhere; padding-inline-start: 1.25rem; }
 .trivia-answers button { text-align: start; white-space: normal; }
 .chat-feedback { margin-top: .5rem; }
@@ -650,3 +649,14 @@ details > :is(.detail-body, ul, ol) { transform-origin: top; }
 @media (max-width: 40rem) {
   .chat-dialog { height: min(94dvh, 37rem); }
 }
+
+:root {
+  --test-pass: light-dark(#236645, #8ee4b6);
+  --test-fail: light-dark(#a12222, #ffaeaa);
+}
+.icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.ui-icon { display: block; width: 1em; height: 1em; fill: currentColor; }
+.hockey-sticker .ui-icon { color: var(--strong); }
+.test-pass { color: var(--test-pass); }
+.test-fail { color: var(--test-fail); }
+#site-update { padding: .5rem .75rem; margin-block: .5rem; }

@@ -1,0 +1,163 @@
+(function () {
+  "use strict";
+  const HK = window.HK;
+  const labels = HK.data.tests;
+  const { element, storage } = HK;
+  const cases = [];
+
+  function test(name, run) { cases.push({ name, run }); }
+
+  function equal(actual, expected) {
+    if (JSON.stringify(actual) !== JSON.stringify(expected)) {
+      throw new Error(labels.different + " " + JSON.stringify(expected) + ", " + labels.actual + " " + JSON.stringify(actual));
+    }
+  }
+
+  for (const [position, label] of Object.entries(labels.positions)) {
+    test(label, () => {
+      const answers = HK.data.quiz.questions.map(([, options]) =>
+        options.map(([, weights]) => weights[position]).reduce((best, weight, i, values) => weight > values[best] ? i : best, 0)
+      );
+      const result = HK.quiz.score(answers);
+      equal(result.position, position);
+      equal(HK.quiz.validResult(result), true);
+    });
+  }
+
+  const ranges = {
+    player: { minimum: [24500, 115700], new: [29350, 143600], used: [17350, 102800], mixed: [27250, 136400] },
+    goalie: { minimum: [122280, 317080], new: [126430, 341980], used: [60622, 233788], mixed: [97636, 311584] }
+  };
+  const mixed = { skates: { condition: "used" }, goaliePads: { condition: "used" } };
+  for (const [role, modes] of Object.entries(ranges)) {
+    for (const [mode, range] of Object.entries(modes)) {
+      test(labels.gear + " · " + HK.data.cost[role] + " · " + HK.data.gear.modes[mode], () => {
+        equal(HK.gear.calculateBudget(role, mode, mixed).remaining, range);
+      });
+    }
+  }
+
+  test(labels.purchase, () => {
+    const budget = HK.gear.calculateBudget("player", "minimum", { skates: { bought: true, paid: 1250.5 }, helmet: { bought: true } });
+    equal(budget.paid, 1250.5);
+    equal(budget.estimated, [5500, 22000]);
+    equal(budget.remaining, [15500, 75700]);
+  });
+  test(labels.cost, () => {
+    const result = HK.cost.calculate({
+      age: 8, fee: 1000, travel: 250, practices: 2, trips: 2, tripCost: 3000, ice: 50, extras: 500, income: 50000
+    });
+    equal(result.season, [28500, 49000]);
+    equal(result.month, [2850, 4900]);
+    equal(result.threeYears, [115625, 326700]);
+    equal(result.share, [5.7, 9.8]);
+    equal(HK.cost.calculate({ income: 0 }).share, null);
+  });
+
+  test(labels.migration, () => {
+    storage.replace({});
+    storage.set("beginnerSteps", [true, false, false, true, true, true]);
+    storage.set("theme", "dark");
+    storage.migrate();
+    storage.migrate();
+    equal(storage.get("schema_version"), 1);
+    equal(storage.get("beginnerSteps"), [true, false, false, true, false, true, true]);
+    equal(storage.get("theme"), "dark");
+  });
+  const stamp = "2026-12-13T10:00:00.000Z";
+  test(labels.backup, () => {
+    storage.replace({});
+    storage.migrate();
+    storage.set("theme", "dark");
+    const text = HK.plan.backupText(stamp);
+    equal(JSON.parse(text).exportedAt, stamp);
+    const values = HK.plan.parse(text);
+    equal(values, { hk_schema_version: 1, hk_theme: "dark" });
+    storage.replace({});
+    equal(storage.replace(values), true);
+    equal(storage.get("theme"), "dark");
+  });
+  test(labels.invalid, () => {
+    const file = (version, values) => JSON.stringify({ exportedAt: stamp, data: { hk_schema_version: version, ...values } });
+    for (const text of ["{", file(99, {}), file(1, { foreign: true }), file(1, { hk_theme: "pink" }),
+      file(1, { hk_gearBudget: [] }), '{"exportedAt":"' + stamp + '","data":{"hk_schema_version":1,"hk_bad":{"__proto__":{}}}}']) {
+      let rejected = false;
+      try { HK.plan.parse(text); } catch { rejected = true; }
+      if (!rejected) throw new Error(labels.rejected);
+    }
+  });
+
+  test(labels.calendar, () => {
+    const raw = HK.family.calendarText("Просмотр, лёд; A", "2027-01-21", "18:30",
+      "Первая\nстрока, две; " + "Я".repeat(90), new Date(stamp), "sample");
+    const lines = raw.replace(/\r\n /g, "").split("\r\n");
+    for (const line of ["BEGIN:VCALENDAR", "VERSION:2.0", "BEGIN:VEVENT", "UID:sample@hockey-start.local",
+      "DTSTAMP:20261213T100000Z", "DTSTART:20270121T183000", "SUMMARY:Просмотр\\, лёд\\; A",
+      "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "END:VALARM", "END:VEVENT", "END:VCALENDAR"]) {
+      equal(lines.includes(line), true);
+    }
+    equal(lines.some(line => line.startsWith("DESCRIPTION:Первая\\nстрока\\, две\\;")), true);
+    equal(raw.split("\r\n").every(line => new TextEncoder().encode(line).length <= 75), true);
+  });
+  test(labels.size, () => {
+    equal(HK.family.measurements({ height: 90, age: 5, foot: 12, head: 40 }), true);
+    equal(HK.family.measurements({ height: 210, age: 16, foot: 35, head: 70 }), true);
+    equal(HK.family.measurements({ height: 135, age: 9 }), true);
+    for (const value of [{ age: 9 }, { height: 135, age: 8.5 }, { height: 211, age: 9 }, { height: 135, age: 9, foot: 11 }]) {
+      equal(HK.family.measurements(value), false);
+    }
+  });
+
+  for (const [question, id] of labels.chat) {
+    test(question, async () => {
+      const record = HK.data.kb.records.find(entry => entry.id === id);
+      equal((await HK.chat.getAnswer(question)).text, record.answer);
+    });
+  }
+  test(labels.empty, async () => equal((await HK.chat.getAnswer("   ")).text, HK.data.kb.empty));
+  test(labels.html, async () => {
+    const text = "<img src=x onerror=alert(1)>";
+    const reply = await HK.chat.getAnswer(text);
+    equal(reply.uncertain, true);
+    const node = element("p", text);
+    equal(node.textContent, text);
+    equal(node.childElementCount, 0);
+  });
+
+  test(labels.trivia, () => {
+    const unique = new Set();
+    for (let i = 0; i < 16; i += 1) {
+      const round = HK.comfort.quizRound();
+      equal(round.length, 10);
+      equal(new Set(round.map(([question]) => question)).size, 10);
+      equal(round.every(([, options]) => new Set(options).size === 4), true);
+      round.forEach(([question]) => unique.add(question));
+    }
+    equal(unique.size >= 30, true);
+  });
+
+  async function run() {
+    document.title = labels.title;
+    document.getElementById("tests-title").textContent = labels.title;
+    document.getElementById("tests-intro").textContent = labels.intro;
+    const summary = document.getElementById("tests-summary");
+    const list = document.getElementById("tests-results");
+    summary.textContent = labels.running;
+    let passed = 0;
+    for (const { name, run: check } of cases) {
+      try {
+        await check();
+        element("li", labels.pass + " · " + name, list).className = "test-pass";
+        passed += 1;
+      } catch (error) {
+        element("li", labels.fail + " · " + name + " · " + error.message, list).className = "test-fail";
+      } finally {
+        storage.replace({});
+      }
+    }
+    summary.textContent = labels.done + " " + passed + " " + labels.of + " " + cases.length;
+    summary.dataset.result = passed === cases.length ? "pass" : "fail";
+  }
+
+  run();
+}());

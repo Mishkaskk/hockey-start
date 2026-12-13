@@ -33,7 +33,28 @@
     return [Math.round(min * low), Math.round(max * high)];
   }
 
+  function calculateBudget(role, mode, selections = {}) {
+    const remaining = [0, 0];
+    const estimated = [0, 0];
+    let paidCents = 0;
+    let hasEstimated = false;
+    for (const { id } of kit(role, mode)) {
+      const state = selections[id] || {};
+      const range = priceRange(id, priceCondition(id, mode, state.condition));
+      if (state.bought && Number.isFinite(state.paid) && state.paid >= 0) {
+        paidCents += Math.round(state.paid * 100);
+      } else {
+        const target = state.bought ? estimated : remaining;
+        target[0] += range[0];
+        target[1] += range[1];
+        hasEstimated ||= Boolean(state.bought);
+      }
+    }
+    return { remaining, estimated, paid: paidCents / 100, hasEstimated };
+  }
+
   HK.gear = {
+    calculateBudget,
     kit,
     priceCondition,
     priceRange,
@@ -56,28 +77,10 @@
       function condition(id) { return priceCondition(id, mode.value, preference(id).condition); }
 
       function totals() {
-        const remaining = [0, 0];
-        const estimated = [0, 0];
-        let paidCents = 0;
-        let hasEstimated = false;
-
+        const { remaining, estimated, paid, hasEstimated } = calculateBudget(role.value, mode.value, selections);
         for (const [id, control] of controls) {
-          if (!control.plan) continue;
-          const state = preference(id);
-          const range = priceRange(id, condition(id));
-          control.plan.price.textContent = formatRange(range);
-          if (!state.bought) {
-            remaining[0] += range[0];
-            remaining[1] += range[1];
-          } else if (Number.isFinite(state.paid) && state.paid >= 0) {
-            paidCents += Math.round(state.paid * 100);
-          } else {
-            hasEstimated = true;
-            estimated[0] += range[0];
-            estimated[1] += range[1];
-          }
+          if (control.plan) control.plan.price.textContent = formatRange(priceRange(id, condition(id)));
         }
-        const paid = paidCents / 100;
         byId("gear-total").textContent = formatRange([remaining[0] + estimated[0] + paid, remaining[1] + estimated[1] + paid]);
         byId("gear-remaining").textContent = formatRange(remaining);
         byId("gear-spent").textContent = formatRubles(paid);

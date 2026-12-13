@@ -8,6 +8,7 @@
   const isPosition = position => Object.prototype.hasOwnProperty.call(data.benchmarks, position);
   const historyLimit = 12;
   let applyQuizPosition;
+  let pendingQuizPosition;
 
   function drawRadar(values, benchmark, canvas = byId("profile-radar"), printing = false) {
     const width = canvas.clientWidth;
@@ -178,7 +179,9 @@
     getGaps,
     drawRadar,
     useQuizPosition(position) {
-      if (isPosition(position)) applyQuizPosition(position);
+      if (!isPosition(position)) return;
+      if (applyQuizPosition) applyQuizPosition(position);
+      else pendingQuizPosition = position;
     },
     start() {
       const form = byId("profile-form");
@@ -236,6 +239,10 @@
         position.value = value;
         hasChosenPosition = true;
       };
+      if (pendingQuizPosition) {
+        applyQuizPosition(pendingQuizPosition);
+        pendingQuizPosition = undefined;
+      }
       position.addEventListener("change", () => { hasChosenPosition = Boolean(position.value); });
       form.addEventListener("input", event => {
         byId("profile-status").textContent = "";

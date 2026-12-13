@@ -22,6 +22,15 @@
     return node;
   }
 
+  function quizRound() {
+    const terms = HK.data.basics.terms;
+    const bank = data.groups.flatMap(group => group.map(index => {
+      const [term, definition] = terms[index];
+      return [definition, [term, ...group.filter(other => other !== index).map(other => terms[other][0])], definition];
+    })).concat(data.extra);
+    return shuffle(bank).slice(0, count);
+  }
+
   function trivia() {
     const root = byId("hockey-trivia");
     element("h2", data.title, root);
@@ -31,11 +40,6 @@
     const feedback = element("p", undefined, root);
     feedback.setAttribute("role", "status");
     const controls = element("div", undefined, root);
-    const terms = HK.data.basics.terms;
-    const bank = data.groups.flatMap(group => group.map(index => {
-      const [term, definition] = terms[index];
-      return [definition, [term, ...group.filter(other => other !== index).map(other => terms[other][0])], definition];
-    })).concat(data.extra);
     let questions, index, score;
 
     function updateBest() {
@@ -44,7 +48,7 @@
     }
 
     function start() {
-      questions = shuffle(bank).slice(0, count);
+      questions = quizRound();
       index = score = 0;
       show();
     }
@@ -140,7 +144,7 @@
   }
 
   HK.comfort = {
-    refreshQuestions,
+    refreshQuestions, trivia, quizRound,
     summary(parent) {
       const best = storage.get("triviaBest");
       element("p", Number.isInteger(best) ? data.best + " · " + best + " " + data.of + " " + count : data.noBest, parent);
@@ -150,7 +154,6 @@
       element("a", data.audienceLabel, parent).href = "#/home/home-audience";
     },
     start() {
-      trivia();
       unanswered();
       document.querySelectorAll("[data-comfort-about]").forEach(node => { node.textContent = data.about; });
       select(byId("text-settings"), data.sizes, "textSize", data.textLabel, value => {

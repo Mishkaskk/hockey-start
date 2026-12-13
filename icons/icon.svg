@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Хоккейный старт</title>
+  <rect x="0" y="0" width="512" height="512" rx="96" fill="#102744"/>
+  <rect x="112" y="146" width="288" height="220" rx="62" fill="none" stroke="#eef7ff" stroke-width="14"/>
+  <path d="M256 153v206" stroke="#ff9a94" stroke-width="12"/>
+  <circle cx="256" cy="256" r="44" fill="#102744" stroke="#ff9a94" stroke-width="12"/>
+  <circle cx="256" cy="256" r="15" fill="#eef7ff"/>
+</svg>

@@ -174,6 +174,17 @@
     return result;
   }
 
+  function calendarText(title, date, time, note, created, id) {
+    const stamp = created.toISOString().replace(/[-:]|\.\d{3}/g, "");
+    const start = date.replace(/-/g, "") + "T" + time.replace(":", "") + "00";
+    const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Hockey Start//Recruitment reminder//RU",
+      "BEGIN:VEVENT", "UID:" + id + "@hockey-start.local", "DTSTAMP:" + stamp, "DTSTART:" + start,
+      "SUMMARY:" + icsText(title.trim()), "DESCRIPTION:" + icsText(note),
+      "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:" + icsText(title.trim()),
+      "END:VALARM", "END:VEVENT", "END:VCALENDAR"];
+    return lines.map(fold).join("\r\n") + "\r\n";
+  }
+
   function buildCalendar() {
     const { form, submit, status } = formIn("family-calendar", data.calendarTitle, data.calendarSubmit, data.calendarHint);
     const [title, date, time, note] = data.calendarFields.map((label, index) =>
@@ -194,15 +205,10 @@
         (form.querySelector(":invalid") || (!title.value.trim() ? title : date)).focus();
         return;
       }
-      const stamp = new Date().toISOString().replace(/[-:]|\.\d{3}/g, "");
-      const start = date.value.replace(/-/g, "") + "T" + time.value.replace(":", "") + "00";
-      const id = globalThis.crypto?.randomUUID?.() || stamp + "-" + Math.random().toString(36).slice(2);
-      const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Hockey Start//Recruitment reminder//RU",
-        "BEGIN:VEVENT", "UID:" + id + "@hockey-start.local", "DTSTAMP:" + stamp, "DTSTART:" + start,
-        "SUMMARY:" + icsText(title.value.trim()), "DESCRIPTION:" + icsText(note.value),
-        "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:" + icsText(title.value.trim()),
-        "END:VALARM", "END:VEVENT", "END:VCALENDAR"];
-      const url = URL.createObjectURL(new Blob([lines.map(fold).join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" }));
+      const created = new Date();
+      const id = globalThis.crypto?.randomUUID?.() || created.getTime() + "-" + Math.random().toString(36).slice(2);
+      const content = calendarText(title.value, date.value, time.value, note.value, created, id);
+      const url = URL.createObjectURL(new Blob([content], { type: "text/calendar;charset=utf-8" }));
       const anchor = element("a", undefined, document.body);
       anchor.href = url;
       anchor.download = "hockey-start-" + date.value + ".ics";
@@ -299,7 +305,7 @@
   }
 
   HK.family = {
-    measurements, validWeek, renderWeek, summary,
+    calendarText, measurements, validWeek, renderWeek, summary, buildChecklists, buildFit, buildCalendar,
     renderProfileFit() {
       const saved = storage.get("fitMeasurements");
       const node = byId("family-profile-fit");
@@ -308,9 +314,6 @@
     },
     start() {
       byId("family-home-link").textContent = data.heading;
-      buildChecklists();
-      buildFit();
-      buildCalendar();
     }
   };
 }());

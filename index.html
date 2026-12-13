@@ -7,7 +7,12 @@
   <meta property="og:title" content="Хоккейный старт">
   <meta property="og:description" content="Первые шаги на льду: секции, экипировка, тренировки и тест на позицию для юного хоккеиста.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Ctext%20x%3D%2232%22%20y%3D%2251%22%20font-size%3D%2252%22%20text-anchor%3D%22middle%22%3E%F0%9F%8F%92%3C%2Ftext%3E%3C%2Fsvg%3E">
+  <meta property="og:image" content="https://mishkaskk.github.io/hockey-start/icons/social.png">
+  <meta property="og:image:alt" content="Хоккейный старт — схема ледовой площадки">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#102744">
   <script src="js/storage.js"></script>
@@ -23,10 +28,11 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <a class="skip" href="#main">К содержанию</a>
+  <svg class="icon-sprite" aria-hidden="true"><symbol id="icon-stick" viewBox="0 0 24 24"><path d="M19 3 12 17H5a2 2 0 0 0 0 4h7a3 3 0 0 0 2.7-1.6L22 4Z"/></symbol><symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M14 5l7 7-7 7-1.4-1.4 4.6-4.6H3v-2h14.2l-4.6-4.6Z"/></symbol></svg>
+  <a class="skip" href="#main">Перейти к содержанию</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#/home"><span class="brand-icon" aria-hidden="true">🏒</span><span data-site-name>Хоккейный старт</span></a>
+      <a class="brand" href="#/home"><span class="brand-icon" aria-hidden="true"><svg class="ui-icon" focusable="false"><use href="#icon-stick"></use></svg></span><span data-site-name>Хоккейный старт</span></a>
       <button class="menu-button" type="button" aria-controls="site-nav" aria-expanded="false">Меню <span aria-hidden="true">☰</span></button>
       <nav id="site-nav" aria-label="Основное меню">
         <a href="#/home">Главная</a>
@@ -53,6 +59,7 @@
   </header>
 
   <div class="notice wrap" role="status" id="storage-notice"></div>
+  <aside class="notice wrap actions" id="site-update" hidden></aside>
 
   <main id="main" class="wrap" tabindex="-1">
     <section data-route="home" aria-labelledby="home-title">
@@ -89,11 +96,11 @@
         <div id="home-audience" tabindex="-1"><label id="audience-settings"></label></div>
         <div class="cards" id="audience-cards"></div>
         <div class="cards" id="home-default-cards">
-          <a class="card" href="#/basics"><span class="card-icon" aria-hidden="true">🏒</span><h3>Азы хоккея</h3><p>Правила игры и первые шаги на льду.</p><span class="arrow" aria-hidden="true">→</span></a>
-          <a class="card" href="#/choose"><span class="card-icon" aria-hidden="true">📍</span><h3>Выбор секции</h3><p>Как найти группу и о чём спросить тренера.</p><span class="arrow" aria-hidden="true">→</span></a>
-          <a class="card" href="#/gear"><span class="card-icon" aria-hidden="true">⛸️</span><h3>Экипировка</h3><p>Что пригодится на первых занятиях.</p><span class="arrow" aria-hidden="true">→</span></a>
-          <a class="card" href="#/quiz"><span class="card-icon" aria-hidden="true">🥅</span><h3>Тест на позицию</h3><p>Какая роль на льду вам ближе?</p><span class="arrow" aria-hidden="true">→</span></a>
-          <a class="card" href="#/training"><span class="card-icon" aria-hidden="true">⏱️</span><h3>Тренировки</h3><p>Из чего состоит занятие в хоккейной группе.</p><span class="arrow" aria-hidden="true">→</span></a>
+          <a class="card" href="#/basics"><span class="card-icon" aria-hidden="true"><svg class="ui-icon" focusable="false"><use href="#icon-stick"></use></svg></span><h3>Азы хоккея</h3><p>Правила игры и первые шаги на льду.</p><span class="arrow" aria-hidden="true"><svg class="ui-icon" focusable="false"><use href="#icon-arrow"></use></svg></span></a>
+          <a class="card" href="#/choose"><span class="card-icon" aria-hidden="true">📍</span><h3>Выбор секции</h3><p>Как найти группу и о чём спросить тренера.</p><span class="arrow" aria-hidden="true"><svg class="ui-icon" focusable="false"><use href="#icon-arrow"></use></svg></span></a>
+          <a class="card" href="#/gear"><span class="card-icon" aria-hidden="true">⛸️</span><h3>Экипировка</h3><p>Что пригодится на первых занятиях.</p><span class="arrow" aria-hidden="true"><svg class="ui-icon" focusable="false"><use href="#icon-arrow"></use></svg></span></a>
+          <a class="card" href="#/quiz"><span class="card-icon" aria-hidden="true">🥅</span><h3>Тест на позицию</h3><p>Какая роль на льду вам ближе?</p><span class="arrow" aria-hidden="true"><svg class="ui-icon" focusable="false"><use href="#icon-arrow"></use></svg></span></a>
+          <a class="card" href="#/training"><span class="card-icon" aria-hidden="true">⏱️</span><h3>Тренировки</h3><p>Из чего состоит занятие в хоккейной группе.</p><span class="arrow" aria-hidden="true"><svg class="ui-icon" focusable="false"><use href="#icon-arrow"></use></svg></span></a>
         </div>
       </div>
 
@@ -267,8 +274,8 @@
         <div id="profile-history" class="detail-body"></div>
       </article>
     </section>
-    <section class="inner-page learning" data-route="plan" hidden>
-      <h1 tabindex="-1" data-plan-link></h1>
+    <section class="inner-page learning" data-route="plan" aria-labelledby="plan-title" hidden>
+      <h1 id="plan-title" tabindex="-1" data-plan-link></h1>
       <div id="plan-print"></div>
       <div id="plan-summary" class="form-stack"></div>
       <div class="panel home-block" data-my-data></div>

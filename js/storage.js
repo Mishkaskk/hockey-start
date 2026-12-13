@@ -4,6 +4,7 @@
   const HK = window.HK = window.HK || {};
   const memory = Object.create(null);
   const prefix = "hk_";
+  const isolated = document.documentElement.hasAttribute("data-hk-test");
   let storageUnavailable = false;
 
   function useMemory() {
@@ -33,7 +34,7 @@
     },
     snapshot() {
       const keys = new Set(Object.keys(memory));
-      if (!storageUnavailable) {
+      if (!isolated && !storageUnavailable) {
         try {
           const store = window.localStorage;
           for (let index = 0; index < store.length; index += 1) keys.add(store.key(index));
@@ -49,6 +50,11 @@
       return result;
     },
     replace(values) {
+      if (isolated) {
+        Object.keys(memory).forEach(key => { if (key.startsWith(prefix)) delete memory[key]; });
+        Object.entries(values).forEach(([key, value]) => { memory[key] = JSON.stringify(value); });
+        return true;
+      }
       if (storageUnavailable) return false;
       try {
         const store = window.localStorage;
@@ -68,7 +74,7 @@
     showNotice,
     get(key, fallback = null) {
       const storageKey = prefix + key;
-      if (!storageUnavailable) {
+      if (!isolated && !storageUnavailable) {
         try {
           const value = window.localStorage.getItem(storageKey);
           if (value === null) delete memory[storageKey];
@@ -96,7 +102,7 @@
 
       // В памяти остаются и записи, сделанные до сбоя браузерного хранилища.
       memory[storageKey] = encoded;
-      if (!storageUnavailable) {
+      if (!isolated && !storageUnavailable) {
         try {
           window.localStorage.setItem(storageKey, encoded);
         } catch {

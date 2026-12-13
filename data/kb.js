@@ -111,7 +111,7 @@
   });
   HK.data.family.questions.forEach(([question, answer, link, alias], index) => {
     records.push({ id: "family-" + index, topic: HK.data.family.heading, questions: [question],
-      keywords: [], synonyms: [alias], answer, related: ["family-2", "family-4", "family-9"], link });
+      keywords: [], synonyms: alias.split("|"), answer, related: ["family-2", "family-4", "family-9"], link });
   });
   HK.data.comfort.extra.forEach(([question, , answer], index) => {
     records.push({ id: "comfort-" + index, topic: HK.data.comfort.title, questions: [question],

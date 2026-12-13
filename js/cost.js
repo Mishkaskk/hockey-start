@@ -245,7 +245,7 @@
 
   HK.cost = {
     calculate,
-    start() {
+    labels() {
       document.querySelectorAll("[data-cost-title]").forEach(node => { node.textContent = data.title; });
       Object.entries({ "cost-home-title": data.homeTitle, "cost-home-text": data.homeText,
         "cost-home-step-title": data.homeStep[0], "cost-home-step-text": data.homeStep[1],
@@ -255,6 +255,9 @@
       const coverage = data.priceDate + " · " + config.lastPricesCheck + ". " + data.priceCoverage;
       byId("gear-price-coverage").textContent = coverage;
       sectionLink(byId("cost-basics-link"), "#/cost", data.basicsLink);
+      return coverage;
+    },
+    start(coverage) {
       const page = byId("cost-content");
       const intro = element("article", undefined, page);
       intro.className = "panel form-stack";
