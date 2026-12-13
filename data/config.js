@@ -4,6 +4,8 @@
   const HK = window.HK = window.HK || {};
   HK.data = HK.data || {};
   HK.data.config = {
+    siteVersion: "1.1.0",
+    updatedAt: "13.12.2026",
     siteName: "Хоккейный старт",
     year: 2026,
     author: "",

@@ -33,6 +33,7 @@
         <a href="#/basics">Азы хоккея</a>
         <a href="#/quiz">Тест</a>
         <a href="#/profile">Профиль</a>
+        <a href="#/plan" data-plan-link></a>
         <a href="#/choose">Выбор секции</a>
         <a href="#/cost" data-cost-title></a>
         <a href="#/gear">Экипировка</a>
@@ -74,6 +75,7 @@
         <div><h2 id="cost-home-title"></h2><p id="cost-home-text"></p></div>
         <a class="primary" href="#/cost" data-cost-title></a>
       </article>
+      <a class="source-link" href="#/plan" data-plan-link></a>
       <div class="home-block" id="home-progress" hidden>
         <h2>Ваш прогресс</h2>
         <p id="progress-position" hidden></p>
@@ -257,6 +259,13 @@
         <div id="profile-history" class="detail-body"></div>
       </article>
     </section>
+    <section class="inner-page learning" data-route="plan" hidden>
+      <h1 tabindex="-1" data-plan-link></h1>
+      <div id="plan-print"></div>
+      <div id="plan-summary" class="form-stack"></div>
+      <div class="panel home-block" data-my-data></div>
+    </section>
+
     <section class="inner-page learning" data-route="choose" aria-labelledby="choose-title" hidden>
       <h1 id="choose-title" tabindex="-1">Выбор секции</h1>
       <p class="intro">Сравните до трёх групп и запишите, что узнали на пробных занятиях.</p>
@@ -465,6 +474,7 @@
           <dl><dt>Автор</dt><dd id="project-author"></dd><dt>Город</dt><dd id="project-city"></dd></dl>
         </article>
       </div>
+      <div class="panel home-block" data-my-data></div>
     </section>
   </main>
 
@@ -473,6 +483,7 @@
       <div><strong data-site-name>Хоккейный старт</strong> <span id="project-year"></span><p>Информация носит справочный характер, перед занятиями проконсультируйтесь с тренером и врачом</p></div>
       <a href="#/about">О проекте</a>
     </div>
+    <small class="wrap site-version" id="site-version"></small>
   </footer>
 
   <button class="chat-launcher" id="chat-open" type="button" aria-controls="chat-dialog" aria-expanded="false" aria-haspopup="dialog">
@@ -494,6 +505,7 @@
         </div>
       </form>
       <div class="chat-footer">
+        <a class="source-link" href="#/plan" data-plan-link id="chat-plan-link"></a>
         <button id="chat-clear" class="chat-chip" type="button">Очистить чат</button>
         <p id="chat-status" role="status"></p>
       </div>
@@ -509,6 +521,7 @@
   <script src="data/gear.js"></script>
   <script src="data/training.js"></script>
   <script src="data/cost.js"></script>
+  <script src="data/plan.js"></script>
   <script src="data/kb.js"></script>
   <script src="js/core.js"></script>
   <script src="js/nav.js"></script>
@@ -522,6 +535,7 @@
   <script src="js/training.js"></script>
   <script src="js/cost.js"></script>
   <script src="js/chat.js"></script>
+  <script src="js/plan.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

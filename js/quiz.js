@@ -39,6 +39,7 @@
 
   HK.quiz = {
     score,
+    validResult,
     start() {
       const form = byId("quiz-form");
       const resultPanel = byId("quiz-result");

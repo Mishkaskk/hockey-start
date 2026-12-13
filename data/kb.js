@@ -101,6 +101,14 @@
       link: "cost"
     });
   });
+  const planAliases = ["мой план|личный план", "печать плана|распечатать план",
+    "скачать пдф|план pdf", "экспорт данных|скачать данные",
+    "импорт данных|восстановить данные", "сбросить данные|удалить сохранения"];
+  HK.data.plan.questions.forEach(([question, answer], index) => {
+    records.push({ id: "plan-" + index, topic: HK.data.plan.title, questions: [question],
+      keywords: [], synonyms: planAliases[index].split("|"), answer,
+      related: ["plan-0", "plan-3", "plan-4"].filter(id => id !== "plan-" + index), link: "plan" });
+  });
   HK.data.kb = {
     records, quick,
     typing: "Помощник печатает…",

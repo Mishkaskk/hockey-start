@@ -33,6 +33,8 @@
   document.getElementById("project-city").textContent = config.city || config.unset;
   document.getElementById("checked-date").textContent = config.checkedDate || config.unchecked;
 
+  HK.storage.migrate();
+  document.getElementById("site-version").textContent = "v" + config.siteVersion + " · " + config.updatedAt;
   HK.storage.showNotice();
   HK.theme.start();
   const closeMenu = HK.nav.start();
@@ -45,11 +47,13 @@
   HK.training.start();
   const showCost = HK.cost.start();
   HK.chat.start();
+  HK.plan.start();
   HK.motion.start();
   HK.router.start(route => {
     closeMenu();
     if (route === "home") renderProgress();
     if (route === "profile") showProfile();
+    if (route === "plan") HK.plan.render();
     if (route === "cost") showCost();
   });
 }());

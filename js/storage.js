@@ -19,7 +19,52 @@
     }
   }
 
+  const migrations = [() => HK.basics.readSteps()];
+
   HK.storage = {
+    version: migrations.length,
+    migrate() {
+      const current = this.get("schema_version", 0);
+      if (Number.isInteger(current) && current > this.version) return;
+      for (let index = Number.isInteger(current) && current > 0 ? current : 0; index < migrations.length; index += 1) {
+        migrations[index]();
+        this.set("schema_version", index + 1);
+      }
+    },
+    snapshot() {
+      const keys = new Set(Object.keys(memory));
+      if (!storageUnavailable) {
+        try {
+          const store = window.localStorage;
+          for (let index = 0; index < store.length; index += 1) keys.add(store.key(index));
+        } catch { useMemory(); }
+      }
+      const result = {};
+      const missing = Symbol();
+      for (const key of keys) {
+        if (!key?.startsWith(prefix)) continue;
+        const value = this.get(key.slice(prefix.length), missing);
+        if (value !== missing) result[key] = value;
+      }
+      return result;
+    },
+    replace(values) {
+      if (storageUnavailable) return false;
+      try {
+        const store = window.localStorage;
+        const previous = Object.fromEntries(Array.from({ length: store.length }, (_, index) => store.key(index))
+          .filter(key => key?.startsWith(prefix)).map(key => [key, store.getItem(key)]));
+        try {
+          for (const key of Object.keys(previous)) store.removeItem(key);
+          for (const [key, value] of Object.entries(values)) store.setItem(key, JSON.stringify(value));
+        } catch (error) {
+          for (const key of Object.keys(values)) store.removeItem(key);
+          for (const [key, value] of Object.entries(previous)) store.setItem(key, value);
+          throw error;
+        }
+        return true;
+      } catch { useMemory(); return false; }
+    },
     showNotice,
     get(key, fallback = null) {
       const storageKey = prefix + key;

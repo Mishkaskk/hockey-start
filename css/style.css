@@ -587,3 +587,41 @@ details > :is(.detail-body, ul, ol) { transform-origin: top; }
 }
 #cost-content .budget-totals dd { font-variant-numeric: tabular-nums; min-height: 3.2em; }
 #cost-content .budget-totals dd, .cost-chart strong { overflow-wrap: anywhere; }
+
+.site-version { display: block; padding-block: .25rem .75rem; }
+#plan-print, #plan-summary { margin-top: 1rem; }
+#plan-summary p, #plan-summary li { overflow-wrap: anywhere; }
+#plan-summary ul { margin-block: 0; padding-inline-start: 1.25rem; }
+.plan-radar { display: block; width: 100%; max-width: 33rem; height: 15rem; }
+.plan-upload { display: grid; gap: .35rem; min-width: 0; }
+.plan-upload input { min-width: 0; max-width: 100%; }
+:root {
+  --print-paper: #fff;
+  --print-text: #000;
+  --print-chart-grid: #7189a2;
+  --print-chart-text: #102744;
+  --print-chart-reference: #aa2b29;
+  --print-chart-reference-fill: #aa2b2914;
+  --print-chart-value: #195db2;
+  --print-chart-value-fill: #195db22c;
+}
+@page { size: A4; margin: 14mm; }
+@media print {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    color: var(--print-text) !important;
+    background: var(--print-paper) !important;
+    box-shadow: none !important;
+  }
+  .site-header, .skip, .chat-launcher, .chat-dialog, .footer, #storage-notice,
+  #plan-print, [data-my-data], .printing-plan main > section:not([data-route="plan"]) {
+    display: none !important;
+  }
+  main.wrap { width: 100%; overflow: visible; padding: 0; }
+  #plan-summary .panel { break-inside: avoid; }
+  #plan-summary { display: block; }
+  #plan-summary .panel + .panel { margin-top: .8rem; }
+}
+
+.chat-footer { flex-wrap: wrap; }

@@ -88,6 +88,7 @@
     render();
   }
   HK.choose = {
+    score,
     start() {
       const saved = HK.storage.get("sectionPlanner") || {};
       let sections = readSections(saved.sections);

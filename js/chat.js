@@ -104,9 +104,9 @@
         node.className = "chat-message chat-" + role;
         element("strong", role === "user" ? "Вы" : "Помощник", node);
         element("p", text, node);
-        if (role === "bot" && link === "cost") {
-          const anchor = element("a", HK.data.cost.title, node);
-          anchor.href = "#/cost";
+        if (role === "bot" && (link === "cost" || link === "plan")) {
+          const anchor = element("a", HK.data[link].title, node);
+          anchor.href = "#/" + link;
           anchor.className = "source-link";
           anchor.addEventListener("click", () => dialog.close());
         }
@@ -193,6 +193,7 @@
         launcher.setAttribute("aria-expanded", "false");
         launcher.focus();
       });
+      byId("chat-plan-link").addEventListener("click", () => dialog.close());
       byId("chat-close").addEventListener("click", () => dialog.close());
       form.addEventListener("submit", event => {
         event.preventDefault();

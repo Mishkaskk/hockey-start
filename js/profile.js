@@ -9,16 +9,15 @@
   const historyLimit = 12;
   let applyQuizPosition;
 
-  function drawRadar(values, benchmark) {
-    const canvas = byId("profile-radar");
+  function drawRadar(values, benchmark, canvas = byId("profile-radar"), printing = false) {
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
     if (!width || !height) return;
     const context = canvas.getContext("2d");
     if (!context) return;
 
-    const styles = getComputedStyle(canvas);
-    const color = name => styles.getPropertyValue(name).trim();
+    const styles = getComputedStyle(printing ? document.documentElement : canvas);
+    const color = name => styles.getPropertyValue(printing ? name.replace("--chart-", "--print-chart-") : name).trim();
     const axisColor = color("--chart-grid");
     const textColor = color("--chart-text");
     const ratio = window.devicePixelRatio || 1;
@@ -177,6 +176,7 @@
 
   HK.profile = {
     getGaps,
+    drawRadar,
     useQuizPosition(position) {
       if (isPosition(position)) applyQuizPosition(position);
     },
