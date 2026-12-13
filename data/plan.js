@@ -20,6 +20,8 @@
     erase: "Удалить все данные сайта в этом браузере? Сначала можно скачать резервную копию.",
     current: "Сейчас сохранено", incoming: "В файле", restart: "После подтверждения страница обновится.",
     labels: {
+      familyChecklist0: "подготовка к просмотру", familyChecklist1: "подготовка к тренировке",
+      fitMeasurements: "мерки профиля", practiceWeek: "план упражнений",
       theme: "тема", quizResult: "тест", profile: "профиль и история", beginnerSteps: "шаги новичка",
       chatHistory: "чат", sectionPlanner: "секции", gearBudget: "экипировка",
       budgetReadiness: "чек-лист готовности", seasonBudget: "смета сезона"

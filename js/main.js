@@ -47,6 +47,7 @@
   HK.training.start();
   const showCost = HK.cost.start();
   HK.chat.start();
+  HK.family.start();
   HK.plan.start();
   HK.motion.start();
   HK.router.start(route => {

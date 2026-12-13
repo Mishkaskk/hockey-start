@@ -109,6 +109,10 @@
       keywords: [], synonyms: planAliases[index].split("|"), answer,
       related: ["plan-0", "plan-3", "plan-4"].filter(id => id !== "plan-" + index), link: "plan" });
   });
+  HK.data.family.questions.forEach(([question, answer, link, alias], index) => {
+    records.push({ id: "family-" + index, topic: HK.data.family.heading, questions: [question],
+      keywords: [], synonyms: [alias], answer, related: ["family-2", "family-4", "family-9"], link });
+  });
   HK.data.kb = {
     records, quick,
     typing: "Помощник печатает…",

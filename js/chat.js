@@ -104,8 +104,8 @@
         node.className = "chat-message chat-" + role;
         element("strong", role === "user" ? "Вы" : "Помощник", node);
         element("p", text, node);
-        if (role === "bot" && (link === "cost" || link === "plan")) {
-          const anchor = element("a", HK.data[link].title, node);
+        if (role === "bot" && ["cost", "plan", "basics", "gear", "choose", "profile"].includes(link)) {
+          const anchor = element("a", HK.data[link].title || document.querySelector('[data-route="' + link + '"] h1').textContent, node);
           anchor.href = "#/" + link;
           anchor.className = "source-link";
           anchor.addEventListener("click", () => dialog.close());

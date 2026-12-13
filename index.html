@@ -76,6 +76,7 @@
         <a class="primary" href="#/cost" data-cost-title></a>
       </article>
       <a class="source-link" href="#/plan" data-plan-link></a>
+      <a class="source-link" id="family-home-link" href="#/basics"></a>
       <div class="home-block" id="home-progress" hidden>
         <h2>Ваш прогресс</h2>
         <p id="progress-position" hidden></p>
@@ -192,6 +193,7 @@
           </div>
         </details>
       </div>
+      <div id="family-checklists" class="home-block accordion"></div>
     </section>
     <section class="inner-page learning" data-route="quiz" aria-labelledby="quiz-title" hidden>
       <h1 id="quiz-title" tabindex="-1">Тест на позицию</h1>
@@ -249,6 +251,8 @@
       <article class="panel home-block">
         <h2>Что прокачать</h2>
         <div id="profile-advice" class="detail-body"></div>
+        <p id="family-profile-fit" hidden></p>
+        <section id="family-week" class="home-block form-stack"></section>
       </article>
       <article class="panel home-block">
         <div class="actions history-heading">
@@ -334,6 +338,7 @@
           <p>Если условия вызывают сомнения, обсудите их с руководителем секции до оплаты и выхода ребёнка на лёд.</p>
         </details>
       </div>
+      <article id="family-calendar" class="panel home-block form-stack"></article>
     </section>
     <section class="inner-page learning" data-route="cost" aria-labelledby="cost-title" hidden>
       <h1 id="cost-title" tabindex="-1" data-cost-title></h1>
@@ -394,6 +399,7 @@
           <ul id="gear-mistakes"></ul>
         </details>
       </div>
+      <article id="family-fit" class="panel home-block form-stack"></article>
     </section>
     <section class="inner-page learning" data-route="training" aria-labelledby="training-title" hidden>
       <h1 id="training-title" tabindex="-1">Тренировки</h1>
@@ -522,6 +528,7 @@
   <script src="data/training.js"></script>
   <script src="data/cost.js"></script>
   <script src="data/plan.js"></script>
+  <script src="data/family.js"></script>
   <script src="data/kb.js"></script>
   <script src="js/core.js"></script>
   <script src="js/nav.js"></script>
@@ -535,6 +542,7 @@
   <script src="js/training.js"></script>
   <script src="js/cost.js"></script>
   <script src="js/chat.js"></script>
+  <script src="js/family.js"></script>
   <script src="js/plan.js"></script>
   <script src="js/main.js"></script>
 </body>

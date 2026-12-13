@@ -625,3 +625,9 @@ details > :is(.detail-body, ul, ol) { transform-origin: top; }
 }
 
 .chat-footer { flex-wrap: wrap; }
+
+.family-form { min-width: 0; }
+.family-form label { display: grid; gap: .3rem; min-width: 0; }
+.family-form input, .family-form textarea { min-width: 0; max-width: 100%; }
+#family-week fieldset { margin: 0; }
+#family-checklists, #family-week, #family-fit, #family-calendar { min-width: 0; }

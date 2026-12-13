@@ -14,6 +14,10 @@
   const ratings = value => object(value) && Object.values(value).every(rating =>
     ["", "yes", "partial", "no"].includes(rating));
   const validators = {
+    familyChecklist0: checks([HK.data.family.lists[0][1].length]),
+    familyChecklist1: checks([HK.data.family.lists[1][1].length]),
+    fitMeasurements: HK.family.measurements,
+    practiceWeek: HK.family.validWeek,
     theme: value => ["auto", "dark", "light"].includes(value),
     quizResult: HK.quiz.validResult,
     beginnerSteps: checks([6, 7]),
@@ -252,6 +256,7 @@
       element("p", HK.data.config.priceNote, budget);
     } else link(budget, "gear", data.gearEmpty);
 
+    HK.family.summary(card(HK.data.family.heading));
     const steps = card(data.steps);
     const saved = HK.basics.readSteps();
     if (Array.isArray(saved)) {

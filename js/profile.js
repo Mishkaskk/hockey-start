@@ -255,6 +255,7 @@
         renderHistory(history);
         byId("history-status").textContent = "";
         byId("profile-status").textContent = data.saved;
+        HK.family.renderWeek();
       });
       byId("history-clear").addEventListener("click", () => {
         if (!history.length || !window.confirm(data.clearConfirm)) return;
@@ -278,6 +279,8 @@
           if (result && isPosition(result.position)) position.value = result.position;
         }
         update(true);
+        HK.family.renderWeek();
+        HK.family.renderProfileFit();
       };
     }
   };
