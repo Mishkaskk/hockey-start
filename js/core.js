@@ -44,6 +44,7 @@
           : section.querySelector("h1").textContent + " | " + HK.data.config.siteName;
 
         onRoute(section.dataset.route);
+        HK.motion.route(section);
         if (moveFocus) {
           section.querySelector("h1").focus({ preventScroll: true });
           window.scrollTo(0, 0);

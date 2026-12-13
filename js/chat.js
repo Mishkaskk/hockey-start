@@ -110,6 +110,7 @@
           anchor.className = "source-link";
           anchor.addEventListener("click", () => dialog.close());
         }
+        return node;
       }
 
       function append(role, text, link) {
@@ -120,7 +121,7 @@
           history.shift();
           log.firstElementChild.remove();
         }
-        messageNode(message);
+        HK.motion.enter(messageNode(message), 0, 6);
         HK.storage.set(key, history);
         clear.disabled = false;
         log.scrollTop = log.scrollHeight;
@@ -152,13 +153,22 @@
         append("user", text);
         try {
           const answer = await getAnswer(text, { profile: HK.storage.get("profile") });
+          if (!HK.motion.reduced.matches && initialSession === session) {
+            status.dataset.typing = "";
+            status.textContent = data.typing;
+            await new Promise(resolve => setTimeout(resolve, HK.motion.duration("normal")));
+          }
           if (initialSession !== session) return;
+          status.textContent = "";
           append("bot", answer.text, answer.link);
           showSuggestions(answer.suggestions);
         } catch {
           if (initialSession === session) status.textContent = data.failure;
         } finally {
-          if (initialSession === session) busy = false;
+          if (initialSession === session) {
+            delete status.dataset.typing;
+            busy = false;
+          }
         }
       }
 
@@ -174,6 +184,7 @@
       launcher.addEventListener("click", () => {
         if (dialog.open) return;
         dialog.showModal();
+        HK.motion.enter(dialog, 0, 10);
         launcher.setAttribute("aria-expanded", "true");
         byId("chat-title").focus();
         log.scrollTop = log.scrollHeight;
@@ -190,6 +201,7 @@
       input.addEventListener("input", () => { status.textContent = ""; });
       clear.addEventListener("click", () => {
         if (!history.length || !window.confirm(data.clearConfirm)) return;
+        delete status.dataset.typing;
         session += 1;
         busy = false;
         history = [];

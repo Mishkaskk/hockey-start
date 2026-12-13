@@ -149,6 +149,7 @@
       return element("dd", undefined, box);
     });
     element("p", config.priceNote, parent);
+    const displayed = [];
     const incomeOutput = element("p", undefined, parent);
     incomeOutput.setAttribute("role", "status");
     const disclaimer = element("p", data.disclaimer, parent);
@@ -197,11 +198,20 @@
       const mixed = HK.storage.get("gearBudget")?.items || {};
       const { start, month, season, threeYears, parts, share } = calculate(raw, mixed);
       feeHint.textContent = data.feeHint + " · " + formatRange(prices.recurring[state.section]) + ". " + config.priceNote;
-      [start, month, season, threeYears].forEach((range, index) => { values[index].textContent = formatRange(range); });
+      [start, month, season, threeYears].forEach((range, index) => {
+        const node = values[index];
+        const from = displayed[index] || range.map(() => 0);
+        node.setAttribute("aria-label", formatRange(range));
+        HK.motion.tween(node, "normal", t => {
+          displayed[index] = range.map((value, i) => from[i] + (value - from[i]) * t);
+          node.textContent = formatRange(displayed[index]);
+        });
+      });
       const max = Math.max(1, ...parts.map(range => range[1]));
       bars.forEach(({ bar, text }, index) => {
+        const fraction = bar.value / bar.max;
         bar.max = max;
-        bar.value = parts[index][1];
+        HK.motion.progress(bar, parts[index][1], fraction * max);
         text.textContent = formatRange(parts[index]);
       });
       incomeOutput.hidden = disclaimer.hidden = !share;

@@ -22,9 +22,12 @@
     const axisColor = color("--chart-grid");
     const textColor = color("--chart-text");
     const ratio = window.devicePixelRatio || 1;
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
+    const pixelWidth = Math.round(width * ratio);
+    const pixelHeight = Math.round(height * ratio);
+    if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+    if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
     context.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
+    context.clearRect(0, 0, width, height);
 
     const centerX = width / 2;
     const centerY = height / 2;
@@ -200,11 +203,14 @@
         });
       }
 
+      let displayed;
+      let reference;
+      const canvas = byId("profile-radar");
       function draw() {
-        drawRadar(values(), data.benchmarks[position.value]);
+        if (displayed) drawRadar(displayed, reference);
       }
 
-      function update() {
+      function update(opening = false) {
         const current = values();
         const benchmark = data.benchmarks[position.value];
         const rows = byId("profile-values");
@@ -216,7 +222,13 @@
           element("td", current[index], row);
           element("td", benchmark ? benchmark[index] : "—", row);
         });
-        draw();
+        const from = opening || !displayed ? current.map(() => 0) : displayed;
+        const previousReference = opening || !reference ? current.map(() => 0) : reference;
+        HK.motion.tween(canvas, opening ? "long" : "normal", t => {
+          displayed = current.map((value, i) => from[i] + (value - from[i]) * t);
+          reference = benchmark?.map((value, i) => previousReference[i] + (value - previousReference[i]) * t);
+          draw();
+        });
         renderAdvice(current, benchmark);
       }
 
@@ -265,7 +277,7 @@
           const result = HK.storage.get("quizResult");
           if (result && isPosition(result.position)) position.value = result.position;
         }
-        update();
+        update(true);
       };
     }
   };

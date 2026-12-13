@@ -50,13 +50,13 @@
       let index = 0;
       let currentResult = HK.storage.get("quizResult");
 
-      function showQuestion(moveFocus) {
+      function showQuestion(moveFocus, direction = 1) {
         const [question, entries] = data.questions[index];
         form.hidden = false;
         resultPanel.hidden = true;
         prompt.textContent = question;
         byId("quiz-progress").max = data.questions.length;
-        byId("quiz-progress").value = index + 1;
+        HK.motion.progress(byId("quiz-progress"), index + 1);
         byId("quiz-counter").textContent = data.counter + " " + (index + 1) + " / " + data.questions.length;
         options.replaceChildren();
         entries.forEach(([answer], value) => {
@@ -72,7 +72,10 @@
         back.disabled = index === 0;
         next.disabled = answers[index] === undefined;
         next.textContent = index === data.questions.length - 1 ? "Показать результат" : "Далее";
-        if (moveFocus) prompt.focus();
+        if (moveFocus) {
+          prompt.focus();
+          HK.motion.enter(form.querySelector("fieldset"), direction * 14, 0);
+        }
       }
 
       function showResult(moveFocus) {
@@ -89,7 +92,7 @@
           element("h3", name + " · " + percent + "%", option);
           const match = element("progress", undefined, option);
           match.max = 100;
-          match.value = percent;
+          HK.motion.progress(match, percent, 0);
           match.setAttribute("aria-label", name);
           if (rank === 0 || (rank === 1 && currentResult.close)) element("p", description, option);
         });
@@ -104,7 +107,7 @@
       back.addEventListener("click", () => {
         if (index === 0) return;
         index -= 1;
-        showQuestion(true);
+        showQuestion(true, -1);
       });
       form.addEventListener("submit", event => {
         event.preventDefault();

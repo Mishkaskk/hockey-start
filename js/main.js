@@ -45,6 +45,7 @@
   HK.training.start();
   const showCost = HK.cost.start();
   HK.chat.start();
+  HK.motion.start();
   HK.router.start(route => {
     closeMenu();
     if (route === "home") renderProgress();
