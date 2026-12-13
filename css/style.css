@@ -631,3 +631,22 @@ details > :is(.detail-body, ul, ol) { transform-origin: top; }
 .family-form input, .family-form textarea { min-width: 0; max-width: 100%; }
 #family-week fieldset { margin: 0; }
 #family-checklists, #family-week, #family-fit, #family-calendar { min-width: 0; }
+
+:root { --reading-size: 100%; font-size: var(--reading-size); }
+:root[data-text-size="large"] { --reading-size: 112.5%; }
+:root[data-text-size="largest"] { --reading-size: 125%; }
+:root[data-text-size] main :is(h1, h2, h3, p, a, button, summary) { overflow-wrap: anywhere; }
+#home-audience { margin-block: .8rem; }
+#audience-cards { margin-bottom: .85rem; }
+.audience-card { display: flex; align-items: center; min-height: 3rem; font-weight: 750; }
+#text-settings { flex-wrap: wrap; }
+#text-settings select, .theme-control select { min-width: 0; max-width: 100%; }
+#unanswered-list { overflow-wrap: anywhere; padding-inline-start: 1.25rem; }
+.trivia-answers button { text-align: start; white-space: normal; }
+.chat-feedback { margin-top: .5rem; }
+.chat-feedback button { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.chat-feedback [aria-pressed="true"] { border-color: var(--focus); background: var(--highlight); }
+.chat-copy-buffer { position: fixed; inset: 0 auto auto 0; width: 1px; height: 1px; opacity: 0; }
+@media (max-width: 40rem) {
+  .chat-dialog { height: min(94dvh, 37rem); }
+}

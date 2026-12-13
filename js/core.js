@@ -28,9 +28,10 @@
       const skip = document.querySelector(".skip");
 
       function show(moveFocus) {
-        const requested = window.location.hash.slice(2);
+        const [requested, targetId] = window.location.hash.startsWith("#/")
+          ? window.location.hash.slice(2).split("/") : [];
         const section = sections.find(item =>
-          window.location.hash === "#/" + requested && item.dataset.route === requested
+          item.dataset.route === requested
         ) || sections[0];
         const hash = "#/" + section.dataset.route;
 
@@ -46,8 +47,14 @@
         onRoute(section.dataset.route);
         HK.motion.route(section);
         if (moveFocus) {
-          section.querySelector("h1").focus({ preventScroll: true });
-          window.scrollTo(0, 0);
+          const target = targetId && document.getElementById(targetId);
+          if (target && section.contains(target) && target.hasAttribute("tabindex")) {
+            target.focus({ preventScroll: true });
+            target.scrollIntoView();
+          } else {
+            section.querySelector("h1").focus({ preventScroll: true });
+            window.scrollTo(0, 0);
+          }
         }
       }
 

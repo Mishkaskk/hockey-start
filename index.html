@@ -47,6 +47,7 @@
             <option value="dark">Тёмная</option>
           </select>
         </label>
+        <label id="text-settings" class="theme-control"></label>
       </nav>
     </div>
   </header>
@@ -85,7 +86,9 @@
 
       <div class="home-block">
         <h2>Что хотите узнать?</h2>
-        <div class="cards">
+        <div id="home-audience" tabindex="-1"><label id="audience-settings"></label></div>
+        <div class="cards" id="audience-cards"></div>
+        <div class="cards" id="home-default-cards">
           <a class="card" href="#/basics"><span class="card-icon" aria-hidden="true">🏒</span><h3>Азы хоккея</h3><p>Правила игры и первые шаги на льду.</p><span class="arrow" aria-hidden="true">→</span></a>
           <a class="card" href="#/choose"><span class="card-icon" aria-hidden="true">📍</span><h3>Выбор секции</h3><p>Как найти группу и о чём спросить тренера.</p><span class="arrow" aria-hidden="true">→</span></a>
           <a class="card" href="#/gear"><span class="card-icon" aria-hidden="true">⛸️</span><h3>Экипировка</h3><p>Что пригодится на первых занятиях.</p><span class="arrow" aria-hidden="true">→</span></a>
@@ -193,7 +196,8 @@
           </div>
         </details>
       </div>
-      <div id="family-checklists" class="home-block accordion"></div>
+      <article id="hockey-trivia" tabindex="-1" class="panel home-block form-stack"></article>
+      <div tabindex="-1" id="family-checklists" class="home-block accordion"></div>
     </section>
     <section class="inner-page learning" data-route="quiz" aria-labelledby="quiz-title" hidden>
       <h1 id="quiz-title" tabindex="-1">Тест на позицию</h1>
@@ -480,7 +484,8 @@
           <dl><dt>Автор</dt><dd id="project-author"></dd><dt>Город</dt><dd id="project-city"></dd></dl>
         </article>
       </div>
-      <div class="panel home-block" data-my-data></div>
+      <article class="panel home-block form-stack" id="unanswered-questions"><p data-comfort-about></p></article>
+    <div class="panel home-block" data-my-data></div>
     </section>
   </main>
 
@@ -529,6 +534,7 @@
   <script src="data/cost.js"></script>
   <script src="data/plan.js"></script>
   <script src="data/family.js"></script>
+  <script src="data/comfort.js"></script>
   <script src="data/kb.js"></script>
   <script src="js/core.js"></script>
   <script src="js/nav.js"></script>
@@ -543,6 +549,7 @@
   <script src="js/cost.js"></script>
   <script src="js/chat.js"></script>
   <script src="js/family.js"></script>
+  <script src="js/comfort.js"></script>
   <script src="js/plan.js"></script>
   <script src="js/main.js"></script>
 </body>

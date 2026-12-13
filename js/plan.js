@@ -18,6 +18,11 @@
     familyChecklist1: checks([HK.data.family.lists[1][1].length]),
     fitMeasurements: HK.family.measurements,
     practiceWeek: HK.family.validWeek,
+    textSize: value => Object.hasOwn(HK.data.comfort.sizes, value),
+    homeAudience: value => Object.hasOwn(HK.data.comfort.audiences, value),
+    triviaBest: value => Number.isInteger(value) && value >= 0 && value <= 10,
+    unansweredQuestions: value => Array.isArray(value) && value.length <= 50 &&
+      value.every(question => typeof question === "string" && question.length <= 300),
     theme: value => ["auto", "dark", "light"].includes(value),
     quizResult: HK.quiz.validResult,
     beginnerSteps: checks([6, 7]),
@@ -256,6 +261,7 @@
       element("p", HK.data.config.priceNote, budget);
     } else link(budget, "gear", data.gearEmpty);
 
+    HK.comfort.summary(card(HK.data.comfort.planTitle));
     HK.family.summary(card(HK.data.family.heading));
     const steps = card(data.steps);
     const saved = HK.basics.readSteps();

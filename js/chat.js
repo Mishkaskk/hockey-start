@@ -2,6 +2,7 @@
   "use strict";
   const HK = window.HK;
   const data = HK.data.kb;
+  const ui = HK.data.comfort;
   const { element } = HK;
   const byId = id => document.getElementById(id);
   const stop = new Set("а бы в во для до за из и или к как какой какая какие когда ли мне мой моему на надо нужно о об от по про с со у что это где".split(" "));
@@ -26,7 +27,23 @@
   });
   const catalogById = new Map(data.records.map(record => [record.id, record]));
   const questionFor = id => catalogById.get(id)?.questions[0];
-  const quickQuestions = data.quick.map(questionFor);
+  function quickQuestions(profile) {
+    return [profileAnswer(profile) ? ui.personalized : ui.first, ...data.quick.slice(1).map(questionFor)];
+  }
+
+  // Расстояние Левенштейна не больше единицы: вставка, удаление или замена.
+  function oneEdit(a, b) {
+    if (a.length < 5 || b.length < 5 || Math.abs(a.length - b.length) > 1) return false;
+    if (a.length > b.length) [a, b] = [b, a];
+    let i = 0, j = 0, errors = 0;
+    while (i < a.length && j < b.length) {
+      if (a[i] === b[j]) { i += 1; j += 1; continue; }
+      if (++errors > 1) return false;
+      if (a.length === b.length) i += 1;
+      j += 1;
+    }
+    return errors + (b.length - j) === 1;
+  }
   const weights = new Map();
   catalog.forEach(entry => {
     entry.aliases.forEach(word => { weights.set(word, (weights.get(word) || 0) + 1); });
@@ -35,15 +52,22 @@
   function rank(query) {
     const words = [...new Set(tokens(query))];
     return catalog.map(({ record, phrases, aliases }) => {
+      const queryParts = query.split(" ");
       const phraseScore = phrases.reduce((best, phrase) => {
-        if (phrase === query) return Math.max(best, 30);
-        if (!(" " + query + " ").includes(" " + phrase + " ")) return best;
-        return Math.max(best, phrase.includes(" ") ? 9 + tokens(phrase).length : 4);
+        if (phrase === query) return Math.max(best, 1000);
+        if (!(" " + query + " ").includes(" " + phrase + " ")) {
+          const parts = phrase.split(" ");
+          if (parts.length !== queryParts.length) return best;
+          const changed = parts.map((word, i) => [word, queryParts[i]]).filter(([a, b]) => a !== b);
+          return changed.length === 1 && oneEdit(...changed[0]) ? Math.max(best, 20 + parts.length) : best;
+        }
+        return Math.max(best, phrase.includes(" ") ? 50 + tokens(phrase).length : 4);
       }, 0);
       const matched = words.filter(word => aliases.includes(word));
+      const fuzzy = words.filter(word => !aliases.includes(word) && aliases.some(alias => oneEdit(word, alias)));
       const coverage = matched.length / Math.max(1, words.length);
       const tokenScore = matched.reduce((sum, word) => sum + (weights.get(word) <= 3 ? 3 : 1.4), 0);
-      return { record, score: phraseScore + tokenScore + coverage * matched.length };
+      return { record, score: phraseScore + tokenScore + coverage * matched.length + fuzzy.length * (matched.length ? 2.4 : 1.5) };
     }).sort((a, b) => b.score - a.score);
   }
 
@@ -65,15 +89,15 @@
   // Секрет ключа остаётся на сервере; профиль передаётся только с явного согласия.
   async function getAnswer(userText, context = {}) {
     const query = normalize(typeof userText === "string" ? userText : "");
-    if (!query) return { text: data.empty, suggestions: quickQuestions };
+    if (!query) return { text: data.empty, suggestions: quickQuestions(context.profile) };
     if (medical.test(query)) return { text: data.medical, suggestions: [questionFor("trial"), questionFor("helmet"), questionFor("docs")] };
 
     const ranked = rank(query);
     const { record, score } = ranked[0];
     if (score < 5.5) {
       const nearby = ranked.filter(item => item.score > 0).slice(0, 3).map(item => item.record.questions[0]);
-      const suggestions = [...new Set([...nearby, ...quickQuestions])].slice(0, 4);
-      return { text: data.fallback, suggestions };
+      const suggestions = [...new Set([...quickQuestions(context.profile).slice(0, 1), ...nearby, ...quickQuestions(context.profile)])].slice(0, 4);
+      return { text: data.fallback, suggestions, uncertain: true };
     }
     const asksExercises = /(?:^| )упражнен\S*(?: |$)/.test(query);
     const personal = (record.id === "improve" || record.id === "off-ice" || asksExercises) && profileAnswer(context.profile);
@@ -99,7 +123,36 @@
       let session = 0;
       let busy = false;
 
-      function messageNode({ role, text, link }) {
+      async function copy(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          status.textContent = ui.copied;
+          return;
+        } catch {
+          const previous = document.activeElement;
+          const field = element("textarea", undefined, dialog);
+          field.className = "chat-copy-buffer";
+          field.value = text;
+          field.readOnly = true;
+          field.select();
+          let copied = false;
+          try { copied = document.execCommand("copy"); } catch { /* Буфер недоступен. */ }
+          field.remove();
+          previous?.focus();
+          status.textContent = copied ? ui.copied : ui.copyFailed;
+        }
+      }
+
+      function rememberQuestion(text) {
+        const questions = HK.storage.get("unansweredQuestions", []);
+        const identity = normalize(text) || text;
+        if (questions.some(previous => (normalize(previous) || previous) === identity)) return;
+        HK.storage.set("unansweredQuestions", [...questions, text].slice(-50));
+        HK.comfort.refreshQuestions();
+      }
+
+      function messageNode(message) {
+        const { role, text, link } = message;
         const node = element("div", undefined, log);
         node.className = "chat-message chat-" + role;
         element("strong", role === "user" ? "Вы" : "Помощник", node);
@@ -109,6 +162,30 @@
           anchor.href = "#/" + link;
           anchor.className = "source-link";
           anchor.addEventListener("click", () => dialog.close());
+        }
+        if (role === "bot") {
+          const actions = element("div", undefined, node);
+          actions.className = "actions chat-feedback";
+          const useful = element("button", ui.useful, actions);
+          const unhelpful = element("button", ui.unhelpful, actions);
+          const copyButton = element("button", ui.copy, actions);
+          for (const button of [useful, unhelpful, copyButton]) {
+            button.type = "button";
+            button.className = "chat-chip";
+          }
+          function syncRating() {
+            useful.setAttribute("aria-pressed", String(message.rating === "useful"));
+            unhelpful.setAttribute("aria-pressed", String(message.rating === "unhelpful"));
+          }
+          for (const [button, rating] of [[useful, "useful"], [unhelpful, "unhelpful"]]) {
+            button.addEventListener("click", () => {
+              message.rating = message.rating === rating ? undefined : rating;
+              syncRating();
+              HK.storage.set(key, history);
+            });
+          }
+          syncRating();
+          copyButton.addEventListener("click", () => copy(text));
         }
         return node;
       }
@@ -160,6 +237,7 @@
           }
           if (initialSession !== session) return;
           status.textContent = "";
+          if (answer.uncertain) rememberQuestion(text);
           append("bot", answer.text, answer.link);
           showSuggestions(answer.suggestions);
         } catch {
@@ -173,16 +251,20 @@
       }
 
       function showIntro() {
-        if (!history.length) messageNode({ role: "bot", text: data.intro });
+        if (!history.length) {
+          const intro = element("p", data.intro, log);
+          intro.className = "chat-message chat-bot";
+        }
       }
 
       history.forEach(messageNode);
       showIntro();
-      showSuggestions(quickQuestions);
+      showSuggestions(quickQuestions(HK.storage.get("profile")));
       clear.disabled = !history.length;
 
       launcher.addEventListener("click", () => {
         if (dialog.open) return;
+        showSuggestions(quickQuestions(HK.storage.get("profile")));
         dialog.showModal();
         HK.motion.enter(dialog, 0, 10);
         launcher.setAttribute("aria-expanded", "true");
@@ -209,7 +291,7 @@
         HK.storage.set(key, history);
         log.replaceChildren();
         showIntro();
-        showSuggestions(quickQuestions);
+        showSuggestions(quickQuestions(HK.storage.get("profile")));
         clear.disabled = true;
         status.textContent = data.cleared;
         input.focus();

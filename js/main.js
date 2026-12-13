@@ -46,6 +46,7 @@
   HK.gear.start();
   HK.training.start();
   const showCost = HK.cost.start();
+  HK.comfort.start();
   HK.chat.start();
   HK.family.start();
   HK.plan.start();

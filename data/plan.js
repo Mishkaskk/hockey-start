@@ -22,6 +22,8 @@
     labels: {
       familyChecklist0: "подготовка к просмотру", familyChecklist1: "подготовка к тренировке",
       fitMeasurements: "мерки профиля", practiceWeek: "план упражнений",
+      triviaBest: "результат викторины", textSize: "размер текста", homeAudience: "режим главной",
+      unansweredQuestions: "вопросы без ответа",
       theme: "тема", quizResult: "тест", profile: "профиль и история", beginnerSteps: "шаги новичка",
       chatHistory: "чат", sectionPlanner: "секции", gearBudget: "экипировка",
       budgetReadiness: "чек-лист готовности", seasonBudget: "смета сезона"
