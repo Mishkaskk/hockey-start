@@ -65,6 +65,7 @@
         link.href = hash;
         link.textContent = label;
       }
+      if (save && completed === values.length && HK.anim) HK.anim.confetti();
       if (save) HK.storage.set("beginnerSteps", values);
     }
 

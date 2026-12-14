@@ -36,8 +36,10 @@
   </script>
   <title>Хоккейный старт</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
 </head>
 <body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"><span id="scroll-progress-fill"></span></div>
   <svg class="icon-sprite" aria-hidden="true" focusable="false">
     <symbol id="icon-stick" viewBox="0 0 24 24"><path d="M19 3 12 17H5a2 2 0 0 0 0 4h7a3 3 0 0 0 2.7-1.6L22 4Z"/></symbol>
     <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M14 5l7 7-7 7-1.4-1.4 4.6-4.6H3v-2h14.2l-4.6-4.6Z"/></symbol>
@@ -600,6 +602,7 @@
   <button class="chat-launcher" id="chat-open" type="button" aria-controls="chat-dialog" aria-expanded="false" aria-haspopup="dialog">
     <span aria-hidden="true">💬</span><span>Помощник</span>
   </button>
+  <button class="scroll-top" id="scroll-top" type="button"></button>
   <dialog class="chat-dialog" id="chat-dialog" aria-labelledby="chat-title">
     <header class="chat-header">
       <span class="chat-avatar" id="chat-avatar" aria-hidden="true"></span>
@@ -653,6 +656,7 @@
   <script src="js/icons.js"></script>
   <script src="js/nav.js"></script>
   <script src="js/motion.js"></script>
+  <script src="js/anim.js"></script>
   <script src="js/splash.js"></script>
   <script src="js/theme.js"></script>
   <script src="js/basics.js"></script>

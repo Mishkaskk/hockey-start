@@ -210,17 +210,21 @@
         HK.motion.enter(messageNode(message), 0, 6);
         HK.storage.set(key, history);
         clear.disabled = false;
-        log.scrollTop = log.scrollHeight;
+        if (HK.anim?.enabled()) log.scrollTo({ top: log.scrollHeight, behavior: "smooth" });
+        else log.scrollTop = log.scrollHeight;
       }
 
       function showSuggestions(questions) {
         suggestions.replaceChildren();
+        const buttons = [];
         questions.forEach(question => {
           const button = element("button", question, suggestions);
           button.type = "button";
           button.className = "chat-chip";
           button.addEventListener("click", () => submit(question));
+          buttons.push(button);
         });
+        HK.anim?.stagger(buttons, 65);
       }
 
       async function submit(raw) {
@@ -242,7 +246,7 @@
           if (!HK.motion.reduced.matches && initialSession === session) {
             status.dataset.typing = "";
             status.textContent = data.typing;
-            await new Promise(resolve => setTimeout(resolve, HK.motion.duration("normal")));
+            await new Promise(resolve => setTimeout(resolve, 800));
           }
           if (initialSession !== session) return;
           status.textContent = "";
@@ -270,6 +274,8 @@
       showIntro();
       showSuggestions(quickQuestions(HK.storage.get("profile")));
       clear.disabled = !history.length;
+
+      if (HK.anim?.enabled()) window.setTimeout(() => launcher.classList.add("chat-launcher-ready"), 1500);
 
       launcher.addEventListener("click", () => {
         if (dialog.open) return;

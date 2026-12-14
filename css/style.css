@@ -544,23 +544,6 @@ textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 }
 main { overflow-x: clip; overflow-clip-margin: 5px; }
 details > :is(.detail-body, ul, ol) { transform-origin: top; }
-.motion-ready :is(body, .site-header, .panel, .card, .footer, .chat-dialog, .chat-message, button, select, input, p, a) {
-  transition: transform var(--motion-fast) var(--motion-ease), opacity var(--motion-normal) var(--motion-ease);
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  :is(button:enabled, .primary, .card):hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 10px var(--shadow);
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  :is(button:enabled, .primary, .card):active { transform: scale(.98); }
-  #chat-status[data-typing] { animation: typing-pulse var(--motion-normal) var(--motion-ease); }
-}
-@keyframes typing-pulse {
-  from, to { opacity: 1; }
-  50% { opacity: .55; }
-}
 #cost-content .budget-totals dd { font-variant-numeric: tabular-nums; min-height: 3.2em; }
 #cost-content .budget-totals dd, .cost-chart strong { overflow-wrap: anywhere; }
 

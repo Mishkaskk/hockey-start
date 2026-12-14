@@ -109,17 +109,25 @@
   function play(node, frames, speed = "normal", delay = 0) {
     if (!node) return;
     effects.get(node)?.cancel();
-    if (reduced.matches || !node.animate) return;
+    if (!HK.motion.enabled() || !node.animate) return;
     const effect = node.animate(frames, {
       duration: duration(speed), easing: css("ease"), delay, fill: "backwards"
     });
     effects.set(node, effect);
-    const forget = () => { if (effects.get(node) === effect) effects.delete(node); };
+    node.classList.add("animation-active");
+    node.style.willChange = "transform, opacity";
+    const forget = () => {
+      if (effects.get(node) !== effect) return;
+      effects.delete(node);
+      node.classList.remove("animation-active");
+      node.style.willChange = "";
+    };
     effect.onfinish = effect.oncancel = forget;
   }
 
   function tween(node, speed, render) {
-    render(1);
+    if (HK.anim) HK.anim.tween(node, duration(speed), render);
+    else render(1);
   }
 
   function enter(node, x = 0, y = 14, delay = 0) {
@@ -134,7 +142,9 @@
     transitionType,
     hasPendingTransition() { return Boolean(routeJob); },
     enabled() {
-      return !reduced.matches && HK.storage.get("transitionAnimations", true) !== false;
+      const defaultEnabled = HK.data.config.animations?.enabled !== false;
+      const saved = HK.storage.get("animationsEnabled", HK.storage.get("transitionAnimations", defaultEnabled));
+      return !reduced.matches && defaultEnabled && saved !== false;
     },
     transition(from, to, apply) {
       cancelRoute(false);
@@ -151,17 +161,21 @@
       });
     },
     start() {
-      root.classList.add("motion-ready");
+      if (HK.anim) {
+        HK.anim.start();
+        HK.anim.preferenceChanged();
+      }
       const settings = document.getElementById("transition-setting");
       if (settings) {
         const label = document.createElement("label");
         label.className = "theme-control transition-control";
         const input = document.createElement("input");
+        input.id = "animation-toggle";
         input.type = "checkbox";
         input.checked = this.enabled();
         input.disabled = reduced.matches;
         const caption = document.createElement("span");
-        caption.textContent = HK.data.config.transitionLabel + ": ";
+        caption.textContent = HK.data.config.animationsLabel + ": ";
         const state = document.createElement("strong");
         state.textContent = input.checked ? HK.data.config.transitionOn : HK.data.config.transitionOff;
         label.append(input, caption, state);
@@ -170,10 +184,11 @@
           input.checked = this.enabled();
           input.disabled = reduced.matches;
           state.textContent = input.checked ? HK.data.config.transitionOn : HK.data.config.transitionOff;
+          if (HK.anim) HK.anim.preferenceChanged();
           if (!this.enabled()) cancelRoute(true);
         };
         input.addEventListener("change", () => {
-          HK.storage.set("transitionAnimations", input.checked);
+          HK.storage.set("animationsEnabled", input.checked);
           sync();
           window.dispatchEvent(new Event("hk:motionchange"));
         });
@@ -191,38 +206,15 @@
           effects.forEach(effect => effect.cancel());
           cancelRoute(true);
         }
+        if (HK.anim) HK.anim.preferenceChanged();
       });
     },
     route(section) {
       if (section.dataset.route === "home") {
         enter(section.querySelector("h1"), 0, 12, 35);
         enter(section.querySelector(".hero .primary"), 0, 12, 65);
-        play(section.querySelector(".hockey-sticker"), [
-          { translate: "0 0" }, { translate: "0 -7px" }, { translate: "0 0" }
-        ], "long");
       }
-      if (!this.observer && typeof IntersectionObserver === "function") {
-        this.seen = new WeakSet();
-        this.observer = new IntersectionObserver(entries => {
-          let count = 0;
-          for (const { target, isIntersecting } of entries) {
-            if (!isIntersecting) continue;
-            this.observer.unobserve(target);
-            this.seen.add(target);
-            if (!target.matches(":focus-within")) enter(target, 0, 12, Math.min(count++, 4) * 35);
-          }
-        });
-        document.addEventListener("focusin", event => {
-          const card = event.target.closest(".card, .directory-card, .cost-examples article");
-          if (card) effects.get(card)?.cancel();
-        });
-      }
-      if (this.observer) {
-        this.observer.disconnect();
-        section.querySelectorAll(".card, .directory-card, .cost-examples article").forEach(card => {
-          if (!this.seen.has(card)) this.observer.observe(card);
-        });
-      }
+      if (HK.anim) HK.anim.route(section);
     }
   };
 }());

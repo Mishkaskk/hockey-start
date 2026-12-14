@@ -25,8 +25,9 @@
         const term = element("dt", label, row);
         term.prepend(HK.icon(icon));
         const value = element("dd", undefined, row);
-        const link = element("a", String(stats[index]), value);
+        const link = element("a", HK.anim?.enabled() ? "0" : String(stats[index]), value);
         link.href = href;
+        if (HK.anim) HK.anim.countUp(link, stats[index], 750);
       });
 
       const shortcuts = document.getElementById("home-shortcuts");
