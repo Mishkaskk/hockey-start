@@ -18,7 +18,6 @@
     transitionLabel: "Анимации переходов",
     transitionOn: "вкл",
     transitionOff: "выкл",
-    transitionOptionLabel: "Включить анимации переходов",
     storageUnavailable: "Сохранение недоступно в этом режиме браузера",
     priceNote: "Цены ориентировочные, зависят от города и магазина, уточняйте",
     unset: "Не указано",
