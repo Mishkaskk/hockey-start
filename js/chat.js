@@ -122,6 +122,8 @@
       const log = byId("chat-log");
       const clear = byId("chat-clear");
       const status = byId("chat-status");
+      byId("chat-avatar").append(HK.icon("helmet"));
+      byId("chat-helper-note").textContent = data.helperNote;
       const key = "chatHistory";
       const limit = 40;
       const saved = HK.storage.get(key);

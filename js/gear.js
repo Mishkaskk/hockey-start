@@ -65,6 +65,13 @@
       const role = byId("gear-role");
       const mode = byId("gear-mode");
       const controls = new Map();
+      const schemeSvg = byId("gear-silhouette");
+      const schemePanel = byId("gear-dresser-panel");
+      const zoneItems = {
+        player: { helmet: "helmet", chest: "chest", elbows: "elbows", gloves: "gloves", shorts: "shorts", shins: "shins", skates: "skates", stick: "stick" },
+        goalie: { helmet: "goalieMask", chest: "goalieChest", elbows: "goalieKnees", gloves: "catcher", blocker: "blocker", shorts: "goalieShorts", shins: "goaliePads", skates: "goalieSkates", stick: "goalieStick", "goalie-cup": "goalieCup" }
+      };
+      let selectedZone = "helmet";
 
       function preference(id) {
         return selections[id] && typeof selections[id] === "object" ? selections[id] : {};
@@ -72,6 +79,61 @@
 
       function save() {
         HK.storage.set(storageKey, { role: role.value, mode: mode.value, items: selections });
+      }
+
+      function renderScheme() {
+        const mapping = zoneItems[role.value];
+        const selectedId = mapping[selectedZone] || mapping.helmet;
+        byId("gear-dresser-title").textContent = data.schemeTitle;
+        byId("gear-scheme-note").textContent = data.schemeNote;
+        byId("gear-silhouette-title").textContent = data.schemeSvgTitle;
+        byId("gear-silhouette-description").textContent = data.schemeSvgDescription;
+        schemeSvg.querySelectorAll("[data-gear-zone]").forEach(zone => {
+          const itemId = mapping[zone.dataset.gearZone];
+          const item = items.find(entry => entry.id === itemId);
+          zone.hidden = !item;
+          zone.setAttribute("aria-label", item ? item.name : "");
+          zone.setAttribute("aria-pressed", String(itemId === selectedId));
+          zone.classList.toggle("is-selected", Boolean(itemId === selectedId));
+        });
+        const item = items.find(entry => entry.id === selectedId);
+        schemePanel.replaceChildren();
+        if (!item) {
+          element("p", data.schemePanelEmpty, schemePanel);
+          return;
+        }
+        const title = element("h3", item.name, schemePanel);
+        title.prepend(HK.icon("helmet"));
+        HK.images.render(item.id, schemePanel, true);
+        element("h4", data.schemeUse, schemePanel);
+        element("p", item.purpose, schemePanel);
+        element("h4", data.schemeFit, schemePanel);
+        addList(element("ol", undefined, schemePanel), item.fit);
+        element("h4", data.schemePrice, schemePanel);
+        const entry = prices[item.id];
+        element("p", data.conditions.new + " · " + formatRange(priceRange(item.id, "new")), schemePanel);
+        element("p", entry.note + ". " + HK.data.config.priceNote, schemePanel).className = "privacy";
+      }
+
+      function renderReceipt() {
+        const list = byId("gear-receipt-items");
+        list.replaceChildren();
+        byId("gear-receipt-title").textContent = data.receiptTitle;
+        byId("gear-receipt-mode").textContent = data.receiptMode + ": " + data.modes[mode.value] + " · " + role.options[role.selectedIndex].textContent;
+        const set = kit(role.value, mode.value);
+        set.forEach(item => {
+          const row = element("div", undefined, list);
+          const state = preference(item.id);
+          const isBought = state.bought === true;
+          const range = priceRange(item.id, priceCondition(item.id, mode.value, state.condition));
+          const paid = isBought && Number.isFinite(state.paid) && state.paid >= 0
+            ? formatRubles(state.paid) : formatRange(range);
+          element("dt", item.name, row);
+          element("dd", (isBought ? data.receiptBought : data.receiptNeeded) + " · " + data.receiptPrice + " " + paid, row);
+        });
+        const { remaining, estimated, paid } = calculateBudget(role.value, mode.value, selections);
+        byId("gear-receipt-total").textContent = data.receiptTotal + ": " + formatRange([remaining[0] + estimated[0] + paid, remaining[1] + estimated[1] + paid]);
+        byId("gear-receipt-note").textContent = data.receiptNote;
       }
 
       function condition(id) { return priceCondition(id, mode.value, preference(id).condition); }
@@ -86,6 +148,7 @@
         byId("gear-spent").textContent = formatRubles(paid);
         byId("gear-estimate").textContent = formatRange(estimated);
         byId("gear-estimate-box").hidden = !hasEstimated;
+        renderReceipt();
       }
 
       function purchaseControl(item, parent) {
@@ -203,6 +266,7 @@
           element("li", item.name, item.first ? first : later);
         });
         byId("gear-later-note").textContent = later.children.length ? data.laterNote : data.nothingLater;
+        renderScheme();
         totals();
       }
 
@@ -215,6 +279,31 @@
       byId("gear-paid-note").textContent = data.paidHint;
       addList(byId("gear-shopping"), data.shopping);
       addList(byId("gear-mistakes"), data.mistakes);
+      byId("gear-print").textContent = data.printReceipt;
+      byId("gear-print").addEventListener("click", () => {
+        const receipt = byId("gear-receipt");
+        receipt.hidden = false;
+        document.body.classList.add("print-budget");
+        window.addEventListener("afterprint", () => {
+          document.body.classList.remove("print-budget");
+          receipt.hidden = true;
+        }, { once: true });
+        window.print();
+      });
+      schemeSvg.addEventListener("click", event => {
+        const zone = event.target.closest("[data-gear-zone]");
+        if (zone && !zone.hidden && zoneItems[role.value][zone.dataset.gearZone]) {
+          selectedZone = zone.dataset.gearZone;
+          renderScheme();
+        }
+      });
+      schemeSvg.addEventListener("keydown", event => {
+        const zone = event.target.closest("[data-gear-zone]");
+        if (!zone || zone.hidden || !["Enter", " "].includes(event.key)) return;
+        event.preventDefault();
+        selectedZone = zone.dataset.gearZone;
+        renderScheme();
+      });
       [role, mode].forEach(select => select.addEventListener("change", () => {
         save();
         render();

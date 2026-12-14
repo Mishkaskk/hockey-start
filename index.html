@@ -423,6 +423,24 @@
     <section class="inner-page learning" data-route="gear" aria-labelledby="gear-title" hidden>
       <h1 id="gear-title" tabindex="-1">Экипировка</h1>
       <p class="intro">Составьте список покупок, проверьте посадку защиты и прикиньте расходы.</p>
+      <section class="gear-dresser panel" aria-labelledby="gear-dresser-title">
+        <div><h2 id="gear-dresser-title" data-gear-scheme-title></h2><p id="gear-scheme-note" data-gear-scheme-note></p></div>
+        <div class="gear-dresser-grid">
+          <svg class="gear-silhouette" id="gear-silhouette" viewBox="0 0 240 440" aria-labelledby="gear-silhouette-title gear-silhouette-description">
+            <title id="gear-silhouette-title"></title><desc id="gear-silhouette-description"></desc>
+            <g data-gear-zone="helmet" role="button" tabindex="0" aria-pressed="false"><ellipse class="gear-zone-shape" cx="120" cy="42" rx="25" ry="29"/></g>
+            <g data-gear-zone="chest" role="button" tabindex="0" aria-pressed="false"><path class="gear-zone-shape" d="M91 80 67 92 49 151 74 164 87 130 86 205h68l-1-75 13 34 25-13-18-59-24-12-17 15h-28z"/></g>
+            <g data-gear-zone="elbows" role="button" tabindex="0" aria-pressed="false"><ellipse class="gear-zone-shape" cx="59" cy="149" rx="18" ry="24"/><ellipse class="gear-zone-shape" cx="181" cy="149" rx="18" ry="24"/></g>
+            <g data-gear-zone="gloves" role="button" tabindex="0" aria-pressed="false"><path class="gear-zone-shape" d="M42 166q-16-3-18 12l8 28q8 13 26 6l12-15-9-24zM198 166q16-3 18 12l-8 28q-8 13-26 6l-12-15 9-24z"/></g>
+            <g data-gear-zone="shorts" role="button" tabindex="0" aria-pressed="false"><path class="gear-zone-shape" d="M84 201h72l10 53-32 10-14-36-14 36-32-10z"/></g>
+            <g data-gear-zone="shins" role="button" tabindex="0" aria-pressed="false"><path class="gear-zone-shape" d="M87 256h28l-3 91-26 5zM125 256h28l2 96-26-5z"/></g>
+            <g data-gear-zone="skates" role="button" tabindex="0" aria-pressed="false"><path class="gear-zone-shape" d="M85 348h28l12 28-17 14H63q-11-4-4-14l26-14zM127 348h28l14 14 26 14q7 10-4 14h-45l-17-14z"/></g>
+            <g data-gear-zone="stick" role="button" tabindex="0" aria-pressed="false"><path class="gear-zone-line" d="m203 103 20 270q1 14 14 14"/><path class="gear-zone-line" d="M218 387h18"/></g>
+            <g data-gear-zone="blocker" role="button" tabindex="0" aria-pressed="false" hidden><path class="gear-zone-shape" d="M177 158h43l-3 49h-38z"/></g>
+          </svg>
+          <div class="gear-dresser-panel" id="gear-dresser-panel" aria-live="polite"></div>
+        </div>
+      </section>
       <article class="panel form-stack">
         <p class="steps-next" id="cost-gear-notice"></p>
         <h2>Калькулятор бюджета</h2>
@@ -441,6 +459,14 @@
           <div><dt>Уже потратили</dt><dd id="gear-spent"></dd></div>
           <div id="gear-estimate-box" hidden><dt>Куплено без точной суммы</dt><dd id="gear-estimate"></dd></div>
         </dl>
+        <button class="secondary" id="gear-print" type="button"></button>
+        <article class="gear-receipt" id="gear-receipt" hidden>
+          <h2 id="gear-receipt-title"></h2>
+          <p id="gear-receipt-mode"></p>
+          <dl id="gear-receipt-items"></dl>
+          <strong id="gear-receipt-total"></strong>
+          <p id="gear-receipt-note"></p>
+        </article>
         <p data-price-note></p>
         <p id="gear-price-coverage"></p>
         <p id="gear-condition-note"></p>
@@ -520,12 +546,17 @@
       <p class="intro">Школьный индивидуальный проект для детей от 6 до 14 лет, которые интересуются хоккеем, и их родителей.</p>
       <div class="about-grid">
         <article class="panel">
-          <h2>Цель проекта</h2>
-          <p>Помочь семье подготовиться к первым занятиям хоккеем. Сайт объясняет, с чего начать, какие вопросы задать в секции и что обсудить с ребёнком после тренировки.</p>
+          <h2 data-about-title="protocol"></h2>
+          <dl class="project-protocol">
+            <dt data-about-label="goal"></dt><dd id="about-goal"></dd>
+            <dt data-about-label="hypothesis"></dt><dd id="about-hypothesis"></dd>
+            <dt data-about-label="product"></dt><dd id="about-product"></dd>
+            <dt data-about-label="stages"></dt><dd><ul id="about-stages"></ul></dd>
+          </dl>
         </article>
         <article class="panel">
-          <h2>Как пользоваться сайтом</h2>
-          <p>Пройдите три шага на главной и откройте нужную тему в меню. Если ребёнок уже ходит на лёд, обсуждайте с ним, что получается и что хочется попробовать.</p>
+          <h2 data-about-title="howTo"></h2>
+          <ol id="about-howto" class="about-howto"></ol>
         </article>
         <article class="panel">
           <h2>Конфиденциальность</h2>
@@ -571,7 +602,8 @@
   </button>
   <dialog class="chat-dialog" id="chat-dialog" aria-labelledby="chat-title">
     <header class="chat-header">
-      <div><h2 id="chat-title" tabindex="-1">Хоккейный помощник</h2><p>Работает офлайн</p></div>
+      <span class="chat-avatar" id="chat-avatar" aria-hidden="true"></span>
+      <div class="chat-heading"><h2 id="chat-title" tabindex="-1">Хоккейный помощник</h2><p id="chat-helper-note"></p><p>Работает офлайн</p></div>
       <button class="chat-icon-button" id="chat-close" type="button" aria-label="Закрыть чат">×</button>
     </header>
     <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-label="История сообщений" tabindex="0"></div>
@@ -602,7 +634,7 @@
   </dialog>
 
   <script src="data/config.js"></script>
-  <script src="data/home.js"></script>
+  <script src="data/about.js"></script>
   <script src="data/home.js"></script>
   <script src="data/basics.js"></script>
   <script src="data/quiz.js"></script>
@@ -636,6 +668,7 @@
   <script src="js/comfort.js"></script>
   <script src="js/home.js"></script>
   <script src="js/plan.js"></script>
+  <script src="js/about.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

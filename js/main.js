@@ -58,6 +58,7 @@
   HK.chat.start();
   HK.family.start();
   HK.plan.start();
+  HK.about.start();
   HK.motion.start();
   HK.router.start(route => {
     closeMenu();

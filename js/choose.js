@@ -64,7 +64,20 @@
     rows.forEach(([title, cellValue]) => {
       const row = element("tr", undefined, tbody);
       element("th", title, row).scope = "row";
-      sections.forEach(section => element("td", cellValue(section), row));
+      sections.forEach(section => {
+        const cell = element("td", cellValue(section), row);
+        if (title === "Оценка и проверенные пункты") {
+          const result = score(section.ratings || {});
+          const best = Math.max(...sections.map(candidate => {
+            const candidateScore = score(candidate.ratings || {});
+            return candidateScore.checked ? candidateScore.percent : -1;
+          }));
+          if (result.checked && result.percent === best) {
+            cell.classList.add("best-value");
+            element("strong", data.bestScore, cell);
+          }
+        }
+      });
     });
   }
 

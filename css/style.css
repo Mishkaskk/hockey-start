@@ -1004,6 +1004,83 @@ button:disabled { filter: grayscale(.25); }
   .home-start-card .jersey-number { grid-row: auto; }
   .home-start-card .secondary { justify-self: end; }
 }
+
+/* Этап Q: общие игровые компоненты для второй группы разделов. */
+.directory-card {
+  position: relative;
+  border: 1px solid var(--line);
+  border-inline-start: .35rem solid var(--blue);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: .9rem;
+}
+.directory-card .directory-meta { display: inline-flex; padding: .2rem .55rem; border-radius: var(--radius-pill); color: var(--ink); background: var(--highlight); }
+.choose-table td.best-value { position: relative; border-inline-start: 3px solid var(--test-pass); background: var(--highlight); font-weight: 800; }
+.choose-table td.best-value > strong { display: block; margin-top: .25rem; color: var(--test-pass); font-size: .75rem; }
+.gear-dresser { display: grid; gap: .8rem; margin-block: 1rem; }
+.gear-dresser h2 { margin-bottom: .35rem; }
+.gear-dresser-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: .6rem; align-items: start; }
+.gear-silhouette { width: 100%; max-height: 28rem; padding: .35rem; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--ice); }
+.gear-zone-shape { fill: var(--highlight); stroke: var(--control-line); stroke-width: 3; stroke-linejoin: round; cursor: pointer; }
+.gear-zone-line { fill: none; stroke: var(--blue); stroke-width: 7; stroke-linecap: round; cursor: pointer; }
+.gear-silhouette [data-gear-zone]:hover .gear-zone-shape,
+.gear-silhouette [data-gear-zone].is-selected .gear-zone-shape { fill: var(--accent); stroke: var(--focus); stroke-width: 4; }
+.gear-silhouette [data-gear-zone]:hover .gear-zone-line,
+.gear-silhouette [data-gear-zone].is-selected .gear-zone-line { stroke: var(--accent); stroke-width: 9; }
+.gear-silhouette [data-gear-zone]:focus-visible { outline: none; }
+.gear-silhouette [data-gear-zone]:focus-visible .gear-zone-shape,
+.gear-silhouette [data-gear-zone]:focus-visible .gear-zone-line { stroke: var(--focus); stroke-width: 6; }
+.gear-dresser-panel { display: grid; align-content: start; gap: .45rem; min-width: 0; padding: .75rem; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); }
+.gear-dresser-panel h3 { display: flex; align-items: center; gap: .4rem; overflow-wrap: anywhere; }
+.gear-dresser-panel h4 { margin: .35rem 0 0; font-size: .95rem; }
+.gear-dresser-panel p { margin: 0; }
+.gear-dresser-panel ol { margin: 0; padding-inline-start: 1.2rem; }
+.gear-dresser-panel li + li { margin-top: .25rem; }
+.gear-receipt { padding: 1rem; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.gear-receipt h2 { font: 800 1.35rem/1.2 var(--font-display); }
+.gear-receipt dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(6rem, .8fr); gap: .25rem .75rem; margin-block: .8rem; }
+.gear-receipt dd { margin: 0; text-align: end; font-variant-numeric: tabular-nums; }
+.gear-receipt-total { font-variant-numeric: tabular-nums; }
+#cost-content .budget-totals > div { border-inline-start: .3rem solid var(--blue); border-radius: .2rem var(--radius-md) var(--radius-md) .2rem; }
+#cost-content .budget-totals dd { font-size: clamp(1.25rem, 4vw, 2rem); font-variant-numeric: tabular-nums; }
+.chat-header { display: flex; align-items: center; }
+.chat-avatar { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; flex: none; border-radius: 50%; color: var(--blue); background: var(--highlight); }
+.chat-avatar .ui-icon { width: 1.6rem; height: 1.6rem; }
+.chat-heading { min-width: 0; flex: 1; }
+.chat-heading p { margin-top: .1rem; }
+.chat-heading p:first-of-type { font-size: .8rem; }
+.chat-feedback { flex-wrap: nowrap; overflow-x: auto; }
+.chat-feedback .chat-chip { flex: 0 0 auto; }
+.chat-dialog { transform-origin: bottom right; }
+.plan-rink-board { position: relative; overflow: hidden; }
+#plan-summary .panel { position: relative; background-color: var(--surface); background-image: linear-gradient(90deg, transparent 49.6%, var(--rink-center-line) 49.6% 50.4%, transparent 50.4%), radial-gradient(ellipse at center, transparent 0 18%, var(--rink-blue-line) 18.3% 18.8%, transparent 19.1%); background-repeat: no-repeat; background-size: 100% 100%; }
+#plan-summary .panel > * { position: relative; }
+.project-protocol { display: grid; grid-template-columns: minmax(6rem, .4fr) minmax(0, 1fr); gap: .4rem .8rem; }
+.project-protocol dt { font-weight: 800; }
+.project-protocol dd { min-width: 0; margin: 0; color: var(--muted); }
+.project-protocol dd ul { margin: 0; padding-inline-start: 1.2rem; }
+.about-howto { display: grid; gap: .5rem; margin: 0; padding-inline-start: 1.4rem; }
+.about-howto li { padding-inline-start: .2rem; }
+@media print {
+  body.print-budget > *:not(#main) { display: none !important; }
+  body.print-budget #main > section:not([data-route="gear"]) { display: none !important; }
+  body.print-budget [data-route="gear"] > *:not(#gear-receipt) { display: none !important; }
+  body.print-budget #gear-receipt { display: block !important; border: 0; }
+  body.print-budget #gear-receipt dl div { break-inside: avoid; }
+  body.print-budget #gear-receipt dd { text-align: end; }
+}
+@media (max-width: 39.99rem) {
+  .gear-dresser-grid { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: .4rem; }
+  .gear-dresser-panel { padding: .55rem; }
+  .gear-dresser-panel .gear-image { margin: 0; }
+  .chat-dialog { inset: 0; width: 100%; height: 100dvh; max-height: none; border-radius: 0; }
+}
+@media (min-width: 42rem) {
+  .gear-dresser-grid { grid-template-columns: minmax(13rem, .85fr) minmax(0, 1.15fr); gap: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gear-silhouette [data-gear-zone], .chat-dialog { transform: none !important; }
+}
 @media print {
   body.print-player-card #main > section:not([data-route="quiz"]) { display: none !important; }
   body.print-player-card #quiz-form, body.print-player-card .site-header, body.print-player-card .footer,
