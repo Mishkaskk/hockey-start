@@ -43,6 +43,7 @@
     start() {
       const form = byId("quiz-form");
       const resultPanel = byId("quiz-result");
+      byId("quiz-result").querySelector("[data-player-card-number]").textContent = data.playerCardNumber;
       const prompt = byId("quiz-prompt");
       const options = byId("quiz-options");
       const back = byId("quiz-back");
@@ -59,6 +60,8 @@
         byId("quiz-progress").max = data.questions.length;
         HK.motion.progress(byId("quiz-progress"), index + 1);
         byId("quiz-counter").textContent = data.counter + " " + (index + 1) + " / " + data.questions.length;
+        const periodSize = Math.ceil(data.questions.length / 3);
+        byId("quiz-period-label").textContent = data.periodLabel + " " + Math.ceil((index + 1) / periodSize) + " / 3";
         options.replaceChildren();
         entries.forEach(([answer], value) => {
           const label = element("label", undefined, options);
@@ -85,6 +88,9 @@
         const title = byId("quiz-result-title");
         const primaryRole = data.roles[currentResult.position][0];
         title.textContent = currentResult.close ? data.closeResult : primaryRole;
+        byId("quiz-match-label").textContent = data.resultMatch;
+        const match = currentResult.ranked.find(item => item.role === currentResult.position);
+        byId("quiz-match-percent").textContent = (match ? match.percent : 0) + "%";
         const scorePanel = byId("quiz-score");
         scorePanel.replaceChildren();
         currentResult.ranked.forEach(({ role, percent }, rank) => {
@@ -126,6 +132,14 @@
         answers = [];
         index = 0;
         showQuestion(true);
+      });
+      const printButton = byId("quiz-print");
+      printButton.textContent = data.printCard;
+      printButton.addEventListener("click", () => {
+        const clearPrintMode = () => document.body.classList.remove("print-player-card");
+        document.body.classList.add("print-player-card");
+        window.addEventListener("afterprint", clearPrintMode, { once: true });
+        window.print();
       });
       byId("quiz-profile").addEventListener("click", () => {
         HK.profile.useQuizPosition(currentResult.position);

@@ -103,10 +103,11 @@
     <section data-route="home" aria-labelledby="home-title">
       <div class="hero">
         <div class="hero-copy">
+          <span class="jersey-number hero-jersey" aria-hidden="true" data-home-jersey></span>
           <h1 id="home-title" tabindex="-1" data-site-name>Хоккейный старт</h1>
           <p>Первые шаги на льду для детей от 6 до 14 лет и их родителей. Разберитесь в правилах, найдите подходящую секцию и подготовьтесь к первой тренировке.</p>
           <div class="actions">
-            <a class="primary" href="#/basics">Я совсем новичок, с чего начать?</a>
+            <a class="primary puck-action" href="#/basics" data-new-player-cta></a>
             <a class="hero-link" href="#/choose">Найти секцию <span aria-hidden="true">↗</span></a>
           </div>
         </div>
@@ -116,6 +117,22 @@
         </div><span class="hockey-sticker">🏒</span><span class="ice-sticker">❄</span>
         </div>
       </div>
+
+      <section class="home-scoreboard" aria-labelledby="home-scoreboard-title">
+        <h2 id="home-scoreboard-title" data-home-scoreboard-title></h2>
+        <dl id="home-scoreboard" class="scoreboard-grid"></dl>
+      </section>
+
+      <section class="home-block home-shortcuts" aria-labelledby="home-shortcuts-title">
+        <h2 id="home-shortcuts-title" data-home-shortcuts-title></h2>
+        <div class="cards" id="home-shortcuts"></div>
+      </section>
+
+      <article class="panel home-start-card" id="home-start-card" aria-live="polite">
+        <span class="jersey-number" aria-hidden="true">01</span>
+        <div><h2 id="home-start-title"></h2><p id="home-start-text"></p></div>
+        <a class="secondary" id="home-start-link"></a>
+      </article>
 
       <article class="panel home-block cost-callout">
         <div><h2 id="cost-home-title"></h2><p id="cost-home-text"></p></div>
@@ -155,14 +172,19 @@
     <section class="inner-page learning" data-route="basics" aria-labelledby="basics-title" hidden>
       <h1 id="basics-title" tabindex="-1">Азы хоккея</h1>
       <p class="intro">Разберитесь в игре, сравните секции и отметьте первые шаги.</p>
+      <nav class="period-board" id="basics-period-board">
+        <a class="period-card" href="#basics-game"><span></span><strong></strong><small></small></a>
+        <a class="period-card" href="#basics-ice"><span></span><strong></strong><small></small></a>
+        <a class="period-card" href="#basics-play"><span></span><strong></strong><small></small></a>
+      </nav>
       <div class="accordion">
-        <details class="panel" open>
+        <details class="panel" id="basics-game" open>
           <summary>Что такое хоккей</summary>
           <div class="detail-body">
             <div id="basics-rules"></div><div id="cost-basics-link"></div>
             <dl class="rule-list" id="basics-key-terms"></dl>
             <figure class="rink-plan">
-              <svg viewBox="0 0 360 170" role="img" aria-labelledby="rink-title rink-description">
+              <svg id="basics-ice" viewBox="0 0 360 170" role="img" aria-labelledby="rink-title rink-description">
                 <title id="rink-title">Хоккейная площадка и позиции</title>
                 <desc id="rink-description">Слева зона защиты с вратарём и двумя защитниками, в центре средняя зона, справа зона атаки с тремя нападающими. Синие линии разделяют зоны.</desc>
                 <rect x="4" y="6" width="352" height="158" rx="34" class="rink-plan-board" stroke-width="2"/>
@@ -216,7 +238,7 @@
             </form>
           </div>
         </details>
-        <details class="panel">
+        <details class="panel" id="basics-play">
           <summary>Путь новичка за 7 шагов</summary>
           <div class="detail-body form-stack">
             <div id="basics-steps"></div>
@@ -253,6 +275,7 @@
             <progress id="quiz-progress" value="1" max="12" aria-label="Номер вопроса"></progress>
             <span id="quiz-counter"></span>
           </div>
+          <p class="quiz-period-label" id="quiz-period-label"></p>
           <fieldset id="quiz-question" aria-labelledby="quiz-prompt">
             <legend id="quiz-prompt" tabindex="-1"></legend>
             <div id="quiz-options" class="form-stack"></div>
@@ -262,11 +285,14 @@
             <button class="primary" type="submit" id="quiz-next">Далее</button>
           </div>
         </form>
-        <div id="quiz-result" class="form-stack" hidden>
+        <div id="quiz-result" class="form-stack player-card" hidden>
+          <span class="jersey-number player-card-number" aria-hidden="true" data-player-card-number></span>
           <h2 id="quiz-result-title" tabindex="-1"></h2>
+          <p class="match-score"><span id="quiz-match-label"></span><strong id="quiz-match-percent"></strong></p>
           <div id="quiz-score" class="form-stack"></div>
           <p id="quiz-guidance"></p>
           <div class="actions">
+            <button class="secondary" type="button" id="quiz-print"></button>
             <button class="secondary" type="button" id="quiz-restart">Пройти заново</button>
             <a class="primary" href="#/profile" id="quiz-profile">Перейти в профиль</a>
           </div>
@@ -576,6 +602,8 @@
   </dialog>
 
   <script src="data/config.js"></script>
+  <script src="data/home.js"></script>
+  <script src="data/home.js"></script>
   <script src="data/basics.js"></script>
   <script src="data/quiz.js"></script>
   <script src="data/profile.js"></script>
@@ -606,6 +634,7 @@
   <script src="js/chat.js"></script>
   <script src="js/family.js"></script>
   <script src="js/comfort.js"></script>
+  <script src="js/home.js"></script>
   <script src="js/plan.js"></script>
   <script src="js/main.js"></script>
 </body>

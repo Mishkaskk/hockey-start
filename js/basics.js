@@ -80,7 +80,8 @@
   function buildDictionary() {
     const entries = data.terms.map(([term, definition]) => {
       const entry = element("div", undefined, byId("terms-list"));
-      element("dt", term, entry);
+      const token = element("dt", term, entry);
+      token.prepend(HK.icon("puck"));
       element("dd", definition, entry);
       return entry;
     });
@@ -107,6 +108,15 @@
       return saved;
     },
     start() {
+      const periodBoard = byId("basics-period-board");
+      periodBoard.setAttribute("aria-label", data.periodsLabel);
+      [...periodBoard.children].forEach((card, index) => {
+        const period = data.periods[index];
+        card.href = period[3];
+        card.children[0].textContent = period[0];
+        card.children[1].textContent = period[1];
+        card.children[2].textContent = period[2];
+      });
       data.rules.forEach(rule => element("p", rule, byId("basics-rules")));
       data.terms.slice(0, 5).forEach(([term, definition]) => {
         element("dt", term, byId("basics-key-terms"));

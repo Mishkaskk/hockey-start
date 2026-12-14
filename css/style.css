@@ -932,3 +932,82 @@ button:disabled { filter: grayscale(.25); }
 @media (prefers-reduced-motion: reduce) {
   .opening-splash, .route-transition { display: none !important; }
 }
+
+/* Этап P: одна хоккейная система на первых четырёх разделах. */
+.jersey-number {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.8rem;
+  min-height: 2.35rem;
+  padding: .2rem .45rem;
+  border: 1px solid var(--control-line);
+  border-radius: .65rem .65rem .45rem .45rem;
+  color: var(--on-strong);
+  background: var(--strong);
+  font: 800 1rem/1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .04em;
+}
+.hero-jersey { margin-bottom: .75rem; border-color: var(--launcher-border); }
+.home-scoreboard, .home-start-card { margin-top: 1rem; }
+.home-scoreboard {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.home-scoreboard h2, .home-shortcuts h2 { margin-bottom: .75rem; }
+.scoreboard-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; margin: 0; }
+.scoreboard-cell { min-width: 0; padding: .65rem; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--ice); }
+.scoreboard-cell dt { display: flex; align-items: center; gap: .4rem; color: var(--muted); font-size: var(--text-small); }
+.scoreboard-cell dd { margin: .25rem 0 0; font: 850 clamp(1.7rem, 8vw, 2.2rem)/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.scoreboard-cell dd a { color: var(--ink); text-decoration-thickness: .08em; text-underline-offset: .15em; }
+.scoreboard-cell dd a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.scoreboard-cell .ui-icon { width: 1.15rem; height: 1.15rem; color: var(--blue); }
+.home-shortcuts { margin-top: 1.25rem; }
+.home-shortcuts .cards { grid-template-columns: 1fr; }
+.home-shortcut { min-height: 9rem; }
+.home-start-card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: .65rem .85rem; }
+.home-start-card .jersey-number { grid-row: span 2; }
+.home-start-card h2 { margin-bottom: .35rem; }
+.home-start-card .secondary { justify-self: start; }
+.period-board { display: grid; grid-template-columns: 1fr; gap: .6rem; margin-block: 1rem; }
+.period-card { display: grid; gap: .3rem; padding: .8rem; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); color: var(--ink); text-decoration: none; }
+.period-card span { color: var(--blue); font: 800 .8rem/1 var(--font-display); text-transform: uppercase; }
+.period-card small { color: var(--muted); font-size: var(--text-small); }
+.period-card:hover { background: var(--highlight); }
+.period-card:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.terms-grid > div { min-width: 0; padding: .8rem; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); }
+.terms-grid dt { display: flex; align-items: center; gap: .45rem; font-weight: 800; }
+.terms-grid dt .ui-icon { width: 1.15rem; height: 1.15rem; flex: none; color: var(--blue); }
+.terms-grid dd { margin: .35rem 0 0; color: var(--muted); }
+.quiz-period-label { justify-self: start; padding: .25rem .7rem; border: 1px solid var(--line); border-radius: var(--radius-pill); color: var(--ink); background: var(--highlight); font: 800 .85rem/1.2 var(--font-display); }
+.match-score { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .7rem .85rem; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); }
+.match-score strong { font: 850 clamp(1.7rem, 8vw, 2.4rem)/1 var(--font-display); font-variant-numeric: tabular-nums; color: var(--blue); }
+.trivia-answers button { min-height: 3.2rem; border-radius: var(--radius-pill); }
+.steps li { border-inline-start: .25rem solid var(--blue); }
+.slider input[type="range"] { accent-color: var(--blue); }
+.profile-grid .radar-panel { border-top: 3px solid var(--blue); }
+.quiz-panel fieldset { border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1rem; }
+.quiz-panel legend { max-width: 100%; padding-inline: .35rem; font: 800 clamp(1.2rem, 4vw, 1.65rem)/1.2 var(--font-display); color: var(--ink); }
+#quiz-options .choice { min-height: 3.4rem; align-items: center; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); }
+#quiz-options .choice:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+.player-card { position: relative; overflow: hidden; padding: 1rem; border: 2px solid var(--rink-edge); border-radius: var(--radius-lg); background: var(--ice); }
+.player-card-number { position: absolute; top: .8rem; right: .8rem; min-width: 3rem; min-height: 3rem; border-radius: 50%; font-size: 1.25rem; }
+.player-card h2 { padding-right: 3.8rem; }
+.player-card progress { width: 100%; }
+@media (min-width: 42rem) {
+  .scoreboard-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .home-shortcuts .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .period-board { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .home-start-card { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; }
+  .home-start-card .jersey-number { grid-row: auto; }
+  .home-start-card .secondary { justify-self: end; }
+}
+@media print {
+  body.print-player-card #main > section:not([data-route="quiz"]) { display: none !important; }
+  body.print-player-card #quiz-form, body.print-player-card .site-header, body.print-player-card .footer,
+  body.print-player-card .chat-launcher { display: none !important; }
+  body.print-player-card #quiz-result { display: grid !important; }
+  body.print-player-card #quiz-result .actions { display: none !important; }
+}

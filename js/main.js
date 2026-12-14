@@ -54,6 +54,7 @@
   };
   const opened = new Set();
   HK.comfort.start();
+  HK.home.start();
   HK.chat.start();
   HK.family.start();
   HK.plan.start();
