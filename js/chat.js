@@ -92,6 +92,13 @@
     if (!query) return { text: data.empty, suggestions: quickQuestions(context.profile) };
     if (medical.test(query)) return { text: data.medical, suggestions: [questionFor("trial"), questionFor("helmet"), questionFor("docs")] };
 
+    const asksAboutMoscowSections = data.moscowSectionKeywords.some(keyword => query.includes(normalize(keyword)));
+    const knownMoscowSectionQuestion = data.records.some(record => record.id.startsWith("moscow-") &&
+      [...record.questions, ...record.synonyms].map(normalize).some(phrase => phrase && query.includes(phrase)));
+    if (asksAboutMoscowSections && !knownMoscowSectionQuestion) {
+      return { text: data.sectionFallback, suggestions: [] };
+    }
+
     const ranked = rank(query);
     const { record, score } = ranked[0];
     if (score < 5.5) {

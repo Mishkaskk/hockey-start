@@ -7,6 +7,17 @@
   const ratingText = Object.fromEntries(data.ratings);
   const ratingValues = { yes: 1, partial: .5, no: 0 };
   const maxSections = 3;
+  const sourceById = Object.fromEntries(data.sources.map(source => [source.id, source]));
+  const recordById = Object.fromEntries(data.directory.map(record => [record.id, record]));
+  const missing = "Уточняйте в секции";
+
+  function sourceSummary(record) {
+    return record ? record.sourceIds.map(id => sourceById[id]?.label).filter(Boolean).join("; ") || missing : missing;
+  }
+
+  function checkSummary(record) {
+    return record ? record.checkMethod + "; проверка тренером: " + record.coachCheck : missing;
+  }
 
   function score(ratings) {
     const checked = data.criteria.map(([key]) => ratingValues[ratings[key]])
@@ -38,11 +49,17 @@
     element("th", "Критерий", header).scope = "col";
     sections.forEach(section => { element("th", section.name, header).scope = "col"; });
     const rows = [
-      ["Тип", section => data.types[section.type]],
-      ["Стоимость в месяц", section => Number.isFinite(section.price) ? formatRubles(section.price) : "—"],
+      ["Тип", section => recordById[section.catalogId]?.category || data.types[section.type]],
+      ["Возраст", section => recordById[section.catalogId]?.age || missing],
+      ["Адрес", section => recordById[section.catalogId]?.address || missing],
+      ["Стоимость занятий", section => recordById[section.catalogId]?.sessionPriceText ||
+        (Number.isFinite(section.price) ? formatRubles(section.price) + " в месяц" : missing)],
+      ["Дата проверки", section => recordById[section.catalogId]?.checkDate || missing],
+      ["Источник", section => sourceSummary(recordById[section.catalogId])],
+      ["Способ проверки", section => checkSummary(recordById[section.catalogId])],
       ["Оценка и проверенные пункты", section => scoreText(score(section.ratings || {}))],
       ...data.criteria.map(([key, title]) => [title, section => ratingText[section.ratings?.[key]] || ratingText[""]]),
-      ["Заметки", section => section.notes || "—"]
+      ["Заметки", section => section.notes || missing]
     ];
     rows.forEach(([title, cellValue]) => {
       const row = element("tr", undefined, tbody);
@@ -55,32 +72,50 @@
     const city = byId("directory-city");
     const type = byId("directory-type");
     const list = byId("directory-list");
-    const cities = new Set(data.directory.map(([, , cityName]) => cityName));
+    const cities = new Set(data.directory.map(record => record.city));
     cities.forEach(cityName => { element("option", cityName, city).value = cityName; });
-    Object.entries(data.types).forEach(([key, text]) => {
-      element("option", key === "public" ? "Государственные" : text + " школа", type).value = key;
+    [...new Set(data.directory.map(record => record.category))].forEach(category => {
+      element("option", category, type).value = category;
     });
     function render() {
       list.replaceChildren();
-      const matches = data.directory.filter(([, , cityName, kind]) =>
-        (!city.value || city.value === cityName) && (!type.value || type.value === kind)
+      const matches = data.directory.filter(record =>
+        (!city.value || city.value === record.city) && (!type.value || type.value === record.category)
       );
       byId("directory-count").textContent = matches.length
         ? "Найдено: " + matches.length
         : "В подборке нет секций с такими фильтрами.";
-      matches.forEach(([id, name, cityName, kind, description, url]) => {
+      matches.forEach(record => {
         const card = element("article", undefined, list);
         card.className = "directory-card form-stack";
-        element("p", cityName + " · " + (kind === "public" ? "Государственная" : data.types[kind]), card).className = "directory-meta";
-        element("h3", name, card);
-        element("p", description, card);
-        HK.sourceLink("Официальная страница ↗", url, card)
-          .setAttribute("aria-label", "Официальная страница — " + name + " (новая вкладка)");
+        element("p", record.city + " · " + record.category, card).className = "directory-meta";
+        element("h3", record.name, card);
+        const facts = element("dl", undefined, card);
+        const rows = [
+          ["Возраст", record.age || missing], ["Адрес", record.address || missing],
+          ["Стоимость занятий", record.sessionPriceText || missing],
+          ...(record.institutions ? [["Учреждения", record.institutions.join("; ")]] : []),
+          ...record.details
+        ];
+        rows.forEach(([label, value]) => {
+          element("dt", label, facts);
+          element("dd", value || missing, facts);
+        });
+        element("p", "Дата проверки: " + record.checkDate, card);
+        element("p", "Способ проверки: " + record.checkMethod + ". Проверка тренером: " + record.coachCheck + ".", card);
+        element("p", "Источник:", card);
+        record.sourceIds.forEach(id => {
+          const source = sourceById[id];
+          if (!source) return;
+          HK.sourceLink(source.label, source.url, card);
+          element("small", data.externalNote, card);
+          if (source.note) element("small", source.note, card);
+        });
         const add = element("button", "Добавить в сравнение", card);
         add.type = "button";
         add.className = "secondary";
-        add.setAttribute("aria-label", "Добавить в сравнение — " + name);
-        add.addEventListener("click", () => addToComparison(id, name, kind));
+        add.setAttribute("aria-label", "Добавить в сравнение — " + record.name);
+        add.addEventListener("click", () => addToComparison(record));
       });
     }
     city.addEventListener("change", render);
@@ -143,8 +178,11 @@
           element("option", section.name, target).value = section.id;
           const item = element("div", undefined, list);
           item.className = "section-item";
+          const catalogRecord = recordById[section.catalogId];
           element("h3", section.name, item);
-          element("p", data.types[section.type] + (Number.isFinite(section.price) ? " · " + formatRubles(section.price) : ""), item);
+          element("p", (catalogRecord?.category || data.types[section.type]) +
+            (catalogRecord?.sessionPriceText ? " · " + catalogRecord.sessionPriceText :
+              Number.isFinite(section.price) ? " · " + formatRubles(section.price) + " в месяц" : ""), item);
           const actions = element("div", undefined, item);
           actions.className = "actions";
           const edit = element("button", "Изменить", actions);
@@ -228,12 +266,12 @@
         return true;
       }
 
-      buildDirectory((catalogId, catalogName, kind) => {
-        const existing = sections.find(item => item.catalogId === catalogId);
+      buildDirectory(record => {
+        const existing = sections.find(item => item.catalogId === record.id);
         if (existing) {
           active = existing.id;
           status.textContent = "Эта секция уже есть в сравнении.";
-        } else if (addSection({ catalogId, name: catalogName, type: kind, price: null, notes: "" })) {
+        } else if (addSection({ catalogId: record.id, name: record.name, type: record.type, price: null, notes: "" })) {
           status.textContent = "Секция добавлена из каталога.";
         } else {
           status.textContent = data.limit;

@@ -71,6 +71,33 @@
     link.className = "source-link";
   }
 
+  function sectionPrices(parent) {
+    const choices = HK.data.choose;
+    const block = element("section", undefined, parent);
+    block.className = "panel form-stack section-prices";
+    element("h2", choices.pricesTitle, block);
+    element("p", choices.pricesIntro, block);
+    const grid = element("div", undefined, block);
+    grid.className = "directory-grid section-price-grid";
+    const sources = Object.fromEntries(choices.sources.map(source => [source.id, source]));
+    choices.directory.forEach(record => {
+      const card = element("article", undefined, grid);
+      card.className = "directory-card form-stack";
+      element("p", record.category, card).className = "directory-meta";
+      element("h3", record.name, card);
+      element("p", "Возраст: " + record.age, card);
+      element("p", "Стоимость занятий: " + record.sessionPriceText, card);
+      const note = record.details.find(([label]) => label === "Цены")?.[1];
+      if (note) element("p", note, card);
+      record.sourceIds.forEach(id => {
+        const source = sources[id];
+        if (!source) return;
+        HK.sourceLink(source.label, source.url, card);
+        element("small", choices.externalNote, card);
+      });
+    });
+  }
+
   function budgetChecklist(parent) {
     const stored = HK.storage.get("budgetReadiness");
     const checks = data.readiness.map((text, index) => {
@@ -252,6 +279,17 @@
         "cost-gear-notice": data.gearNotice, "cost-gear-total": data.gearTotal, "cost-about": data.about,
         "cost-checked": data.priceSources + " " + config.priceSources.join(", ") + " (" + config.lastPricesCheck + "). " + data.priceCaution + " " + data.priceCoverage
       }).forEach(([id, text]) => { byId(id).textContent = text; });
+      const sourceList = byId("about-source-list");
+      sourceList.replaceChildren();
+      HK.data.choose.sources.forEach(source => {
+        const item = element("li", undefined, sourceList);
+        HK.sourceLink(source.label, source.url, item);
+        element("small", HK.data.choose.externalNote, item);
+        if (source.note) element("small", source.note, item);
+      });
+      const sectionDate = HK.data.choose.directory[0].checkDate;
+      byId("cost-about").textContent = data.about;
+      byId("cost-checked").textContent = "Дата проверки сведений о секциях: " + sectionDate + ". Тренер данные не проверял.";
       const coverage = data.priceDate + " · " + config.lastPricesCheck + ". " + data.priceCoverage;
       byId("gear-price-coverage").textContent = coverage;
       sectionLink(byId("cost-basics-link"), "#/cost", data.basicsLink);
@@ -259,6 +297,7 @@
     },
     start(coverage) {
       const page = byId("cost-content");
+      sectionPrices(page);
       const intro = element("article", undefined, page);
       intro.className = "panel form-stack";
       element("h2", data.introTitle, intro);

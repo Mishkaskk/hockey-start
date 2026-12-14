@@ -114,6 +114,51 @@
       equal((await HK.chat.getAnswer(question)).text, record.answer);
     });
   }
+  test(labels.moscowSections, () => {
+    const records = HK.data.choose.directory;
+    equal(records.map(record => record.name), labels.moscowNames);
+    equal(records.map(record => record.age), labels.moscowAges);
+    equal(records.map(record => record.address), labels.moscowAddresses);
+    equal(records.map(record => record.category), [
+      "Бесплатная секция Департамента спорта Москвы", "Бесплатная секция Департамента спорта Москвы",
+      "Бесплатная секция Департамента спорта Москвы", "Бесплатная секция Департамента спорта Москвы",
+      "Бюджетная", "Коммерческая"
+    ]);
+    equal(records.map(record => record.checkDate), Array(records.length).fill(labels.moscowDate));
+    equal(records.map(record => record.checkMethod), Array(records.length).fill(labels.moscowCheckMethod));
+    equal(records.map(record => record.coachCheck), Array(records.length).fill(labels.moscowCoachCheck));
+    equal(records.slice(0, 4).map(record => record.sessionPriceText), Array(4).fill(labels.moscowFreePrice));
+    equal(records.slice(0, 4).map(record => record.details), Array(4).fill(labels.moscowFreeDetails));
+    equal(records[4].sessionPriceText, labels.moscowUnknownPrice);
+    equal(records[4].institutions, labels.moscowSchools);
+    equal(records[4].details, labels.moscowSchoolDetails);
+    equal(records[5].details, labels.moscowIcedayDetails);
+    equal(records.map(record => record.sourceIds), labels.moscowSourceIds);
+    equal(HK.data.choose.sources.map(source => source.url), labels.moscowSourceUrls);
+    equal(HK.data.choose.sources[0].note, labels.moscowSourceNote);
+    equal(HK.data.choose.externalNote, labels.moscowExternalNote);
+  });
+  test(labels.moscowPrices, () => {
+    const records = HK.data.choose.directory;
+    equal(records[5].prices.map(({ label, amount }) => [label, amount]), labels.moscowIcedayPrices);
+    equal(records[5].prices.map(price => price.currency), Array(3).fill("RUB"));
+  });
+  for (const [question, id] of labels.moscowChat) {
+    test(question, async () => {
+      const record = HK.data.kb.records.find(entry => entry.id === id);
+      if (!record) throw new Error("Не найден ответ " + id);
+      equal((await HK.chat.getAnswer(question)).text, record.answer);
+    });
+  }
+  test(labels.moscowFallback, async () => {
+    equal((await HK.chat.getAnswer("Какое расписание бесплатных секций Москвы? Нужны документы?" )).text,
+      labels.moscowFallbackText);
+  });
+  test(labels.moscowExternalLink, () => {
+    const link = HK.sourceLink("Источник", "https://mos.ru");
+    equal(link.target, "_blank");
+    equal(link.rel, "noopener noreferrer");
+  });
   test(labels.empty, async () => equal((await HK.chat.getAnswer("   ")).text, HK.data.kb.empty));
   test(labels.html, async () => {
     const text = "<img src=x onerror=alert(1)>";
