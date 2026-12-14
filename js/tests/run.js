@@ -44,6 +44,15 @@
       }
     });
   });
+  test(labels.icons, () => {
+    const names = ["puck", "stick", "helmet", "skates", "gloves", "whistle", "trophy", "scoreboard", "calendar", "checklist"];
+    names.forEach(name => {
+      const icon = HK.icon(name);
+      equal(icon.namespaceURI, "http:" + "//www.w3.org/2000/svg");
+      equal(icon.querySelector("use").getAttribute("href"), "#icon-" + name);
+    });
+    equal(HK.icon("unknown"), null);
+  });
   for (const [role, modes] of Object.entries(ranges)) {
     for (const [mode, range] of Object.entries(modes)) {
       test(labels.gear + " · " + HK.data.cost[role] + " · " + HK.data.gear.modes[mode], () => {

@@ -6,7 +6,6 @@
   const root = document.documentElement;
   const css = name => getComputedStyle(root).getPropertyValue("--motion-" + name).trim();
   const duration = name => parseFloat(css(name));
-  const pending = new WeakMap();
   const effects = new Map();
 
   function play(node, frames, speed = "normal", delay = 0) {
@@ -22,30 +21,7 @@
   }
 
   function tween(node, speed, render) {
-    pending.get(node)?.();
-    let frame;
-    const finish = () => {
-      cancelAnimationFrame(frame);
-      pending.delete(node);
-      render(1);
-    };
-    if (reduced.matches) {
-      finish();
-      return;
-    }
-    const start = performance.now();
-    const length = duration(speed);
-    function tick(now) {
-      const t = Math.min(1, (now - start) / length);
-      if (t >= 1 || reduced.matches) finish();
-      else {
-        render(1 - (1 - t) ** 3);
-        frame = requestAnimationFrame(tick);
-      }
-    }
-    // A replacement animation takes over from the current frame.
-    pending.set(node, () => cancelAnimationFrame(frame));
-    frame = requestAnimationFrame(tick);
+    render(1);
   }
 
   function enter(node, x = 0, y = 14, delay = 0) {
@@ -53,9 +29,7 @@
       { opacity: 1, transform: "translate(0,0)" }], "normal", delay);
   }
 
-  function progress(node, value, initial = node.value) {
-    tween(node, "normal", t => { node.value = initial + (value - initial) * t; });
-  }
+  function progress(node, value) { node.value = value; }
 
   HK.motion = {
     reduced, duration, play, enter, tween, progress,
