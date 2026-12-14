@@ -37,6 +37,7 @@
   document.getElementById("site-version").textContent = "v" + config.siteVersion + " · " + config.updatedAt;
   HK.storage.showNotice();
   HK.theme.start();
+  HK.images.start();
   const closeMenu = HK.nav.start();
   document.querySelectorAll("[data-price-note]").forEach(node => { node.textContent = config.priceNote; });
   const costCoverage = HK.cost.labels();

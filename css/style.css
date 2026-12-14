@@ -31,6 +31,7 @@
   --shadow: #10274460;
   --shadow-heavy: #05152486;
   --scrim: light-dark(#1027444a, #020b19a6);
+  --image-paper: #ffffff;
   --clear: #00000000;
 
   /* Canvas читает исходные значения палитры. */
@@ -389,6 +390,46 @@ textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .gear-price-info { padding: .65rem .75rem; border-radius: .55rem; background: var(--ice); }
 .gear-price-info p { margin: 0; }
 .gear-purchased { justify-self: start; }
+.gear-image { min-width: 0; margin: .2rem 0 .45rem; }
+.gear-image-open {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 10rem;
+  padding: .35rem;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  color: var(--focus);
+  background: var(--image-paper);
+  cursor: zoom-in;
+}
+.gear-image-compact .gear-image-open { max-width: 18rem; }
+.gear-image-open img { display: block; width: 100%; height: auto; max-height: 16rem; object-fit: contain; }
+.gear-image figcaption { margin-top: .25rem; color: var(--muted); font-size: .82rem; }
+.gear-image figcaption a { text-underline-offset: .15em; }
+.gear-illustration { display: block; width: min(100%, 22rem); height: auto; }
+.gear-illustration-bg { fill: var(--ice); stroke: var(--line); stroke-width: 2; }
+.gear-illustration-shape { fill: var(--highlight); stroke: currentColor; stroke-width: 3; stroke-linejoin: round; }
+.gear-illustration-detail { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.gear-illustration-large { width: min(82vw, 42rem); }
+.gear-image-dialog {
+  width: min(48rem, calc(100% - 1rem));
+  max-width: calc(100% - 1rem);
+  max-height: calc(100% - 1rem);
+  overflow: auto;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  color: var(--ink);
+  background: var(--surface);
+}
+.gear-image-dialog[open] { display: grid; gap: .75rem; }
+.gear-image-dialog::backdrop { background: var(--scrim); }
+.gear-image-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.gear-image-dialog-head h2 { font-size: 1.15rem; }
+.gear-image-dialog-caption { font-size: .9rem; }
+.gear-image-dialog-caption a { overflow-wrap: anywhere; }
+#about-image-list li + li { margin-top: .35rem; }
 .training-table-wrap { margin-top: .6rem; }
 .training-age-table { min-width: 25rem; }
 .lesson-list { list-style: none; padding: 0; margin: .8rem 0 0; display: grid; gap: .55rem; }

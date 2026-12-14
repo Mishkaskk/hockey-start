@@ -117,6 +117,7 @@
         element("summary", item.name, card);
         const body = element("div", undefined, card);
         body.className = "detail-body";
+      HK.images.render(item.id, body);
         element("p", item.purpose, body);
         element("p", item.first ? "Первоочередная позиция для комплекта. Требования уточните у тренера." :
           "Дополнительная позиция. Покупку можно обсудить с тренером.", body);

@@ -29,6 +29,21 @@
     goalie: { minimum: [122280, 317080], new: [126430, 341980], used: [60622, 233788], mixed: [97636, 311584] }
   };
   const mixed = { skates: { condition: "used" }, goaliePads: { condition: "used" } };
+  test(labels.gearImages, () => {
+    const records = HK.data.images.entries;
+    equal(records.length, HK.data.gear.items.length);
+    records.forEach(record => {
+      equal(Boolean(record.path && record.alt && record.author && record.license), true);
+      equal(record.path.startsWith("images/gear/"), true);
+      if (record.fallback) equal(record.source, "");
+      else {
+        equal(record.source.startsWith("https://commons.wikimedia.org/wiki/File:"), true);
+        equal(["CC0", "Public Domain", "CC BY", "CC BY-SA", "CC BY-SA 4.0"].some(name =>
+          record.license === name || record.license.startsWith(name + " ")), true);
+        equal(Boolean(record.filename && record.checkedAt), true);
+      }
+    });
+  });
   for (const [role, modes] of Object.entries(ranges)) {
     for (const [mode, range] of Object.entries(modes)) {
       test(labels.gear + " · " + HK.data.cost[role] + " · " + HK.data.gear.modes[mode], () => {

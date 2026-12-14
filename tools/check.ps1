@@ -78,6 +78,10 @@ try {
 } catch { $issues.Add('manifest.webmanifest : ошибка JSON') }
 
 $worker = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $root 'sw.js')
+$imageData = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $root 'data/images.js')
+foreach ($match in [regex]::Matches($imageData, '\["[A-Za-z0-9]+",\s*"([^"#?]+)')) {
+    Check-Asset $match.Groups[1].Value 'data/images.js' $true
+}
 $precache = [regex]::Match($worker, '(?s)\bconst\s+PRECACHE\s*=\s*\[(.*?)\]')
 if (-not $precache.Success) { $issues.Add('sw.js : не найден список PRECACHE') }
 $cached = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)

@@ -12,7 +12,16 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
-  <link rel="manifest" href="manifest.webmanifest">
+  <script>
+    (function () {
+    if (location.protocol !== "file:") {
+      const manifest = document.createElement("link");
+      manifest.rel = "manifest";
+      manifest.href = "manifest.webmanifest";
+      document.head.append(manifest);
+    }
+    }());
+  </script>
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#102744">
   <script src="js/storage.js"></script>
@@ -479,6 +488,11 @@
           <ul id="about-source-list"></ul>
           <p><strong>Последняя проверка данных</strong> <span id="checked-date"></span></p>
         </article>
+        <article class="panel sources">
+          <h2 id="about-image-title"></h2>
+          <p id="about-image-note"></p>
+          <ul id="about-image-list"></ul>
+        </article>
         <article class="panel">
           <h2>Об авторе</h2>
           <dl><dt>Автор</dt><dd id="project-author"></dd><dt>Город</dt><dd id="project-city"></dd></dl>
@@ -523,6 +537,15 @@
     </div>
   </dialog>
 
+  <dialog class="gear-image-dialog" id="gear-image-dialog" aria-labelledby="gear-image-dialog-title">
+    <div class="gear-image-dialog-head">
+      <h2 id="gear-image-dialog-title"></h2>
+      <button class="chat-icon-button" id="gear-image-dialog-close" type="button"></button>
+    </div>
+    <div id="gear-image-dialog-content"></div>
+    <p id="gear-image-dialog-caption" class="gear-image-dialog-caption"></p>
+  </dialog>
+
   <script src="data/config.js"></script>
   <script src="data/basics.js"></script>
   <script src="data/quiz.js"></script>
@@ -530,6 +553,7 @@
   <script src="data/prices.js"></script>
   <script src="data/choose.js"></script>
   <script src="data/gear.js"></script>
+  <script src="data/images.js"></script>
   <script src="data/training.js"></script>
   <script src="data/cost.js"></script>
   <script src="data/plan.js"></script>
@@ -545,6 +569,7 @@
   <script src="js/profile.js"></script>
   <script src="js/choose.js"></script>
   <script src="js/gear.js"></script>
+  <script src="js/images.js"></script>
   <script src="js/training.js"></script>
   <script src="js/cost.js"></script>
   <script src="js/chat.js"></script>

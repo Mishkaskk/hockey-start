@@ -121,6 +121,7 @@
       const gear = HK.gear.kit("player", "new");
       for (const id of fitIds) {
         const item = gear.find(entry => entry.id === id);
+          HK.images.render(id, result, true);
         element("h3", item.name, result);
         const measure = id === "helmet" ? "head" : id === "skates" ? "foot" :
           ["chest", "shorts"].includes(id) ? "height" : null;
