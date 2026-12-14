@@ -53,6 +53,13 @@
     });
     equal(HK.icon("unknown"), null);
   });
+  test(labels.transitions, () => {
+    equal(HK.motion.transitionType("home", "quiz"), "faceoff");
+    equal(HK.motion.transitionType("profile", "gear"), "puck");
+    equal(HK.motion.transitionType("gear", "profile"), "puck");
+    equal(HK.motion.transitionType("profile", "cost"), "scoreboard");
+    equal(HK.motion.transitionType("cost", "about"), "ice");
+  });
   for (const [role, modes] of Object.entries(ranges)) {
     for (const [mode, range] of Object.entries(modes)) {
       test(labels.gear + " · " + HK.data.cost[role] + " · " + HK.data.gear.modes[mode], () => {

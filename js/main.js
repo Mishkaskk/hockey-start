@@ -69,6 +69,7 @@
     if (route === "plan") HK.plan.render();
     if (route === "cost") showCost();
   });
+  HK.splash.start();
 
   async function registerWorker() {
     if (!("serviceWorker" in navigator) || !["http:", "https:"].includes(location.protocol)) return;

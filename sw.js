@@ -13,7 +13,7 @@
     "./data/config.js", "./data/basics.js", "./data/quiz.js", "./data/profile.js",
     "./data/prices.js", "./data/choose.js", "./data/gear.js", "./data/images.js", "./data/training.js",
     "./data/cost.js", "./data/plan.js", "./data/family.js", "./data/comfort.js", "./data/kb.js",
-    "./js/storage.js", "./js/core.js", "./js/icons.js", "./js/nav.js", "./js/motion.js", "./js/theme.js",
+    "./js/storage.js", "./js/core.js", "./js/icons.js", "./js/nav.js", "./js/motion.js", "./js/splash.js", "./js/theme.js",
     "./js/basics.js", "./js/quiz.js", "./js/profile.js", "./js/choose.js", "./js/gear.js", "./js/images.js",
     "./js/training.js", "./js/cost.js", "./js/chat.js", "./js/family.js", "./js/comfort.js",
     "./js/plan.js", "./js/main.js"

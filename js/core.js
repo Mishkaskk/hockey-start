@@ -26,36 +26,40 @@
       const sections = Array.from(document.querySelectorAll("main [data-route]"));
       const links = Array.from(document.querySelectorAll("#site-nav a"));
       const skip = document.querySelector(".skip");
+      const announcer = document.getElementById("route-announcer");
+      let currentSection = sections.find(item => !item.hidden) || sections[0];
 
-      function show(moveFocus) {
-        const [requested, targetId] = window.location.hash.startsWith("#/")
+      function show(moveFocus, animate) {
+        const [requested] = window.location.hash.startsWith("#/")
           ? window.location.hash.slice(2).split("/") : [];
         const section = sections.find(item =>
           item.dataset.route === requested
         ) || sections[0];
         const hash = "#/" + section.dataset.route;
 
-        sections.forEach(item => { item.hidden = item !== section; });
-        links.forEach(link => {
-          if (link.hash === hash) link.setAttribute("aria-current", "page");
-          else link.removeAttribute("aria-current");
-        });
-        document.title = section === sections[0]
-          ? HK.data.config.siteName
-          : section.querySelector("h1").textContent + " | " + HK.data.config.siteName;
-
-        onRoute(section.dataset.route);
-        HK.motion.route(section);
-        if (moveFocus) {
-          const target = targetId && document.getElementById(targetId);
-          if (target && section.contains(target) && target.hasAttribute("tabindex")) {
-            target.focus({ preventScroll: true });
-            target.scrollIntoView();
-          } else {
-            section.querySelector("h1").focus({ preventScroll: true });
+        const apply = () => {
+          sections.forEach(item => { item.hidden = item !== section; });
+          links.forEach(link => {
+            if (link.hash === hash) link.setAttribute("aria-current", "page");
+            else link.removeAttribute("aria-current");
+          });
+          const heading = section.querySelector("h1");
+          document.title = section === sections[0]
+            ? HK.data.config.siteName
+            : heading.textContent + " | " + HK.data.config.siteName;
+          onRoute(section.dataset.route);
+          HK.motion.route(section);
+          currentSection = section;
+          if (moveFocus) {
             window.scrollTo(0, 0);
+            heading.focus({ preventScroll: true });
+            if (announcer) announcer.textContent = heading.textContent;
           }
-        }
+        };
+
+        if (animate && (currentSection !== section || HK.motion.hasPendingTransition())) {
+          HK.motion.transition(currentSection.dataset.route, section.dataset.route, apply);
+        } else apply();
       }
 
       // Ссылка пропускает меню, сохраняя адрес открытого раздела.
@@ -63,8 +67,8 @@
         event.preventDefault();
         document.getElementById("main").focus();
       });
-      window.addEventListener("hashchange", () => show(true));
-      show(Boolean(window.location.hash));
+      window.addEventListener("hashchange", () => show(true, true));
+      show(Boolean(window.location.hash), false);
     }
   };
 }());

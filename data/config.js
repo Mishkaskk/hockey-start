@@ -4,7 +4,7 @@
   const HK = globalThis.HK = globalThis.HK || {};
   HK.data = HK.data || {};
   HK.data.config = {
-    siteVersion: "1.5.0",
+    siteVersion: "1.6.0",
     updatedAt: "15.12.2026",
     siteName: "Хоккейный старт",
     year: 2026,
@@ -13,6 +13,12 @@
     checkedDate: "13 декабря 2026 г.",
     updateAvailable: "Доступна новая версия.",
     updateAction: "Обновить",
+    splashSkip: "Пропустить",
+    splashScoreLabel: "ХОККЕЙНЫЙ СТАРТ",
+    transitionLabel: "Анимации переходов",
+    transitionOn: "вкл",
+    transitionOff: "выкл",
+    transitionOptionLabel: "Включить анимации переходов",
     storageUnavailable: "Сохранение недоступно в этом режиме браузера",
     priceNote: "Цены ориентировочные, зависят от города и магазина, уточняйте",
     unset: "Не указано",

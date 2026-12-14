@@ -69,6 +69,16 @@
   --radius-md: .75rem;
   --radius-lg: 1rem;
   --radius-pill: 999px;
+  --route-duration: 420ms;
+  --route-half: 210ms;
+  --route-ease: cubic-bezier(.65, 0, .35, 1);
+  --splash-duration: 1300ms;
+  --splash-board-duration: 360ms;
+  --splash-board-delay: 90ms;
+  --splash-ease: cubic-bezier(.2, .75, .3, 1);
+  --transition-wash: #eaf5f2e8;
+  --transition-blue: #17649d66;
+  --transition-red: #b4233280;
   font-family: var(--font-body);
   color: var(--ink);
   background: var(--ice);
@@ -115,4 +125,7 @@
   --print-chart-text: #102840;
   --test-pass: #8ee4b6;
   --test-fail: #ffaeaa;
+  --transition-wash: #0c2238e8;
+  --transition-blue: #8dcfff66;
+  --transition-red: #ff969880;
 }
