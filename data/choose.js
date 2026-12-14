@@ -11,7 +11,8 @@
       { id: "mos-schools", label: "Портал «Московский спорт» — спортивные школы", url: "https://sport.mos.ru/schools" },
       { id: "iceday-prices", label: "iceday.club/czeny", url: "https://iceday.club/czeny" },
       { id: "findsport", label: "Справочник findsport.ru", url: "https://findsport.ru" },
-      { id: "inring", label: "Справочник inring.ru", url: "https://inring.ru" }
+      { id: "inring", label: "Справочник inring.ru", url: "https://inring.ru" },
+      { id: "forma-prices", label: "Forma Hockey — каталог вратарской экипировки", url: "https://forma.hockey/catalog/vratar/", note: "Источник цен части вратарской экипировки, проверено 10.12.2026; цены и наличие меняются." }
     ],
     directory: [
       {

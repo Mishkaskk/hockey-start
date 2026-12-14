@@ -629,7 +629,7 @@ main.wrap {
 .brand { letter-spacing: .015em; }
 .brand-icon { color: var(--blue); background: var(--surface); border-radius: 50%; }
 .menu-button { border-color: var(--rink-edge); color: var(--on-strong); background: var(--strong-hover); border-radius: var(--radius-pill); }
-nav { border: 1px solid var(--line); border-radius: 0 0 var(--radius-lg) var(--radius-lg); box-shadow: 0 .75rem 1.5rem var(--shadow); }
+nav { color: var(--ink); border: 1px solid var(--line); border-radius: 0 0 var(--radius-lg) var(--radius-lg); box-shadow: 0 .75rem 1.5rem var(--shadow); }
 nav a { position: relative; border-radius: var(--radius-sm); }
 nav a[aria-current="page"] { box-shadow: inset 3px 0 var(--focus); }
 .site-header { border-bottom: 1px solid var(--line); }

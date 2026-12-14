@@ -53,7 +53,8 @@
     ],
     moscowSourceUrls: [
       "https://www.mos.ru/news/item/162947073/", "https://sport.mos.ru/sections",
-      "https://sport.mos.ru/schools", "https://iceday.club/czeny", "https://findsport.ru", "https://inring.ru"
+      "https://sport.mos.ru/schools", "https://iceday.club/czeny", "https://findsport.ru", "https://inring.ru",
+      "https://forma.hockey/catalog/vratar/"
     ],
     moscowSourceIds: [
       ["mos-article", "mos-sections"], ["mos-article", "mos-sections"], ["mos-article", "mos-sections"],

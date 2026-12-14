@@ -16,6 +16,7 @@
   let scrollFrame = 0;
   let scrollScheduled = false;
   const active = new Set();
+  const intensity = () => HK.data.config.animations?.intensity || "standard";
 
   function enabled() {
     const configDefault = HK.data.config.animations?.enabled !== false;
@@ -185,7 +186,7 @@
     floatingSticker?.classList.remove("is-floating", "is-paused");
     floatingSticker = null;
     snowSection = section;
-    if (!enabled() || (navigator.hardwareConcurrency && navigator.hardwareConcurrency < 4)) return;
+    if (!enabled() || intensity() !== "rich" || (navigator.hardwareConcurrency && navigator.hardwareConcurrency < 4)) return;
     const layer = document.createElement("div");
     layer.className = "snow-layer is-active";
     layer.setAttribute("aria-hidden", "true");
@@ -213,7 +214,7 @@
   }
 
   function confetti() {
-    if (!enabled() || celebrated) return;
+    if (!enabled() || intensity() !== "rich" || celebrated) return;
     celebrated = true;
     const key = "hk-beginner-celebrated";
     try { if (sessionStorage.getItem(key) === "1") return; sessionStorage.setItem(key, "1"); } catch { /* Празднование одноразовое в памяти страницы. */ }
@@ -315,7 +316,7 @@
   }
 
   HK.anim = {
-    enabled, durations, reveal, countUp, stagger, tween, confetti, shake, start,
+    enabled, intensity, durations, reveal, countUp, stagger, tween, confetti, shake, start,
     preferenceChanged() {
       root.dataset.animations = enabled() ? "on" : "off";
       if (!enabled() && snowSection) {
