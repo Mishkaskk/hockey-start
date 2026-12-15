@@ -1008,6 +1008,76 @@ button:disabled { filter: grayscale(.25); }
 #plan-summary .panel > * { position: relative; }
 .project-protocol { display: grid; grid-template-columns: minmax(6rem, .4fr) minmax(0, 1fr); gap: .4rem .8rem; }
 .project-protocol dt { font-weight: 800; }
+
+/* Аккуратная цветовая навигация: один акцент на раздел, без лишних украшений. */
+:root {
+  --route-accent: var(--accent-blue);
+  --route-accent-text: var(--accent-blue-text);
+  --route-tint: var(--accent-tint-blue);
+}
+.inner-page[data-route="basics"],
+.inner-page[data-route="choose"],
+.inner-page[data-route="training"] {
+  --route-accent: var(--accent-cyan);
+  --route-accent-text: var(--accent-cyan-text);
+  --route-tint: var(--accent-tint-cyan);
+}
+.inner-page[data-route="plan"],
+.inner-page[data-route="cost"] {
+  --route-accent: var(--accent-orange);
+  --route-accent-text: var(--accent-orange-text);
+  --route-tint: var(--accent-tint-orange);
+}
+.inner-page[data-route="gear"] {
+  --route-accent: var(--accent-cyan);
+  --route-accent-text: var(--accent-cyan-text);
+  --route-tint: var(--accent-tint-cyan);
+}
+.inner-page > h1::before {
+  color: var(--surface);
+  background: var(--route-accent-text);
+}
+.inner-page > h2,
+.inner-page > h3,
+.inner-page .home-block > h2,
+.inner-page .panel > h2 { color: var(--route-accent-text); }
+.site-header { background: var(--strong); }
+.brand-icon { color: var(--accent-blue-text); }
+nav a:hover { background: var(--route-tint); }
+nav a[aria-current="page"] {
+  color: var(--route-accent-text);
+  background: var(--route-tint);
+  box-shadow: inset 3px 0 var(--route-accent);
+  font-weight: 800;
+}
+.card-icon {
+  color: var(--accent-blue-text);
+  background: var(--accent-tint-blue);
+  border-radius: var(--radius-sm);
+  padding: .3rem;
+}
+.home-shortcuts .card:nth-child(3n + 2) .card-icon {
+  color: var(--accent-cyan-text);
+  background: var(--accent-tint-cyan);
+}
+.home-shortcuts .card:nth-child(3n) .card-icon {
+  color: var(--accent-orange-text);
+  background: var(--accent-tint-orange);
+}
+.home-scoreboard h2, .home-shortcuts h2 { color: var(--accent-blue-text); }
+.scoreboard-cell .ui-icon, .period-card span, .terms-grid dt .ui-icon { color: var(--route-accent-text); }
+.period-card { border-top: 3px solid var(--route-accent); }
+.period-card:hover { border-color: var(--route-accent); background: var(--route-tint); }
+.directory-card { border-inline-start-color: var(--accent-cyan); }
+.directory-card .directory-meta { color: var(--accent-cyan-text); background: var(--accent-tint-cyan); }
+.gear-dresser-panel h3, .gear-dresser-panel h4 { color: var(--route-accent-text); }
+#cost-content .budget-totals > div { border-inline-start-color: var(--accent-orange); }
+.chat-avatar { color: var(--accent-blue-text); background: var(--accent-tint-blue); }
+.notice, .steps-next, .gear-price-info, .help-panel { border-inline-start-color: var(--accent-blue); }
+.secondary { color: var(--accent-blue-text); }
+.secondary:hover { background: var(--accent-tint-blue); }
+.primary:focus-visible, button.primary:focus-visible,
+.secondary:focus-visible, .chat-chip:focus-visible { outline-color: var(--focus); }
 .project-protocol dd { min-width: 0; margin: 0; color: var(--muted); }
 .project-protocol dd ul { margin: 0; padding-inline-start: 1.2rem; }
 .about-howto { display: grid; gap: .5rem; margin: 0; padding-inline-start: 1.4rem; }
