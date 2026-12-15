@@ -6,9 +6,8 @@
 
   function renderProgress() {
     const profile = HK.storage.get("profile");
-    const result = HK.storage.get("quizResult");
     const steps = HK.basics.readSteps();
-    const positionKey = (profile && profile.position) || (result && result.position);
+    const positionKey = profile && profile.position;
     const position = Object.prototype.hasOwnProperty.call(config.positions, positionKey)
       ? config.positions[positionKey]
       : "";
@@ -17,7 +16,7 @@
     const positionLine = document.getElementById("progress-position");
     const stepsLine = document.getElementById("progress-steps");
 
-    block.hidden = !(profile || result || hasSteps);
+    block.hidden = !(profile || hasSteps);
     positionLine.hidden = !position;
     positionLine.textContent = position ? config.progressPosition + ": " + position : "";
     stepsLine.hidden = block.hidden;
@@ -45,7 +44,6 @@
   let showCost;
   const firstOpen = {
     basics() { HK.basics.start(); HK.family.buildChecklists(); HK.comfort.trivia(); },
-    quiz() { HK.quiz.start(); },
     profile() { showProfile ||= HK.profile.start(); },
     choose() { HK.choose.start(); HK.family.buildCalendar(); },
     gear() { HK.gear.start(); HK.family.buildFit(); },

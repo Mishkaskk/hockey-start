@@ -20,7 +20,20 @@
     }
   }
 
-  const migrations = [() => HK.basics.readSteps()];
+  const migrations = [
+    () => HK.basics.readSteps(),
+    () => {
+      HK.storage.remove("quizResult");
+      const planner = HK.storage.get("sectionPlanner");
+      if (planner && typeof planner === "object" && !Array.isArray(planner)) {
+        delete planner.generalRatings;
+        (Array.isArray(planner.sections) ? planner.sections : []).forEach(section => {
+          if (section && typeof section === "object" && !Array.isArray(section)) delete section.ratings;
+        });
+        HK.storage.set("sectionPlanner", planner);
+      }
+    }
+  ];
 
   HK.storage = {
     version: migrations.length,
@@ -44,8 +57,20 @@
       const missing = Symbol();
       for (const key of keys) {
         if (!key?.startsWith(prefix)) continue;
+        if (key === prefix + "quizResult") continue;
         const value = this.get(key.slice(prefix.length), missing);
-        if (value !== missing) result[key] = value;
+        if (value === missing) continue;
+        if (key === prefix + "sectionPlanner" && value && typeof value === "object" && !Array.isArray(value)) {
+          const planner = { ...value };
+          delete planner.generalRatings;
+          if (Array.isArray(planner.sections)) planner.sections = planner.sections.map(section => {
+            if (!section || typeof section !== "object" || Array.isArray(section)) return section;
+            const clean = { ...section };
+            delete clean.ratings;
+            return clean;
+          });
+          result[key] = planner;
+        } else result[key] = value;
       }
       return result;
     },
@@ -110,6 +135,13 @@
         }
       }
       return true;
+    },
+    remove(key) {
+      delete memory[prefix + key];
+      if (!isolated && !storageUnavailable) {
+        try { window.localStorage.removeItem(prefix + key); }
+        catch { useMemory(); }
+      }
     }
   };
 }());

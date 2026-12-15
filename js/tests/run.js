@@ -13,21 +13,6 @@
     }
   }
 
-  for (const [position, label] of Object.entries(labels.positions)) {
-    test(label, () => {
-      const answers = HK.data.quiz.questions.map(([, options]) =>
-        options.map(([, weights]) => weights[position]).reduce((best, weight, i, values) => weight > values[best] ? i : best, 0)
-      );
-      const result = HK.quiz.score(answers);
-      equal(result.position, position);
-      equal(HK.quiz.validResult(result), true);
-    });
-  }
-  test(labels.quizClosePositions, () => {
-    equal(HK.quiz.allPositionsClose([34, 33, 33]), true);
-    equal(HK.quiz.allPositionsClose([34, 32, 31]), false);
-    equal(HK.quiz.allPositionsClose([40, 31, 29]), false);
-  });
   test(labels.pricesVerified, () => {
     const required = ["skates", "chest", "elbows", "shorts", "shins", "gloves", "stick"];
     required.forEach(id => {
@@ -36,7 +21,16 @@
       equal(entry.checkedAt, "2026-12-15");
       equal(entry.sources.length >= 2 && entry.sourceUrls.length >= 2, true);
     });
-    ["helmet", "socksShell", "cup", "uniform"].forEach(id => equal(HK.data.prices[id].note, "НЕ ПРОВЕРЕНО"));
+    ["helmet", "socksShell", "cup", "uniform"].forEach(id => {
+      equal(HK.data.prices[id].note.includes("Ориентировочная цена"), true);
+      equal(HK.data.prices[id].sources.length, 0);
+    });
+  });
+  test(labels.profilePositions, () => {
+    equal(Object.keys(HK.data.profile.positions).sort(), Object.keys(HK.data.profile.benchmarks).sort());
+    Object.values(HK.data.profile.positions).forEach(([name, description]) => {
+      equal(Boolean(name && description), true);
+    });
   });
 
   const ranges = {
@@ -69,7 +63,6 @@
     equal(HK.icon("unknown"), null);
   });
   test(labels.transitions, () => {
-    equal(HK.motion.transitionType("home", "quiz"), "faceoff");
     equal(HK.motion.transitionType("profile", "gear"), "puck");
     equal(HK.motion.transitionType("gear", "profile"), "puck");
     equal(HK.motion.transitionType("profile", "cost"), "scoreboard");
@@ -106,7 +99,7 @@
     storage.set("theme", "dark");
     storage.migrate();
     storage.migrate();
-    equal(storage.get("schema_version"), 1);
+    equal(storage.get("schema_version"), 2);
     equal(storage.get("beginnerSteps"), [true, false, false, true, false, true, true]);
     equal(storage.get("theme"), "dark");
   });
@@ -118,10 +111,25 @@
     const text = HK.plan.backupText(stamp);
     equal(JSON.parse(text).exportedAt, stamp);
     const values = HK.plan.parse(text);
-    equal(values, { hk_schema_version: 1, hk_theme: "dark" });
+    equal(values, { hk_schema_version: 2, hk_theme: "dark" });
     storage.replace({});
     equal(storage.replace(values), true);
     equal(storage.get("theme"), "dark");
+  });
+  test(labels.legacyBackup, () => {
+    const text = JSON.stringify({ exportedAt: stamp, data: {
+      hk_schema_version: 1,
+      hk_quizResult: { position: "forward" },
+      hk_sectionPlanner: { active: 1, generalRatings: { age: "yes" }, sections: [
+        { id: 1, name: "Секция", type: "public", price: 0, notes: "заметка", ratings: { age: "yes" } }
+      ] }
+    } });
+    const values = HK.plan.parse(text);
+    equal(values.hk_schema_version, storage.version);
+    equal(Object.hasOwn(values, "hk_quizResult"), false);
+    equal(Object.hasOwn(values.hk_sectionPlanner, "generalRatings"), false);
+    equal(Object.hasOwn(values.hk_sectionPlanner.sections[0], "ratings"), false);
+    equal(values.hk_sectionPlanner.sections[0].notes, "заметка");
   });
   test(labels.invalid, () => {
     const file = (version, values) => JSON.stringify({ exportedAt: stamp, data: { hk_schema_version: version, ...values } });

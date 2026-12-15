@@ -4,7 +4,7 @@
   HK.data.comfort = {
     textLabel: "Размер текста", sizes: { normal: "Обычный", large: "Крупный", largest: "Очень крупный" },
     audienceLabel: "Карточки на главной", audiences: { all: "Все", child: "Для ребёнка", parent: "Для родителей" },
-    child: [["Тест на позицию", "quiz"], ["Викторина", "basics/hockey-trivia"], ["Чек-листы", "basics/family-checklists"]],
+    child: [["Викторина", "basics/hockey-trivia"], ["Чек-листы", "basics/family-checklists"]],
     parent: [["Бюджет", "cost"], ["Секции", "choose"], ["Экипировка", "gear"]],
     title: "Знаешь ли ты хоккей?", start: "Начать викторину", again: "Ещё раз", next: "Следующий вопрос",
     finish: "Показать результат", correct: "✓ Верно.", incorrect: "✗ Неверно.", answer: "Правильный ответ",

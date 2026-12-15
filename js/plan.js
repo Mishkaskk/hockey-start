@@ -11,8 +11,6 @@
   const money = value => value == null || (Number.isFinite(value) && value >= 0 && value <= 10000000);
   const checks = lengths => value => Array.isArray(value) && lengths.includes(value.length) &&
     value.every(flag => typeof flag === "boolean");
-  const ratings = value => object(value) && Object.values(value).every(rating =>
-    ["", "yes", "partial", "no"].includes(rating));
   const validators = {
     familyChecklist0: checks([HK.data.family.lists[0][1].length]),
     familyChecklist1: checks([HK.data.family.lists[1][1].length]),
@@ -24,7 +22,8 @@
     unansweredQuestions: value => Array.isArray(value) && value.length <= 50 &&
       value.every(question => typeof question === "string" && question.length <= 300),
     theme: value => ["auto", "dark", "light"].includes(value),
-    quizResult: HK.quiz.validResult,
+    animationsEnabled: value => typeof value === "boolean",
+    transitionAnimations: value => typeof value === "boolean",
     beginnerSteps: checks([6, 7]),
     budgetReadiness: checks([HK.data.cost.readiness.length]),
     profile: value => object(value) && typeof value.name === "string" && Number.isInteger(value.age) &&
@@ -33,11 +32,11 @@
         object(entry) && Number.isFinite(Date.parse(entry.date)) && position(entry.position) && scores(entry.values)),
     chatHistory: value => Array.isArray(value) && value.length <= 40 && value.every(message =>
       object(message) && ["user", "bot"].includes(message.role) && typeof message.text === "string"),
-    sectionPlanner: value => object(value) && Number.isInteger(value.active) && ratings(value.generalRatings) &&
+    sectionPlanner: value => object(value) && Number.isInteger(value.active) &&
       Array.isArray(value.sections) && value.sections.length <= 3 && value.sections.every(section =>
         object(section) && Number.isInteger(section.id) && typeof section.name === "string" &&
         typeof section.notes === "string" && Object.hasOwn(HK.data.choose.types, section.type) &&
-        money(section.price) && ratings(section.ratings)),
+        money(section.price)),
     gearBudget: value => object(value) && Object.hasOwn(HK.data.gear.modes, value.mode) &&
       ["player", "goalie"].includes(value.role) && object(value.items) &&
       Object.values(value.items).every(item => object(item) && money(item.paid) &&
@@ -58,15 +57,32 @@
     const file = JSON.parse(text);
     if (!object(file) || Object.keys(file).length !== 2 ||
       typeof file.exportedAt !== "string" || !Number.isFinite(Date.parse(file.exportedAt)) ||
-      !object(file.data) || file.data.hk_schema_version !== storage.version || !safeTree(file.data)) {
+      !object(file.data) || !Number.isInteger(file.data.hk_schema_version) ||
+      file.data.hk_schema_version < 1 || file.data.hk_schema_version > storage.version || !safeTree(file.data)) {
       throw new Error(data.invalid);
     }
-    for (const [key, value] of Object.entries(file.data)) {
+    const values = { ...file.data };
+    delete values.hk_quizResult;
+    if (object(values.hk_sectionPlanner)) {
+      values.hk_sectionPlanner = { ...values.hk_sectionPlanner };
+      delete values.hk_sectionPlanner.generalRatings;
+      if (Array.isArray(values.hk_sectionPlanner.sections)) {
+        values.hk_sectionPlanner.sections = values.hk_sectionPlanner.sections.map(section => {
+          if (!object(section)) return section;
+          const clean = { ...section };
+          delete clean.ratings;
+          return clean;
+        });
+      }
+    }
+    values.hk_schema_version = storage.version;
+    for (const [key, value] of Object.entries(values)) {
       if (!/^hk_[A-Za-z0-9_]+$/.test(key)) throw new Error(data.invalid);
       const name = key.slice(3);
+      if (name !== "schema_version" && !Object.hasOwn(validators, name)) throw new Error(data.invalid);
       if (Object.hasOwn(validators, name) && !validators[name](value)) throw new Error(data.invalid);
     }
-    return file.data;
+    return values;
   }
 
   function link(parent, route, text) {
@@ -201,7 +217,7 @@
     const player = card(data.profile);
     if (profile && scores(profile.values) && position(profile.position)) {
       if (profile.name) element("p", profile.name, player);
-      element("p", data.years + ": " + profile.age + " · " + HK.data.quiz.roles[profile.position][0], player);
+      element("p", data.years + ": " + profile.age + " · " + HK.data.profile.positions[profile.position][0], player);
       const benchmark = HK.data.profile.benchmarks[profile.position];
       const canvas = element("canvas", undefined, player);
       canvas.className = "plan-radar";
@@ -231,20 +247,11 @@
       redraw();
     } else link(player, "profile", data.profileEmpty);
 
-    const result = storage.get("quizResult");
-    const quiz = card(data.quiz);
-    if (HK.quiz.validResult(result)) {
-      const matches = result.ranked.map(({ role, percent }) => HK.data.quiz.roles[role][0] + " — " + percent + "%");
-      element("p", matches.join(" · "), quiz);
-    } else link(quiz, "quiz", data.quizEmpty);
-
     const planner = storage.get("sectionPlanner");
     const section = card(data.section);
     const selected = planner?.sections?.find(item => item.id === planner.active);
     if (selected) {
-      const rating = HK.choose.score(selected.ratings || {});
       element("h3", selected.name, section);
-      element("p", rating.checked ? rating.percent + "% · " + rating.checked + " / " + HK.data.choose.criteria.length : data.unchecked, section);
       link(section, "choose", data.sectionEmpty);
     } else link(section, "choose", data.sectionEmpty);
 

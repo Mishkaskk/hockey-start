@@ -55,11 +55,8 @@
   }
 
   function attribution(item, parent) {
-    if (item.fallback) {
-      HK.element("span", ui.iconCaption, parent);
-      return;
-    }
-    const caption = ui.photoCaption + item.author + ", " + item.license;
+    if (item.fallback) return;
+    const caption = item.author + ", " + item.license;
     const link = HK.sourceLink(caption, item.source, parent);
     link.setAttribute("aria-label", caption + ui.sourceSuffix);
   }
@@ -83,13 +80,10 @@
   function openLarge(item, trigger) {
     const dialog = document.getElementById("gear-image-dialog");
     const content = document.getElementById("gear-image-dialog-content");
-    const caption = document.getElementById("gear-image-dialog-caption");
     content.replaceChildren();
-    caption.replaceChildren();
     returnFocus = trigger;
     if (item.fallback) content.append(makeSvg(item, true));
     else content.append(photo(item, true));
-    attribution(item, caption);
     if (!dialog.open) dialog.showModal();
     dialog.dataset.returnFocus = trigger.id || "";
   }
@@ -105,14 +99,11 @@
     button.setAttribute("aria-label", ui.openImage + item.alt);
     button.append(item.fallback ? makeSvg(item) : photo(item));
     button.addEventListener("click", () => openLarge(item, button));
-    const caption = HK.element("figcaption", undefined, figure);
-    attribution(item, caption);
     return figure;
   }
 
   function renderSources(parent) {
     parent.replaceChildren();
-    HK.element("li", ui.svgSummary, parent);
     const item = data.entries.find(entry => !entry.fallback);
     if (item) {
       const row = HK.element("li", undefined, parent);

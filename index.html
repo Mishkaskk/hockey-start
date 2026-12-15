@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Хоккейный старт помогает детям и родителям выбрать секцию, подобрать экипировку и подготовиться к первой тренировке.">
   <meta property="og:title" content="Хоккейный старт">
-  <meta property="og:description" content="Первые шаги на льду: секции, экипировка, тренировки и тест на позицию для юного хоккеиста.">
+  <meta property="og:description" content="Первые шаги на льду: секции, экипировка, тренировки и профиль игрока.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://mishkaskk.github.io/hockey-start/icons/social.png">
   <meta property="og:image:alt" content="Хоккейный старт — схема ледовой площадки">
@@ -75,7 +75,6 @@
       <nav id="site-nav" aria-label="Основное меню">
         <a href="#/home">Главная</a>
         <a href="#/basics">Азы хоккея</a>
-        <a href="#/quiz">Тест</a>
         <a href="#/profile">Профиль</a>
         <a href="#/plan" data-plan-link></a>
         <a href="#/choose">Выбор секции</a>
@@ -156,7 +155,6 @@
           <a class="card" href="#/basics"><span class="card-icon" aria-hidden="true"><svg class="ui-icon" focusable="false"><use href="#icon-stick"></use></svg></span><h3>Азы хоккея</h3><p>Правила игры и первые шаги на льду.</p><span class="arrow" aria-hidden="true"><svg class="ui-icon" focusable="false"><use href="#icon-arrow"></use></svg></span></a>
           <a class="card" href="#/choose"><span class="card-icon" aria-hidden="true">📍</span><h3>Выбор секции</h3><p>Как найти группу и о чём спросить тренера.</p><span class="arrow" aria-hidden="true"><svg class="ui-icon" focusable="false"><use href="#icon-arrow"></use></svg></span></a>
           <a class="card" href="#/gear"><span class="card-icon" aria-hidden="true">⛸️</span><h3>Экипировка</h3><p>Что пригодится на первых занятиях.</p><span class="arrow" aria-hidden="true"><svg class="ui-icon" focusable="false"><use href="#icon-arrow"></use></svg></span></a>
-          <a class="card" href="#/quiz"><span class="card-icon" aria-hidden="true">🥅</span><h3>Тест на позицию</h3><p>Какая роль на льду вам ближе?</p><span class="arrow" aria-hidden="true"><svg class="ui-icon" focusable="false"><use href="#icon-arrow"></use></svg></span></a>
           <a class="card" href="#/training"><span class="card-icon" aria-hidden="true">⏱️</span><h3>Тренировки</h3><p>Из чего состоит занятие в хоккейной группе.</p><span class="arrow" aria-hidden="true"><svg class="ui-icon" focusable="false"><use href="#icon-arrow"></use></svg></span></a>
         </div>
       </div>
@@ -268,39 +266,6 @@
       <article id="hockey-trivia" tabindex="-1" class="panel home-block form-stack"></article>
       <div tabindex="-1" id="family-checklists" class="home-block accordion"></div>
     </section>
-    <section class="inner-page learning" data-route="quiz" aria-labelledby="quiz-title" hidden>
-      <h1 id="quiz-title" tabindex="-1">Тест на позицию</h1>
-      <p class="intro">Выбирайте то, что вам ближе. Отвечать можно вместе с родителем.</p>
-      <div class="panel quiz-panel">
-        <form id="quiz-form" class="form-stack">
-          <div class="progress-group">
-            <progress id="quiz-progress" value="1" max="12" aria-label="Номер вопроса"></progress>
-            <span id="quiz-counter"></span>
-          </div>
-          <p class="quiz-period-label" id="quiz-period-label"></p>
-          <fieldset id="quiz-question" aria-labelledby="quiz-prompt">
-            <legend id="quiz-prompt" tabindex="-1"></legend>
-            <div id="quiz-options" class="form-stack"></div>
-          </fieldset>
-          <div class="actions">
-            <button class="secondary" type="button" id="quiz-back">Назад</button>
-            <button class="primary" type="submit" id="quiz-next">Далее</button>
-          </div>
-        </form>
-        <div id="quiz-result" class="form-stack player-card" hidden>
-          <span class="jersey-number player-card-number" aria-hidden="true" data-player-card-number></span>
-          <h2 id="quiz-result-title" tabindex="-1"></h2>
-          <p class="match-score"><span id="quiz-match-label"></span><strong id="quiz-match-percent"></strong></p>
-          <div id="quiz-score" class="form-stack"></div>
-          <p id="quiz-guidance"></p>
-          <div class="actions">
-            <button class="secondary" type="button" id="quiz-print"></button>
-            <button class="secondary" type="button" id="quiz-restart">Пройти заново</button>
-            <a class="primary" href="#/profile" id="quiz-profile">Перейти в профиль</a>
-          </div>
-        </div>
-      </div>
-    </section>
     <section class="inner-page learning" data-route="profile" aria-labelledby="profile-title" hidden>
       <h1 id="profile-title" tabindex="-1">Профиль игрока</h1>
       <p class="intro">Оцените свои навыки от 1 до 10 и посмотрите, что стоит потренировать.</p>
@@ -371,18 +336,6 @@
           </form>
           <p data-price-note></p>
           <p id="choose-status" role="status" tabindex="-1"></p>
-        </article>
-        <article class="panel form-stack">
-          <h2>Чек-лист</h2>
-          <label class="stack-label">Какую секцию оцениваем<select id="choose-target"></select></label>
-          <div class="progress-group">
-            <progress id="choose-progress" max="100" value="0" aria-label="Оценка секции"></progress>
-            <span id="choose-score" role="status"></span>
-          </div>
-          <p>«Да» даёт 1 балл, «Частично» — половину, «Нет» — 0. Итог считается по проверенным пунктам. Смотрите также, сколько пунктов уже проверено.</p>
-          <label class="choice pending-choice"><input type="checkbox" id="choose-pending"> Только непроверенные</label>
-          <p id="choose-complete" role="status" hidden>Все критерии проверены. Снимите фильтр, чтобы просмотреть ответы.</p>
-          <div id="choose-checklist" class="form-stack"></div>
         </article>
       </div>
       <article class="panel home-block form-stack directory" id="section-directory">
@@ -636,14 +589,12 @@
       <button class="chat-icon-button" id="gear-image-dialog-close" type="button"></button>
     </div>
     <div id="gear-image-dialog-content"></div>
-    <p id="gear-image-dialog-caption" class="gear-image-dialog-caption"></p>
   </dialog>
 
   <script src="data/config.js"></script>
   <script src="data/about.js"></script>
   <script src="data/home.js"></script>
   <script src="data/basics.js"></script>
-  <script src="data/quiz.js"></script>
   <script src="data/profile.js"></script>
   <script src="data/prices.js"></script>
   <script src="data/choose.js"></script>
@@ -663,7 +614,6 @@
   <script src="js/splash.js"></script>
   <script src="js/theme.js"></script>
   <script src="js/basics.js"></script>
-  <script src="js/quiz.js"></script>
   <script src="js/profile.js"></script>
   <script src="js/choose.js"></script>
   <script src="js/gear.js"></script>

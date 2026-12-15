@@ -20,7 +20,6 @@
   };
 
   function transitionType(from, to) {
-    if (to === "quiz") return "faceoff";
     if ((from === "profile" && to === "gear") || (from === "gear" && to === "profile")) return "puck";
     if (to === "cost") return "scoreboard";
     return "ice";

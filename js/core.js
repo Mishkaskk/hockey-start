@@ -30,8 +30,12 @@
       let currentSection = sections.find(item => !item.hidden) || sections[0];
 
       function show(moveFocus, animate) {
-        const [requested] = window.location.hash.startsWith("#/")
+        let [requested] = window.location.hash.startsWith("#/")
           ? window.location.hash.slice(2).split("/") : [];
+        if (requested === "quiz") {
+          requested = "profile";
+          if (window.location.hash === "#/quiz") window.history.replaceState(null, "", "#/profile");
+        }
         const section = sections.find(item =>
           item.dataset.route === requested
         ) || sections[0];

@@ -7,8 +7,6 @@
   const dateFormat = new Intl.DateTimeFormat("ru", { dateStyle: "medium", timeStyle: "short" });
   const isPosition = position => Object.prototype.hasOwnProperty.call(data.benchmarks, position);
   const historyLimit = 12;
-  let applyQuizPosition;
-  let pendingQuizPosition;
 
   function drawRadar(values, benchmark, canvas = byId("profile-radar"), printing = false) {
     const width = canvas.clientWidth;
@@ -178,11 +176,6 @@
   HK.profile = {
     getGaps,
     drawRadar,
-    useQuizPosition(position) {
-      if (!isPosition(position)) return;
-      if (applyQuizPosition) applyQuizPosition(position);
-      else pendingQuizPosition = position;
-    },
     start() {
       const form = byId("profile-form");
       const fields = form.elements;
@@ -191,15 +184,13 @@
       const values = () => sliders.map(({ input }) => Number(input.value));
       const saved = HK.storage.get("profile");
       let history = readHistory(saved);
-      let hasChosenPosition = false;
 
-      Object.keys(data.benchmarks).forEach(key => { element("option", HK.data.quiz.roles[key][0], position).value = key; });
+      Object.keys(data.benchmarks).forEach(key => { element("option", data.positions[key][0], position).value = key; });
       if (saved && typeof saved === "object") {
         fields.namedItem("name").value = typeof saved.name === "string" ? saved.name : "";
         fields.namedItem("age").value = Number.isInteger(saved.age) ? saved.age : "";
         if (isPosition(saved.position)) {
           position.value = saved.position;
-          hasChosenPosition = true;
         }
         if (Array.isArray(saved.values)) sliders.forEach(({ input }, index) => {
           if (Number.isInteger(saved.values[index])) input.value = saved.values[index];
@@ -235,15 +226,6 @@
         renderAdvice(current, benchmark);
       }
 
-      applyQuizPosition = value => {
-        position.value = value;
-        hasChosenPosition = true;
-      };
-      if (pendingQuizPosition) {
-        applyQuizPosition(pendingQuizPosition);
-        pendingQuizPosition = undefined;
-      }
-      position.addEventListener("change", () => { hasChosenPosition = Boolean(position.value); });
       form.addEventListener("input", event => {
         byId("profile-status").textContent = "";
         if (event.target === position || event.target.type === "range") update();
@@ -281,10 +263,6 @@
       renderHistory(history);
 
       return () => {
-        if (!hasChosenPosition) {
-          const result = HK.storage.get("quizResult");
-          if (result && isPosition(result.position)) position.value = result.position;
-        }
         update(true);
         HK.family.renderWeek();
         HK.family.renderProfileFit();
