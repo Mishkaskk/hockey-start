@@ -4,11 +4,11 @@
   const HK = globalThis.HK = globalThis.HK || {};
   HK.data = HK.data || {};
   HK.data.config = {
-    siteVersion: "2.4.0",
+    siteVersion: "2.4.1",
     updatedAt: "15.12.2026",
     siteName: "Хоккейный старт",
     year: 2026,
-    author: "[Фамилия Имя]",
+    author: "Савельев Михаил",
     city: "Москва",
     checkedDate: "15 декабря 2026 г.",
     updateAvailable: "Доступна новая версия.",
@@ -34,11 +34,11 @@
     progressSteps: "Шаги пути новичка",
     beginnerStepCount: 7,
     seasonMonths: 10,
-    // Ориентир автора, не научная норма.
+    // Учебные пороги интерфейса, не научная или финансовая норма.
     budgetThresholds: [5, 15],
     lastPricesCheck: "2026-12-15",
     priceSources: ["Forma Hockey", "CCM/reeform"],
-    // Ориентир автора, проверить по объявлениям.
+    // Сценарный коэффициент калькулятора, не статистика объявлений.
     usedPriceFactors: [0.4, 0.6]
   };
 }());

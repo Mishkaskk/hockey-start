@@ -44,16 +44,18 @@ foreach ($file in $files) {
         foreach ($link in [regex]::Matches($line, 'https?://[A-Za-z0-9.-]+(?::\d+)?', 'IgnoreCase')) {
             if (([uri]$link.Value).Host -notin $allowed) { $issues.Add("$location : домен вне списка — $($link.Value)") }
         }
+        $declaredProjectAuthor = $relative -eq 'data/config.js' -and $line -match '^\s*author\s*:'
         if ($line -match '(?i)[a-z]:[\\/]+users[\\/]+|[\w.%+-]+@[\w.-]+\.[a-z]{2,}|^\s*author\s*:\s*["''][^"'']+["'']') {
             # UID в iCalendar содержит служебный локальный домен.
             $scrubbed = $line.Replace('@hockey-start.local', '')
-            # Публичный проектный плейсхолдер, который пользователь заменит перед защитой.
-            $scrubbed = $scrubbed -replace '^\s*author\s*:\s*"\[Фамилия Имя\]"', 'author: ""'
+            # Поле автора в конфигурации намеренно содержит указанное автором имя.
+            if ($declaredProjectAuthor) { $scrubbed = 'author: ""' }
             if ($scrubbed -match '(?i)[a-z]:[\\/]+users[\\/]+|[\w.%+-]+@[\w.-]+\.[a-z]{2,}|^\s*author\s*:\s*["''][^"'']+["'']') {
                 $issues.Add("$location : возможные личные данные (значение скрыто)")
             }
         }
         foreach ($name in $privateNames) {
+            if ($declaredProjectAuthor) { break }
             if ($line -match ('(?<![\p{L}\p{N}])' + [regex]::Escape($name) + '(?![\p{L}\p{N}])')) {
                 $issues.Add("$location : совпадение с именем автора Git (значение скрыто)")
                 break

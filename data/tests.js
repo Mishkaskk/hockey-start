@@ -10,6 +10,7 @@
     icons: "Встроенные хоккейные SVG-иконки", transitions: "Варианты переходов между разделами",
     purchase: "Фактические и оценочные покупки",
     pricesVerified: "Цены YTH/JR: дата и источники",
+    priceIntegrity: "Цены: диапазоны согласованы, оценки помечены",
     profilePositions: "Профиль: позиции игрока сохранены",
     legacyBackup: "Импорт старой копии удаляет данные теста и оценки секций",
     cost: "Бюджет сезона и трёх лет", migration: "Миграция старых отметок",
@@ -59,6 +60,10 @@
       "https://forma.hockey/catalog/vratar/", "https://forma.hockey/catalog/",
       "https://reeform.ccm.ru/catalog/zashchita/", "https://reeform.ccm.ru/catalog/konki/",
       "https://reeform.ccm.ru/catalog/shchitki/", "https://reeform.ccm.ru/catalog/klyushki/",
+      "https://forma.hockey/catalog/zashchita/shlem_igroka_s_maskoy/", "https://reeform.ccm.ru/catalog/shlemy_s_maskoy/",
+      "https://forma.hockey/catalog/odezhda/gamashi_i_reytuzy/", "https://reeform.ccm.ru/catalog/gamashi_dzhersi/",
+      "https://forma.hockey/catalog/zashchita/zashchita_pakha/", "https://reeform.ccm.ru/catalog/zashchita_pakha/",
+      "https://forma.hockey/catalog/zashchita/zashchita_shei/",
       "https://zaryad-hockey.com/catalog/ekipirovka/"
     ],
     moscowSourceIds: [

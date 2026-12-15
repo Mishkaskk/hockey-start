@@ -9,7 +9,7 @@
       { id: "mos-article", label: "mos.ru — «Бесплатные секции и не только: где в Москве можно заниматься хоккеем», 01.12.2025", url: "https://www.mos.ru/news/item/162947073/", note: "Источник от 01.12.2025, условия могли измениться." },
       { id: "mos-sections", label: "Портал «Московский спорт» — секции", url: "https://sport.mos.ru/sections" },
       { id: "mos-schools", label: "Портал «Московский спорт» — спортивные школы", url: "https://sport.mos.ru/schools" },
-      { id: "iceday-prices", label: "iceday.club/czeny", url: "https://iceday.club/czeny" },
+      { id: "iceday-prices", label: "iceDay — цены на занятия", url: "https://iceday.club/czeny", note: "Цены для детских групп перепроверены по официальной странице 15.12.2026; условия и стоимость могут измениться." },
       { id: "findsport", label: "Справочник findsport.ru", url: "https://findsport.ru" },
       { id: "inring", label: "Справочник inring.ru", url: "https://inring.ru" },
       { id: "forma-prices", label: "Forma Hockey — каталог вратарской экипировки", url: "https://forma.hockey/catalog/vratar/", note: "Источник цен части вратарской экипировки, проверено 10.12.2026; цены и наличие меняются." },
@@ -18,6 +18,13 @@
       { id: "ccm-skates-prices", label: "CCM/reeform — коньки", url: "https://reeform.ccm.ru/catalog/konki/", note: "Каталожные цены YTH/JR проверены 15.12.2026; цены и наличие меняются." },
       { id: "ccm-shins-prices", label: "CCM/reeform — щитки", url: "https://reeform.ccm.ru/catalog/shchitki/", note: "Каталожные цены YTH/JR проверены 15.12.2026; цены и наличие меняются." },
       { id: "ccm-sticks-prices", label: "CCM/reeform — клюшки", url: "https://reeform.ccm.ru/catalog/klyushki/", note: "Каталожные цены YTH/JR проверены 15.12.2026; цены и наличие меняются." },
+      { id: "forma-helmet-prices", label: "Forma Hockey — шлемы с маской", url: "https://forma.hockey/catalog/zashchita/shlem_igroka_s_maskoy/", note: "Цены моделей YTH/JR проверены 15.12.2026; цену и наличие конкретного размера уточняйте в магазине." },
+      { id: "ccm-helmet-prices", label: "CCM/reeform — шлемы с маской", url: "https://reeform.ccm.ru/catalog/shlemy_s_maskoy/", note: "Каталожные цены моделей YTH/JR проверены 15.12.2026; наличие меняется." },
+      { id: "forma-gamashes-prices", label: "Forma Hockey — гамаши", url: "https://forma.hockey/catalog/odezhda/gamashi_i_reytuzy/", note: "Цены моделей YTH/JR проверены 15.12.2026; цену и наличие конкретного размера уточняйте в магазине." },
+      { id: "ccm-gamashes-prices", label: "CCM/reeform — гамаши и тренировочные майки", url: "https://reeform.ccm.ru/catalog/gamashi_dzhersi/", note: "Каталожные цены проверены 15.12.2026; размеры и наличие меняются." },
+      { id: "forma-cup-prices", label: "Forma Hockey — защита паха", url: "https://forma.hockey/catalog/zashchita/zashchita_pakha/", note: "Цены моделей YTH/JR проверены 15.12.2026; проверьте, не входит ли защита в комплект." },
+      { id: "ccm-cup-prices", label: "CCM/reeform — защита паха", url: "https://reeform.ccm.ru/catalog/zashchita_pakha/", note: "Каталожные цены проверены 15.12.2026; цены и наличие меняются." },
+      { id: "forma-neck-prices", label: "Forma Hockey — защита шеи", url: "https://forma.hockey/catalog/zashchita/zashchita_shei/", note: "Цены моделей YTH/JR проверены 15.12.2026; цену и наличие конкретного размера уточняйте в магазине." },
       { id: "zaryad-gear-prices", label: "ЗаряД — каталог экипировки", url: "https://zaryad-hockey.com/catalog/ekipirovka/", note: "Цены и наличие уточняйте в каталоге продавца." }
     ],
     directory: [

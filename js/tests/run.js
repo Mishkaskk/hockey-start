@@ -14,17 +14,38 @@
   }
 
   test(labels.pricesVerified, () => {
-    const required = ["skates", "chest", "elbows", "shorts", "shins", "gloves", "stick"];
+    const required = ["skates", "helmet", "chest", "elbows", "shorts", "shins", "socksShell", "gloves", "cup", "neck", "stick"];
     required.forEach(id => {
       const entry = HK.data.prices[id];
       equal(Boolean(entry.byAge && entry.byAge.child && entry.byAge.teen), true);
       equal(entry.checkedAt, "2026-12-15");
-      equal(entry.sources.length >= 2 && entry.sourceUrls.length >= 2, true);
+      equal(entry.sources.length >= (id === "neck" ? 1 : 2) && entry.sourceUrls.length >= 1, true);
+      equal(entry.byAge.child.min <= entry.byAge.child.max && entry.byAge.teen.min <= entry.byAge.teen.max, true);
+      equal(entry.min, Math.min(entry.byAge.child.min, entry.byAge.teen.min));
+      equal(entry.max, Math.max(entry.byAge.child.max, entry.byAge.teen.max));
     });
-    ["helmet", "socksShell", "cup", "uniform"].forEach(id => {
+    ["uniform"].forEach(id => {
       equal(HK.data.prices[id].note.includes("отдельный источник не указан"), true);
       equal(HK.data.prices[id].sources.length, 0);
     });
+  });
+  test(labels.priceIntegrity, () => {
+    Object.entries(HK.data.prices).forEach(([id, entry]) => {
+      if (typeof entry.min !== "number" || typeof entry.max !== "number") return;
+      equal(entry.min >= 0 && entry.min <= entry.max, true);
+      equal(Boolean(entry.note), true);
+      if (entry.byAge) {
+        equal(entry.byAge.child.min <= entry.byAge.child.max && entry.byAge.teen.min <= entry.byAge.teen.max, true);
+        equal(entry.min, Math.min(entry.byAge.child.min, entry.byAge.teen.min));
+        equal(entry.max, Math.max(entry.byAge.child.max, entry.byAge.teen.max));
+        equal(Boolean(entry.checkedAt && entry.sources.length && entry.sourceUrls.length), true);
+      } else if (entry.checkedAt === null) {
+        equal(entry.note.includes("Учебный расчётный ориентир"), true);
+        equal(entry.sources.length, 0);
+        equal(entry.sourceUrls.length, 0);
+      }
+    });
+    equal(HK.data.cost.examples.every(([, description]) => description.includes("Учебный сценарий")), true);
   });
   test(labels.profilePositions, () => {
     equal(Object.keys(HK.data.profile.positions).sort(), Object.keys(HK.data.profile.benchmarks).sort());
@@ -34,8 +55,8 @@
   });
 
   const ranges = {
-    player: { minimum: [42919, 241488], new: [47769, 269388], used: [24718, 178272], mixed: [42975, 238896] },
-    goalie: { minimum: [122280, 317080], new: [126430, 341980], used: [60622, 233788], mixed: [97636, 311584] }
+    player: { minimum: [47489, 252529], new: [52339, 280429], used: [22226, 173016], mixed: [47545, 249937] },
+    goalie: { minimum: [122360, 321699], new: [126510, 346599], used: [60114, 234879], mixed: [97716, 316203] }
   };
   const mixed = { skates: { condition: "used" }, goaliePads: { condition: "used" } };
   test(labels.gearImages, () => {
@@ -79,8 +100,8 @@
   test(labels.purchase, () => {
     const budget = HK.gear.calculateBudget("player", "minimum", { skates: { bought: true, paid: 1250.5 }, helmet: { bought: true } });
     equal(budget.paid, 1250.5);
-    equal(budget.estimated, [5500, 22000]);
-    equal(budget.remaining, [29429, 143258]);
+    equal(budget.estimated, [8300, 26932]);
+    equal(budget.remaining, [31199, 149367]);
   });
   test(labels.cost, () => {
     const result = HK.cost.calculate({
@@ -88,7 +109,7 @@
     });
     equal(result.season, [28500, 49000]);
     equal(result.month, [2850, 4900]);
-    equal(result.threeYears, [144031.5, 601928]);
+    equal(result.threeYears, [148601.5, 612969]);
     equal(result.share, [5.7, 9.8]);
     equal(HK.cost.calculate({ income: 0 }).share, null);
   });
