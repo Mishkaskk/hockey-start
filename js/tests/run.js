@@ -22,7 +22,7 @@
       equal(entry.sources.length >= 2 && entry.sourceUrls.length >= 2, true);
     });
     ["helmet", "socksShell", "cup", "uniform"].forEach(id => {
-      equal(HK.data.prices[id].note.includes("Ориентировочная цена"), true);
+      equal(HK.data.prices[id].note.includes("отдельный источник не указан"), true);
       equal(HK.data.prices[id].sources.length, 0);
     });
   });

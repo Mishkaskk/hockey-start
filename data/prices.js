@@ -5,7 +5,7 @@
 
   // АВТОР: проверить по магазинам и секциям своего города
   // Отметка подтверждения означает диапазон каталожных предложений для обеих возрастных линеек на указанную дату.
-  const legacy = (min, max, allowUsed) => ({ min, typical: null, max, currency: "RUB", sources: [], sourceUrls: [], checkedAt: null, byAge: null, note: "Ориентировочная цена; уточняйте у продавца.", allowUsed });
+  const legacy = (min, max, allowUsed) => ({ min, typical: null, max, currency: "RUB", sources: [], sourceUrls: [], checkedAt: null, byAge: null, note: "Расчётный ориентир проекта; отдельный источник не указан. Уточняйте цену у продавца.", allowUsed });
   const verifiedSingle = (min, typical, max, note) => ({ min, typical, max, currency: "RUB", sources: ["Forma Hockey"], sourceUrls: ["https://forma.hockey/catalog/vratar/"], checkedAt: "2026-12-10", byAge: null, note, allowUsed: true });
   const catalogSources = {
     forma: "https://forma.hockey/catalog/",
