@@ -12,6 +12,7 @@
     schemeUse: "Зачем нужна",
     schemeFit: "Как подобрать размер и посадку",
     schemePrice: "Ориентир цены",
+    agePriceLabels: ["YTH", "JR"],
     printReceipt: "Распечатать мой бюджет",
     receiptTitle: "Мой бюджет экипировки",
     receiptMode: "Режим расчёта",

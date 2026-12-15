@@ -12,7 +12,13 @@
       { id: "iceday-prices", label: "iceday.club/czeny", url: "https://iceday.club/czeny" },
       { id: "findsport", label: "Справочник findsport.ru", url: "https://findsport.ru" },
       { id: "inring", label: "Справочник inring.ru", url: "https://inring.ru" },
-      { id: "forma-prices", label: "Forma Hockey — каталог вратарской экипировки", url: "https://forma.hockey/catalog/vratar/", note: "Источник цен части вратарской экипировки, проверено 10.12.2026; цены и наличие меняются." }
+      { id: "forma-prices", label: "Forma Hockey — каталог вратарской экипировки", url: "https://forma.hockey/catalog/vratar/", note: "Источник цен части вратарской экипировки, проверено 10.12.2026; цены и наличие меняются." },
+      { id: "forma-player-prices", label: "Forma Hockey — каталог экипировки полевого игрока", url: "https://forma.hockey/catalog/", note: "Каталожные цены YTH/JR проверены 15.12.2026; цены и наличие меняются." },
+      { id: "ccm-protection-prices", label: "CCM/reeform — защита, трусы и щитки", url: "https://reeform.ccm.ru/catalog/zashchita/", note: "Каталожные цены YTH/JR проверены 15.12.2026; цены и наличие меняются." },
+      { id: "ccm-skates-prices", label: "CCM/reeform — коньки", url: "https://reeform.ccm.ru/catalog/konki/", note: "Каталожные цены YTH/JR проверены 15.12.2026; цены и наличие меняются." },
+      { id: "ccm-shins-prices", label: "CCM/reeform — щитки", url: "https://reeform.ccm.ru/catalog/shchitki/", note: "Каталожные цены YTH/JR проверены 15.12.2026; цены и наличие меняются." },
+      { id: "ccm-sticks-prices", label: "CCM/reeform — клюшки", url: "https://reeform.ccm.ru/catalog/klyushki/", note: "Каталожные цены YTH/JR проверены 15.12.2026; цены и наличие меняются." },
+      { id: "zaryad-gear-prices", label: "ЗаряД — каталог экипировки", url: "https://zaryad-hockey.com/catalog/ekipirovka/", note: "Проверен каталог; сопоставимых цен YTH/JR оказалось недостаточно для включения в диапазоны." }
     ],
     directory: [
       {

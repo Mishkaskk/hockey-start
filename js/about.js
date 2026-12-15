@@ -11,7 +11,8 @@
         document.querySelector('[data-about-label="' + key + '"]').textContent = text;
       });
       document.getElementById("about-goal").textContent = data.goal;
-      document.getElementById("about-hypothesis").textContent = data.hypothesis;
+      document.getElementById("about-project-type").textContent = data.projectType;
+      document.getElementById("about-problem").textContent = data.problem;
       document.getElementById("about-product").textContent = data.product;
       const stages = document.getElementById("about-stages");
       data.stages.forEach(stage => HK.element("li", stage, stages));

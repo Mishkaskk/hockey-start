@@ -10,6 +10,8 @@
     gear: "Комплект экипировки", gearImages: "Изображения: локальные пути, подписи и авторство",
     icons: "Встроенные хоккейные SVG-иконки", transitions: "Варианты переходов между разделами",
     purchase: "Фактические и оценочные покупки",
+    pricesVerified: "Цены YTH/JR: дата, источники и отметки проверки",
+    quizClosePositions: "Тест: три близкие позиции",
     cost: "Бюджет сезона и трёх лет", migration: "Миграция старых отметок",
     backup: "Скачивание и восстановление копии", invalid: "Отклонение неверной копии",
     calendar: "Календарь: обязательные поля, экранирование и длина строк",
@@ -54,7 +56,10 @@
     moscowSourceUrls: [
       "https://www.mos.ru/news/item/162947073/", "https://sport.mos.ru/sections",
       "https://sport.mos.ru/schools", "https://iceday.club/czeny", "https://findsport.ru", "https://inring.ru",
-      "https://forma.hockey/catalog/vratar/"
+      "https://forma.hockey/catalog/vratar/", "https://forma.hockey/catalog/",
+      "https://reeform.ccm.ru/catalog/zashchita/", "https://reeform.ccm.ru/catalog/konki/",
+      "https://reeform.ccm.ru/catalog/shchitki/", "https://reeform.ccm.ru/catalog/klyushki/",
+      "https://zaryad-hockey.com/catalog/ekipirovka/"
     ],
     moscowSourceIds: [
       ["mos-article", "mos-sections"], ["mos-article", "mos-sections"], ["mos-article", "mos-sections"],

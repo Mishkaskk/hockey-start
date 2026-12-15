@@ -13,6 +13,12 @@
     return low === high ? formatRubles(low) : formatRubles(low) + " – " + formatRubles(high);
   }
 
+  function agePriceText(entry) {
+    if (!entry.byAge) return entry.note;
+    return data.agePriceLabels[0] + ": " + formatRange([entry.byAge.child.min, entry.byAge.child.max]) +
+      " · " + data.agePriceLabels[1] + ": " + formatRange([entry.byAge.teen.min, entry.byAge.teen.max]);
+  }
+
   function addList(container, entries) {
     entries.forEach(entry => element("li", entry, container));
   }
@@ -112,6 +118,7 @@
         element("h4", data.schemePrice, schemePanel);
         const entry = prices[item.id];
         element("p", data.conditions.new + " · " + formatRange(priceRange(item.id, "new")), schemePanel);
+        element("p", agePriceText(entry), schemePanel);
         element("p", entry.note + ". " + HK.data.config.priceNote, schemePanel).className = "privacy";
       }
 
@@ -194,6 +201,7 @@
         const priceInfo = element("div", undefined, body);
         priceInfo.className = "gear-price-info";
         element("p", data.conditions.new + " · " + formatRange(priceRange(item.id, "new")), priceInfo);
+        element("p", agePriceText(entry), priceInfo);
         if (entry.typical !== null) element("p", data.typicalPrice + " · " + formatRubles(entry.typical), priceInfo);
         element("p", entry.allowUsed ? data.usedEstimate + " · " + formatRange(priceRange(item.id, "used")) : data.noUsed, priceInfo);
         element("p", entry.note, priceInfo).className = "privacy";

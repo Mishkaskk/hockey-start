@@ -4,12 +4,12 @@
   const HK = globalThis.HK = globalThis.HK || {};
   HK.data = HK.data || {};
   HK.data.config = {
-    siteVersion: "2.1.0",
+    siteVersion: "2.2.0",
     updatedAt: "15.12.2026",
     siteName: "Хоккейный старт",
     year: 2026,
-    author: "",
-    city: "",
+    author: "[Фамилия Имя]",
+    city: "Москва",
     checkedDate: "13 декабря 2026 г.",
     updateAvailable: "Доступна новая версия.",
     updateAction: "Обновить",
@@ -36,8 +36,8 @@
     seasonMonths: 10,
     // Ориентир автора, не научная норма.
     budgetThresholds: [5, 15],
-    lastPricesCheck: "2026-12-10",
-    priceSources: ["Forma Hockey"],
+    lastPricesCheck: "2026-12-15",
+    priceSources: ["Forma Hockey", "CCM/reeform"],
     // Ориентир автора, проверить по объявлениям.
     usedPriceFactors: [0.4, 0.6]
   };

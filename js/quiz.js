@@ -24,8 +24,14 @@
     return {
       position: ranked[0].role,
       close: ranked[0].percent - ranked[1].percent < 5,
+      allClose: allPositionsClose(ranked.map(item => item.percent)),
       ranked: ranked.map(({ role, rounded }) => ({ role, percent: rounded }))
     };
+  }
+
+  function allPositionsClose(percentages) {
+    return Array.isArray(percentages) && percentages.length === roles.length &&
+      Math.max(...percentages) - Math.min(...percentages) < 3;
   }
 
   function validResult(result) {
@@ -39,6 +45,7 @@
 
   HK.quiz = {
     score,
+    allPositionsClose,
     validResult,
     start() {
       const form = byId("quiz-form");
@@ -87,7 +94,8 @@
         resultPanel.hidden = false;
         const title = byId("quiz-result-title");
         const primaryRole = data.roles[currentResult.position][0];
-        title.textContent = currentResult.close ? data.closeResult : primaryRole;
+        const allClose = currentResult.allClose ?? allPositionsClose(currentResult.ranked.map(item => item.percent));
+        title.textContent = allClose ? data.allCloseResult : (currentResult.close ? data.closeResult : primaryRole);
         byId("quiz-match-label").textContent = data.resultMatch;
         const match = currentResult.ranked.find(item => item.role === currentResult.position);
         byId("quiz-match-percent").textContent = (match ? match.percent : 0) + "%";

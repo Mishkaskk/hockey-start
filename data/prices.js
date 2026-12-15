@@ -4,24 +4,52 @@
   HK.data = HK.data || {};
 
   // АВТОР: проверить по магазинам и секциям своего города
-  // Подтверждённые цены собраны в Forma Hockey на дату 2026-12-10; ориентировочные, зависят от региона и акций.
+  // Отметка подтверждения означает диапазон каталожных предложений для обеих возрастных линеек на указанную дату.
   const unchecked = "НЕ ПРОВЕРЕНО";
-  const legacy = (min, max, allowUsed) => ({ min, typical: null, max, currency: "RUB", sources: [], checkedAt: null, note: unchecked, allowUsed });
-  const verified = (min, typical, max, note) => ({ min, typical, max, currency: "RUB", sources: ["Forma Hockey"], checkedAt: "2026-12-10", note, allowUsed: true });
+  const legacy = (min, max, allowUsed) => ({ min, typical: null, max, currency: "RUB", sources: [], sourceUrls: [], checkedAt: null, byAge: null, note: unchecked, allowUsed });
+  const verifiedSingle = (min, typical, max, note) => ({ min, typical, max, currency: "RUB", sources: ["Forma Hockey"], sourceUrls: ["https://forma.hockey/catalog/vratar/"], checkedAt: "2026-12-10", byAge: null, note, allowUsed: true });
+  const catalogSources = {
+    forma: "https://forma.hockey/catalog/",
+    ccmProtection: "https://reeform.ccm.ru/catalog/zashchita/",
+    ccmSkates: "https://reeform.ccm.ru/catalog/konki/",
+    ccmShins: "https://reeform.ccm.ru/catalog/shchitki/",
+    ccmSticks: "https://reeform.ccm.ru/catalog/klyushki/",
+    ccmPants: "https://reeform.ccm.ru/catalog/trusy/",
+    ccmAccessories: "https://reeform.ccm.ru/catalog/gamashi_dzhersi/"
+  };
+  const verified = (child, teen, sources, note) => ({
+    min: Math.min(child.min, teen.min), typical: null, max: Math.max(child.max, teen.max), currency: "RUB",
+    sources: sources.map(source => source.store), sourceUrls: sources.map(source => source.url),
+    checkedAt: "2026-12-15", byAge: { child, teen }, note, allowUsed: true
+  });
   HK.data.prices = {
-    skates: legacy(3500, 18000, true),
+    skates: verified({ min: 7990, max: 41890 }, { min: 9550, max: 76230 }, [
+      { store: "Forma Hockey", url: catalogSources.forma + "konki/" }, { store: "CCM/reeform", url: catalogSources.ccmSkates }
+    ], "Каталожные предложения YTH и JR; цена зависит от модели."),
     helmet: legacy(5500, 22000, false),
-    chest: legacy(2500, 10000, true),
-    elbows: legacy(1500, 6500, true),
-    shorts: legacy(3000, 12000, true),
-    shins: legacy(2000, 8500, true),
+    chest: verified({ min: 3650, max: 8990 }, { min: 7100, max: 20324 }, [
+      { store: "Forma Hockey", url: catalogSources.forma + "zashchita/nagrudniki/" }, { store: "CCM/reeform", url: catalogSources.ccmProtection }
+    ], "Каталожные предложения YTH и JR; наборы защиты исключены."),
+    elbows: verified({ min: 3300, max: 4900 }, { min: 4290, max: 14990 }, [
+      { store: "Forma Hockey", url: catalogSources.forma + "zashchita/nalokotniki/" }, { store: "CCM/reeform", url: catalogSources.ccmProtection }
+    ], "Каталожные предложения YTH и JR."),
+    shorts: verified({ min: 6599, max: 9990 }, { min: 13950, max: 21990 }, [
+      { store: "Forma Hockey", url: catalogSources.forma + "zashchita/trusy/" }, { store: "CCM/reeform", url: catalogSources.ccmPants }
+    ], "Каталожные предложения YTH и JR."),
+    shins: verified({ min: 3190, max: 8690 }, { min: 7107, max: 17390 }, [
+      { store: "Forma Hockey", url: catalogSources.forma + "zashchita/shchitki/" }, { store: "CCM/reeform", url: catalogSources.ccmShins }
+    ], "Каталожные предложения YTH и JR."),
     socksShell: legacy(500, 2300, true),
-    gloves: legacy(2300, 10000, true),
+    gloves: verified({ min: 4990, max: 10990 }, { min: 14550, max: 23374 }, [
+      { store: "Forma Hockey", url: catalogSources.forma + "zashchita/perchatki/" }, { store: "CCM/reeform", url: catalogSources.ccmProtection }
+    ], "Каталожные предложения YTH и JR."),
     cup: legacy(800, 3500, false),
     mouthguard: legacy(300, 2400, false),
     supporter: legacy(700, 3000, false),
     neck: legacy(900, 4200, false),
-    stick: legacy(1000, 14000, true),
+    stick: verified({ min: 4500, max: 22490 }, { min: 11800, max: 30490 }, [
+      { store: "Forma Hockey", url: catalogSources.forma + "klyushki/" }, { store: "CCM/reeform", url: catalogSources.ccmSticks }
+    ], "Каталожные предложения YTH и JR."),
     uniform: legacy(1400, 6500, true),
     jersey: legacy(700, 3200, true),
     socks: legacy(300, 1500, false),
@@ -29,9 +57,9 @@
     bottle: legacy(250, 1500, false),
     clothes: legacy(600, 3500, false),
     goalieMask: legacy(12000, 49000, false),
-    catcher: verified(17990, 24490, 26490, "Четыре предложения YTH/JR, медиана выборки."),
+    catcher: verifiedSingle(17990, 24490, 26490, "Четыре предложения YTH/JR, медиана выборки."),
     blocker: legacy(7000, 25000, true),
-    goaliePads: verified(47990, 57990, 75990, "Пять предложений YTH/JR, медиана выборки."),
+    goaliePads: verifiedSingle(47990, 57990, 75990, "Пять предложений YTH/JR, медиана выборки."),
     goalieChest: legacy(9500, 34000, true),
     goalieShorts: legacy(6500, 23000, true),
     goalieSkates: legacy(9500, 34000, true),

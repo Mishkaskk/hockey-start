@@ -280,9 +280,12 @@
         "cost-checked": data.priceSources + " " + config.priceSources.join(", ") + " (" + config.lastPricesCheck + "). " + data.priceCaution + " " + data.priceCoverage
       }).forEach(([id, text]) => { byId(id).textContent = text; });
       const sourceList = byId("about-source-list");
+      const priceSourceList = byId("about-price-source-list");
       sourceList.replaceChildren();
+      priceSourceList.replaceChildren();
       HK.data.choose.sources.forEach(source => {
-        const item = element("li", undefined, sourceList);
+        const target = source.id.includes("-prices") ? priceSourceList : sourceList;
+        const item = element("li", undefined, target);
         HK.sourceLink(source.label, source.url, item);
         element("small", HK.data.choose.externalNote, item);
         if (source.note) element("small", source.note, item);

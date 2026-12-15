@@ -47,6 +47,8 @@ foreach ($file in $files) {
         if ($line -match '(?i)[a-z]:[\\/]+users[\\/]+|[\w.%+-]+@[\w.-]+\.[a-z]{2,}|^\s*author\s*:\s*["''][^"'']+["'']') {
             # UID в iCalendar содержит служебный локальный домен.
             $scrubbed = $line.Replace('@hockey-start.local', '')
+            # Публичный проектный плейсхолдер, который пользователь заменит перед защитой.
+            $scrubbed = $scrubbed -replace '^\s*author\s*:\s*"\[Фамилия Имя\]"', 'author: ""'
             if ($scrubbed -match '(?i)[a-z]:[\\/]+users[\\/]+|[\w.%+-]+@[\w.-]+\.[a-z]{2,}|^\s*author\s*:\s*["''][^"'']+["'']') {
                 $issues.Add("$location : возможные личные данные (значение скрыто)")
             }

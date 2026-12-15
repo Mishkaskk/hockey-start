@@ -23,9 +23,24 @@
       equal(HK.quiz.validResult(result), true);
     });
   }
+  test(labels.quizClosePositions, () => {
+    equal(HK.quiz.allPositionsClose([34, 33, 33]), true);
+    equal(HK.quiz.allPositionsClose([34, 32, 31]), false);
+    equal(HK.quiz.allPositionsClose([40, 31, 29]), false);
+  });
+  test(labels.pricesVerified, () => {
+    const required = ["skates", "chest", "elbows", "shorts", "shins", "gloves", "stick"];
+    required.forEach(id => {
+      const entry = HK.data.prices[id];
+      equal(Boolean(entry.byAge && entry.byAge.child && entry.byAge.teen), true);
+      equal(entry.checkedAt, "2026-12-15");
+      equal(entry.sources.length >= 2 && entry.sourceUrls.length >= 2, true);
+    });
+    ["helmet", "socksShell", "cup", "uniform"].forEach(id => equal(HK.data.prices[id].note, "НЕ ПРОВЕРЕНО"));
+  });
 
   const ranges = {
-    player: { minimum: [24500, 115700], new: [29350, 143600], used: [17350, 102800], mixed: [27250, 136400] },
+    player: { minimum: [42919, 241488], new: [47769, 269388], used: [24718, 178272], mixed: [42975, 238896] },
     goalie: { minimum: [122280, 317080], new: [126430, 341980], used: [60622, 233788], mixed: [97636, 311584] }
   };
   const mixed = { skates: { condition: "used" }, goaliePads: { condition: "used" } };
@@ -72,7 +87,7 @@
     const budget = HK.gear.calculateBudget("player", "minimum", { skates: { bought: true, paid: 1250.5 }, helmet: { bought: true } });
     equal(budget.paid, 1250.5);
     equal(budget.estimated, [5500, 22000]);
-    equal(budget.remaining, [15500, 75700]);
+    equal(budget.remaining, [29429, 143258]);
   });
   test(labels.cost, () => {
     const result = HK.cost.calculate({
@@ -80,7 +95,7 @@
     });
     equal(result.season, [28500, 49000]);
     equal(result.month, [2850, 4900]);
-    equal(result.threeYears, [115625, 326700]);
+    equal(result.threeYears, [144031.5, 601928]);
     equal(result.share, [5.7, 9.8]);
     equal(HK.cost.calculate({ income: 0 }).share, null);
   });

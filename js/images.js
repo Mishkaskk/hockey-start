@@ -112,13 +112,13 @@
 
   function renderSources(parent) {
     parent.replaceChildren();
-    data.entries.forEach(item => {
+    HK.element("li", ui.svgSummary, parent);
+    const item = data.entries.find(entry => !entry.fallback);
+    if (item) {
       const row = HK.element("li", undefined, parent);
       HK.element("strong", item.alt + ". ", row);
-      if (item.fallback) {
-        HK.element("span", ui.notFound, row);
-      } else attribution(item, row);
-    });
+      attribution(item, row);
+    }
   }
 
   function start() {
