@@ -4,7 +4,7 @@
   const HK = globalThis.HK = globalThis.HK || {};
   HK.data = HK.data || {};
   HK.data.config = {
-    siteVersion: "2.5.0",
+    siteVersion: "2.5.1",
     updatedAt: "16.12.2026",
     siteName: "Хоккейный старт",
     year: 2026,

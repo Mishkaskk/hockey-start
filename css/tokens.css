@@ -8,7 +8,10 @@
   --surface: #ffffff;
   --surface-soft: #eaf3f9;
   --surface-quiet: #f7fbfe;
-  --map-grid: #bfd2e180;
+  --map-attribution-bg: #ffffffeb;
+  --map-attribution-ink: #17314b;
+  --map-marker-bg: #17649d;
+  --map-marker-text: #ffffff;
   --line: #bfd2e1;
   --control-line: #647d94;
   --accent: #b42332;
@@ -107,7 +110,10 @@
   --surface: #10263b;
   --surface-soft: #17334c;
   --surface-quiet: #0c2033;
-  --map-grid: #91acc022;
+  --map-attribution-bg: #071727eF;
+  --map-attribution-ink: #eff7ff;
+  --map-marker-bg: #8dcfff;
+  --map-marker-text: #071727;
   --line: #3c5871;
   --control-line: #8da6bd;
   --accent: #c23e49;

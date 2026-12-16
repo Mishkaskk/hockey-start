@@ -221,6 +221,15 @@
     equal(outline.every(point => Array.isArray(point) && point.length === 2 && point.every(Number.isFinite)), true);
     equal(Boolean(source && source.url.includes("openstreetmap.org/relation/102269")), true);
   });
+  test(labels.mapTiles, () => {
+    const map = HK.data.choose.map;
+    const source = HK.data.choose.sources.find(entry => entry.id === "osm-map-tiles");
+    equal(typeof HK.map.start === "function" && typeof HK.map.focus === "function", true);
+    equal(map.tileUrl, "https://tile.openstreetmap.org/{z}/{x}/{y}.png");
+    equal(Boolean(source && source.url === map.attributionUrl), true);
+    equal(map.attribution.includes("OpenStreetMap") && map.attribution.includes("ODbL"), true);
+    equal(Boolean(map.offlineFile && map.offlineNetwork && map.fallbackTitle), true);
+  });
   test(labels.moscowPrices, () => {
     const records = HK.data.choose.directory.filter(record => record.showInDirectory !== false);
     const priced = records.filter(record => /\d[\d\s]*₽/.test(record.sessionPriceText));

@@ -43,7 +43,7 @@
 | Главная и счётчики | `data/home.js`, логика счётчиков — `js/home.js` |
 | Основы, термины, чек-листы и викторина | `data/basics.js`, `data/comfort.js`, `data/family.js` |
 | Позиции, навыки, упражнения и ориентиры профиля | `data/profile.js` |
-| Каталог секций Москвы, координаты схемы, дата проверки и источники | `data/choose.js`; локальный контур из OpenStreetMap — `data/moscow-outline.js` |
+| Каталог секций и карта Москвы | `data/choose.js`, `js/map.js`; улицы загружаются с тайлов OpenStreetMap только при просмотре опубликованного сайта онлайн. В `file://` и без сети остаётся локальный контур и проверенные точки (`data/moscow-outline.js`). Тайлы не включаются в офлайн-кэш. |
 | Экипировка, ценовые ориентиры и фото | `data/gear.js`, `data/prices.js`, `data/images.js`, `images/gear/` |
 | Расходы | `data/cost.js`, `data/prices.js` |
 | Помощник | `data/kb.js` |

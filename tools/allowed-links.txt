@@ -21,4 +21,5 @@ skyhockey.ru
 avangard-moscow.ru
 openstreetmap.org
 www.openstreetmap.org
+tile.openstreetmap.org
 hockey.mossport.ru

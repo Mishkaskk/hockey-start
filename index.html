@@ -344,9 +344,22 @@
         <p>Собрали адреса и контакты из открытых источников. Перед поездкой уточните, есть ли набор в группу вашего возраста и как проходят занятия.</p>
         <section class="section-map-block" aria-labelledby="section-map-title">
           <div class="section-map-heading"><div><h3 id="section-map-title" data-section-map-title></h3><p id="section-map-note" data-section-map-note></p></div><span class="map-key" aria-hidden="true" data-section-map-key></span></div>
-          <svg id="section-map" class="section-map" viewBox="0 0 600 360" role="group" aria-labelledby="section-map-title" aria-describedby="section-map-note"></svg>
-          <p class="map-attribution" data-section-map-attribution></p>
-          <div id="section-map-points" class="map-point-list"></div>
+          <div id="section-map" class="section-map" role="group" tabindex="0" aria-labelledby="section-map-title" aria-describedby="section-map-note section-map-help">
+            <div id="section-map-content" class="map-content">
+              <div id="section-map-tiles" class="map-tiles" aria-hidden="true"></div>
+              <div id="section-map-offline" class="map-offline" hidden><svg id="section-map-fallback" class="map-fallback" aria-hidden="true"></svg></div>
+              <div id="section-map-markers" class="map-marker-layer"></div>
+            </div>
+            <div class="map-controls" role="group" data-map-controls>
+              <button id="section-map-zoom-in" type="button" data-map-zoom-in>+</button>
+              <button id="section-map-zoom-out" type="button" data-map-zoom-out>−</button>
+            </div>
+            <p id="section-map-status" class="map-status" role="status" aria-live="polite"></p>
+            <div id="section-map-popup" class="map-popup" role="region" aria-live="polite" aria-atomic="true" hidden></div>
+            <a id="section-map-attribution" class="map-attribution" target="_blank" rel="noopener noreferrer"></a>
+          </div>
+          <p id="section-map-help" class="map-help"></p>
+          <div id="section-map-points" class="map-point-list" role="group"></div>
         </section>
         <div class="split">
           <label class="stack-label">Город<select id="directory-city"><option value="">Все города</option></select></label>
@@ -624,6 +637,7 @@
   <script src="js/basics.js"></script>
   <script src="js/profile.js"></script>
   <script src="js/choose.js"></script>
+  <script src="js/map.js"></script>
   <script src="js/gear.js"></script>
   <script src="js/images.js"></script>
   <script src="js/training.js"></script>
