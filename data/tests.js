@@ -18,85 +18,22 @@
     calendar: "Календарь: обязательные поля, экранирование и длина строк",
     size: "Мерки: границы и некорректные значения", empty: "Пустой вопрос",
     html: "HTML в вопросе и безопасный вывод текста", trivia: "Викторина: десять случайных вопросов без повторов",
-    moscowSections: "Секции Москвы: шесть записей и сведения о проверке",
-    moscowPrices: "Секции Москвы: только указанные цены",
+    moscowSections: "Каталог Москвы: источники, адреса и координаты схемы",
+    moscowOutline: "Схема Москвы: локальный контур и атрибуция OpenStreetMap",
+    moscowPrices: "Каталог Москвы: цены не подменяют уточнение у школы",
     moscowFallback: "Секции Москвы: неизвестные сведения",
     moscowExternalLink: "Внешняя ссылка и пометка об источнике",
-    moscowNames: [
-      "Ледовый комплекс «Южный лёд»", "Дворец спорта «Некрасовка»", "Спорткомплекс «Меридиан»",
-      "Ледовый центр «Платинум»", "Спортшколы Москомспорта (3 учреждения)", "Хоккейная школа iceDay"
-    ],
-    moscowAges: [
-      "Дети от 5 лет и взрослые до 25 лет", "Дети 6-9 лет", "Дети 10-13 и 12-15 лет; взрослые",
-      "Дети 7-11 и 12-15 лет; взрослые", "Поступить можно с 8 лет; готовиться к зачислению рекомендуется с 5 лет",
-      "от 3-4 лет, уточняйте"
-    ],
-    moscowAddresses: [
-      "улица Маршала Савицкого, дом 7", "улица Покровская, дом 22",
-      "Рязанский проспект, дом 7, корпус 2", "Зеленоград, корпус 2045", "Уточняйте в секции",
-      "Большая Очаковская, 2 ст. 23; Мологвардейская, 63"
-    ],
-    moscowFreeDetails: [
-      ["Запись", "Круглогодично при наличии свободных мест через портал «Московский спорт»."],
-      ["Просмотр", "Уточняйте в секции"], ["Документы", "Уточняйте в секции"],
-      ["Расписание", "Уточняйте в секции"], ["Прокат", "Уточняйте в секции"], ["Группа для новичков", "Уточняйте в секции"]
-    ],
-    moscowSchoolDetails: [
-      ["Условия", "Вступительные испытания."], ["Запись", "Через портал «Московский спорт»."],
-      ["Стоимость", "Уточняйте в секции"], ["Экипировка", "Уточняйте в секции"],
-      ["Расписание", "Уточняйте в секции"], ["Группа для новичков", "Уточняйте в секции"]
-    ],
-    moscowIcedayDetails: [
-      ["Формат", "Групповые тренировки: 45 минут на пластиковом льду и 60 минут льда."],
-      ["Группа", "Мини-группы 6-8 человек; на льду минимум 4 тренера."],
-      ["Экипировка", "На занятие нужен полный комплект экипировки и форма для ОФП; экипировка своя."],
-      ["Пробное занятие", "Есть; 1 000 ₽."], ["Цены", "В других источниках цены отличаются, уточняйте на сайте школы."],
-      ["Адреса и набор", "Адреса и набор уточняйте на сайте школы."], ["Расписание", "Уточняйте на сайте школы."],
-      ["Договор", "Уточняйте на сайте школы."], ["Оплата", "Уточняйте на сайте школы."]
-    ],
-    moscowSourceUrls: [
-      "https://www.mos.ru/news/item/162947073/", "https://sport.mos.ru/sections",
-      "https://sport.mos.ru/schools", "https://iceday.club/czeny", "https://findsport.ru", "https://inring.ru",
-      "https://forma.hockey/catalog/vratar/", "https://forma.hockey/catalog/",
-      "https://reeform.ccm.ru/catalog/zashchita/", "https://reeform.ccm.ru/catalog/konki/",
-      "https://reeform.ccm.ru/catalog/shchitki/", "https://reeform.ccm.ru/catalog/klyushki/",
-      "https://forma.hockey/catalog/zashchita/shlem_igroka_s_maskoy/", "https://reeform.ccm.ru/catalog/shlemy_s_maskoy/",
-      "https://forma.hockey/catalog/odezhda/gamashi_i_reytuzy/", "https://reeform.ccm.ru/catalog/gamashi_dzhersi/",
-      "https://forma.hockey/catalog/zashchita/zashchita_pakha/", "https://reeform.ccm.ru/catalog/zashchita_pakha/",
-      "https://forma.hockey/catalog/zashchita/zashchita_shei/",
-      "https://zaryad-hockey.com/catalog/ekipirovka/"
-    ],
-    moscowSourceIds: [
-      ["mos-article", "mos-sections"], ["mos-article", "mos-sections"], ["mos-article", "mos-sections"],
-      ["mos-article", "mos-sections"], ["mos-article", "mos-schools"], ["iceday-prices", "findsport", "inring"]
-    ],
-    moscowSourceNote: "Источник от 01.12.2025, условия могли измениться.",
-    moscowExternalNote: "откроется внешний сайт",
-    moscowFreePrice: "0 ₽ за занятия; экипировка отдельно.",
-    moscowUnknownPrice: "Уточняйте в секции",
     moscowFallbackText: "Уточняйте в секции",
-    moscowIcedayPrices: [["Пробное", 1000], ["Разовое", 2000], ["4 занятия", 6800]],
-    moscowSchools: [
-      "Московская академия хоккея", "Московская комплексная спортивная школа «Зеленоград»",
-      "Московская комплексная спортивная школа олимпийского резерва «Запад»"
-    ],
-    moscowDate: "13.12.2026",
-    moscowCheckMethod: "По открытым источникам в интернете (не звонок)",
-    moscowCoachCheck: "без указания",
     moscowChat: [
-      ["Какие бесплатные хоккейные секции Департамента спорта есть в Москве?", "moscow-free-list"],
-      ["Как записаться в бесплатную секцию Москвы?", "moscow-free-signup"],
-      ["С какого возраста принимают в Южный лёд?", "moscow-south-age"],
-      ["Какой возраст в Некрасовке?", "moscow-nekrasovka-age"],
-      ["Какой возраст в Меридиане?", "moscow-meridian-age"],
-      ["Какой возраст в Платинуме?", "moscow-platinum-age"],
-      ["С какого возраста поступают в спортшколу Москомспорта?", "moscow-schools-age"],
-      ["Какие три спортивные школы Москомспорта указаны?", "moscow-schools-list"],
-      ["Сколько стоят занятия в iceDay?", "moscow-iceday-prices"],
-      ["Сколько стоит пробное занятие iceDay?", "moscow-iceday-trial"],
-      ["Нужна ли своя экипировка в iceDay?", "moscow-iceday-equipment"],
-      ["Как проходят групповые тренировки в iceDay?", "moscow-iceday-format"],
-      ["Какие адреса iceDay указаны?", "moscow-iceday-addresses"]
+      ["Где посмотреть хоккейные секции Москвы?", "moscow-directory"],
+      ["С какого возраста поступают в московскую спортшколу по хоккею?", "moscow-sportschool-age"],
+      ["Занятия в государственных хоккейных школах бесплатные?", "moscow-sportschool-price"],
+      ["Как узнать о наборе в хоккейную спортшколу?", "moscow-signup"],
+      ["Сколько стоит секция «Реванш»?", "moscow-revansh"],
+      ["Сколько стоит HOCKEY STAR?", "moscow-hockey-star"],
+      ["Сколько стоит первое занятие SKY HOCKEY?", "moscow-sky"],
+      ["Сколько стоит пакет IHS MHL?", "moscow-ihs"],
+      ["Кого сейчас набирает школа «Авангард»?", "moscow-avangard"]
     ],
     chat: [
       ["Как начать?", "start"], ["Как мерить коньки?", "skates"], ["Во сколько обойдется форма?", "cost"],

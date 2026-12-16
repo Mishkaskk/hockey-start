@@ -1,0 +1,138 @@
+/* Небольшой слой визуальной иерархии «маршрут по катку». Все цвета заданы в tokens.css. */
+:where(.inner-page) {
+  --page-gutter: clamp(1rem, 3vw, 2rem);
+}
+
+.inner-page > h1 {
+  font-family: var(--font-display);
+  letter-spacing: -.035em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.inner-page > .intro,
+.inner-page > p.intro {
+  max-width: 46rem;
+  padding: .8rem 1rem;
+  border-radius: var(--radius-md);
+  color: var(--muted);
+  background: var(--surface-soft);
+}
+
+.home-block {
+  scroll-margin-top: calc(var(--header-offset) + 1rem);
+}
+
+.panel,
+.card,
+.directory-card,
+.steps li {
+  border-radius: var(--radius-lg);
+}
+
+.panel > :is(h2, h3),
+.home-block > :is(h2, h3) {
+  text-wrap: balance;
+}
+
+.directory-card {
+  padding: 1rem;
+  background: var(--surface-quiet);
+}
+
+.directory-card:focus-visible,
+.map-marker:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.section-map-block {
+  display: grid;
+  gap: .75rem;
+  padding: clamp(.85rem, 2vw, 1.25rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-quiet);
+}
+
+.section-map-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .75rem;
+}
+
+.section-map-heading h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.08rem;
+}
+
+.section-map-heading p,
+.map-attribution {
+  margin: .25rem 0 0;
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+
+.map-key {
+  flex: 0 0 auto;
+  padding: .3rem .6rem;
+  border-radius: var(--radius-pill);
+  color: var(--accent-blue-text);
+  background: var(--accent-tint-blue);
+  font-size: .78rem;
+  font-weight: 700;
+}
+
+.section-map {
+  display: block;
+  width: 100%;
+  max-height: 28rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.section-map[hidden] { display: none; }
+.map-ground { fill: var(--surface); }
+.map-grid-line { stroke: var(--map-grid); stroke-width: 1; }
+.map-city-outline { fill: var(--surface-soft); stroke: var(--line); stroke-width: 2; stroke-linejoin: round; }
+.map-axis-label { fill: var(--muted); font: 10px var(--font-body); }
+.map-marker { cursor: pointer; }
+.map-marker-disc { fill: var(--strong); stroke: var(--accent-blue); stroke-width: 3; }
+.map-marker-number { fill: var(--on-strong); font: 700 10px var(--font-body); pointer-events: none; }
+.map-marker:focus .map-marker-disc { stroke: var(--focus); stroke-width: 5; }
+
+.map-point-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+}
+
+.map-point-button {
+  min-height: 2.5rem;
+  max-width: 100%;
+  padding: .35rem .7rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  color: var(--ink);
+  background: var(--surface);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.map-point-button:hover { border-color: var(--focus); background: var(--highlight); }
+
+@media (max-width: 480px) {
+  .section-map-heading { display: grid; }
+  .map-key { justify-self: start; }
+  .map-point-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .map-point-button { border-radius: var(--radius-sm); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-map,
+  .directory-card,
+  .map-point-button { scroll-behavior: auto !important; }
+}

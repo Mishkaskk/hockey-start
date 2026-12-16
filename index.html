@@ -37,6 +37,7 @@
   <title>Хоккейный старт</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/polish.css">
 </head>
 <body>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"><span id="scroll-progress-fill"></span></div>
@@ -340,7 +341,13 @@
       </div>
       <article class="panel home-block form-stack directory" id="section-directory">
         <h2>Каталог секций</h2>
-        <p>Каталог содержит записи о секциях Москвы. Наличие мест, возраст набора и другие условия уточняйте в секции.</p>
+        <p>Собрали адреса и контакты из открытых источников. Перед поездкой уточните, есть ли набор в группу вашего возраста и как проходят занятия.</p>
+        <section class="section-map-block" aria-labelledby="section-map-title">
+          <div class="section-map-heading"><div><h3 id="section-map-title" data-section-map-title></h3><p id="section-map-note" data-section-map-note></p></div><span class="map-key" aria-hidden="true" data-section-map-key></span></div>
+          <svg id="section-map" class="section-map" viewBox="0 0 600 360" role="group" aria-labelledby="section-map-title" aria-describedby="section-map-note"></svg>
+          <p class="map-attribution" data-section-map-attribution></p>
+          <div id="section-map-points" class="map-point-list"></div>
+        </section>
         <div class="split">
           <label class="stack-label">Город<select id="directory-city"><option value="">Все города</option></select></label>
           <label class="stack-label">Тип<select id="directory-type"><option value="">Все типы</option></select></label>
@@ -597,6 +604,7 @@
   <script src="data/basics.js"></script>
   <script src="data/profile.js"></script>
   <script src="data/prices.js"></script>
+  <script src="data/moscow-outline.js"></script>
   <script src="data/choose.js"></script>
   <script src="data/gear.js"></script>
   <script src="data/images.js"></script>

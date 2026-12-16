@@ -190,33 +190,43 @@
     });
   }
   test(labels.moscowSections, () => {
-    const records = HK.data.choose.directory;
-    equal(records.map(record => record.name), labels.moscowNames);
-    equal(records.map(record => record.age), labels.moscowAges);
-    equal(records.map(record => record.address), labels.moscowAddresses);
-    equal(records.map(record => record.category), [
-      "Бесплатная секция Департамента спорта Москвы", "Бесплатная секция Департамента спорта Москвы",
-      "Бесплатная секция Департамента спорта Москвы", "Бесплатная секция Департамента спорта Москвы",
-      "Бюджетная", "Коммерческая"
-    ]);
-    equal(records.map(record => record.checkDate), Array(records.length).fill(labels.moscowDate));
-    equal(records.map(record => record.checkMethod), Array(records.length).fill(labels.moscowCheckMethod));
-    equal(records.map(record => record.coachCheck), Array(records.length).fill(labels.moscowCoachCheck));
-    equal(records.slice(0, 4).map(record => record.sessionPriceText), Array(4).fill(labels.moscowFreePrice));
-    equal(records.slice(0, 4).map(record => record.details), Array(4).fill(labels.moscowFreeDetails));
-    equal(records[4].sessionPriceText, labels.moscowUnknownPrice);
-    equal(records[4].institutions, labels.moscowSchools);
-    equal(records[4].details, labels.moscowSchoolDetails);
-    equal(records[5].details, labels.moscowIcedayDetails);
-    equal(records.map(record => record.sourceIds), labels.moscowSourceIds);
-    equal(HK.data.choose.sources.map(source => source.url), labels.moscowSourceUrls);
-    equal(HK.data.choose.sources[0].note, labels.moscowSourceNote);
-    equal(HK.data.choose.externalNote, labels.moscowExternalNote);
+    const data = HK.data.choose;
+    const records = data.directory.filter(record => record.showInDirectory !== false);
+    const sourceIds = new Set(data.sources.map(source => source.id));
+    equal(records.length >= 20, true);
+    equal(new Set(records.map(record => record.id)).size, records.length);
+    records.forEach(record => {
+      equal(Boolean(record.name && record.address && record.age && record.sessionPriceText && record.checkDate), true);
+      equal(record.city, "Москва");
+      equal(record.sourceIds.length > 0 && record.sourceIds.every(id => sourceIds.has(id)), true);
+      equal(Array.isArray(record.details), true);
+      if (record.coordinates) {
+        equal(record.coordinates.length, 2);
+        equal(record.coordinates.every(Number.isFinite), true);
+        equal(record.coordinates[0] > 55.3 && record.coordinates[0] < 56, true);
+        equal(record.coordinates[1] > 37.2 && record.coordinates[1] < 38, true);
+        equal(record.sourceIds.includes("osm-geocoding"), true);
+      }
+    });
+    equal(records.some(record => record.id === "spartak" && record.coordinates), true);
+    equal(records.some(record => record.id === "moskvichka" && !record.coordinates), true);
+    ["south-ice", "nekrasovka", "meridian", "platinum", "iceday", "mossport-schools"].forEach(id => {
+      equal(data.directory.find(record => record.id === id).showInDirectory, false);
+    });
+  });
+  test(labels.moscowOutline, () => {
+    const outline = HK.data.moscowOutline;
+    const source = HK.data.choose.sources.find(entry => entry.id === "osm-city-outline");
+    equal(Array.isArray(outline) && outline.length > 20, true);
+    equal(outline.every(point => Array.isArray(point) && point.length === 2 && point.every(Number.isFinite)), true);
+    equal(Boolean(source && source.url.includes("openstreetmap.org/relation/102269")), true);
   });
   test(labels.moscowPrices, () => {
-    const records = HK.data.choose.directory;
-    equal(records[5].prices.map(({ label, amount }) => [label, amount]), labels.moscowIcedayPrices);
-    equal(records[5].prices.map(price => price.currency), Array(3).fill("RUB"));
+    const records = HK.data.choose.directory.filter(record => record.showInDirectory !== false);
+    const priced = records.filter(record => /\d[\d\s]*₽/.test(record.sessionPriceText));
+    equal(priced.length >= 4, true);
+    equal(records.filter(record => record.sessionPriceText.includes("не указана")).length >= 10, true);
+    equal(records.every(record => record.sessionPriceText !== "0 ₽ за занятия; экипировка отдельно."), true);
   });
   for (const [question, id] of labels.moscowChat) {
     test(question, async () => {

@@ -5,6 +5,7 @@
   const { element, formatRubles } = HK;
   const byId = id => document.getElementById(id);
   const maxSections = 3;
+  const svgNS = "http:" + "//www.w3.org/2000/svg";
   const sourceById = Object.fromEntries(data.sources.map(source => [source.id, source]));
   const recordById = Object.fromEntries(data.directory.map(record => [record.id, record]));
   const missing = "Уточняйте в секции";
@@ -22,6 +23,83 @@
     return value.filter(section => section && Number.isSafeInteger(section.id) && section.id > 0 &&
       typeof section.name === "string" && Object.prototype.hasOwnProperty.call(data.types, section.type))
       .slice(0, maxSections);
+  }
+
+  function svgNode(tag, attrs, parent, label) {
+    const node = document.createElementNS(svgNS, tag);
+    Object.entries(attrs || {}).forEach(([name, value]) => node.setAttribute(name, String(value)));
+    if (label) node.textContent = label;
+    parent.appendChild(node);
+    return node;
+  }
+
+  function drawDirectoryMap(records, list) {
+    const svg = byId("section-map");
+    const pointList = byId("section-map-points");
+    svg.replaceChildren();
+    pointList.replaceChildren();
+    const pinned = records.filter(record => Array.isArray(record.coordinates) &&
+      record.coordinates.length === 2 && record.coordinates.every(Number.isFinite));
+    if (!pinned.length) {
+      svg.hidden = true;
+      byId("section-map-note").textContent = data.map.empty;
+      return;
+    }
+    svg.hidden = false;
+    byId("section-map-note").textContent = data.map.note;
+    svgNode("rect", { x: 0, y: 0, width: 600, height: 360, rx: 18, class: "map-ground" }, svg);
+    const outline = Array.isArray(HK.data.moscowOutline) ? HK.data.moscowOutline.filter(point =>
+      Array.isArray(point) && point.length === 2 && point.every(Number.isFinite)) : [];
+    const lats = pinned.map(record => record.coordinates[0]).concat(outline.map(point => point[1]));
+    const lons = pinned.map(record => record.coordinates[1]).concat(outline.map(point => point[0]));
+    const latPad = Math.max((Math.max(...lats) - Math.min(...lats)) * .035, .01);
+    const lonPad = Math.max((Math.max(...lons) - Math.min(...lons)) * .035, .015);
+    const minLat = Math.min(...lats) - latPad;
+    const maxLat = Math.max(...lats) + latPad;
+    const minLon = Math.min(...lons) - lonPad;
+    const maxLon = Math.max(...lons) + lonPad;
+    const x0 = 38, x1 = 562, y0 = 28, y1 = 326;
+    const project = (lon, lat) => ({
+      x: x0 + (lon - minLon) / (maxLon - minLon) * (x1 - x0),
+      y: y0 + (maxLat - lat) / (maxLat - minLat) * (y1 - y0)
+    });
+    if (outline.length > 2) {
+      const points = outline.map(([lon, lat]) => {
+        const point = project(lon, lat);
+        return point.x.toFixed(1) + "," + point.y.toFixed(1);
+      }).join(" ");
+      svgNode("polygon", { points, class: "map-city-outline" }, svg);
+    }
+    for (let i = 0; i <= 4; i += 1) {
+      const x = x0 + (x1 - x0) * i / 4;
+      const y = y0 + (y1 - y0) * i / 4;
+      svgNode("line", { x1: x, y1: y0, x2: x, y2: y1, class: "map-grid-line" }, svg);
+      svgNode("line", { x1: x0, y1: y, x2: x1, y2: y, class: "map-grid-line" }, svg);
+      svgNode("text", { x, y: 347, "text-anchor": "middle", class: "map-axis-label" }, svg, (minLon + (maxLon - minLon) * i / 4).toFixed(2));
+      svgNode("text", { x: 4, y: y + 4, "text-anchor": "start", class: "map-axis-label" }, svg, (maxLat - (maxLat - minLat) * i / 4).toFixed(2));
+    }
+    const pointFor = record => project(record.coordinates[1], record.coordinates[0]);
+    function openRecord(record) {
+      const card = byId("directory-card-" + record.id);
+      if (!card) return;
+      card.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+      card.focus({ preventScroll: true });
+    }
+    pinned.forEach((record, index) => {
+      const point = pointFor(record);
+      const marker = svgNode("g", { class: "map-marker", transform: "translate(" + point.x + " " + point.y + ")", tabindex: "0", role: "button", "aria-label": data.map.markerPrefix + record.name + data.map.markerSuffix }, svg);
+      svgNode("circle", { r: 12, class: "map-marker-disc" }, marker);
+      svgNode("text", { y: 4, "text-anchor": "middle", class: "map-marker-number" }, marker, String(index + 1));
+      svgNode("title", {}, marker, record.name);
+      marker.addEventListener("click", () => openRecord(record));
+      marker.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openRecord(record); }
+      });
+      const button = element("button", (index + 1) + ". " + record.name, pointList);
+      button.type = "button";
+      button.className = "map-point-button";
+      button.addEventListener("click", () => openRecord(record));
+    });
   }
 
   function buildComparison(sections) {
@@ -59,21 +137,31 @@
     const city = byId("directory-city");
     const type = byId("directory-type");
     const list = byId("directory-list");
-    const cities = new Set(data.directory.map(record => record.city));
+    byId("section-map-title").textContent = data.map.title;
+    byId("section-map-note").textContent = data.map.note;
+    byId("section-map-points").setAttribute("aria-label", data.map.pointsLabel);
+    byId("section-map").setAttribute("aria-labelledby", "section-map-title");
+    document.querySelector("[data-section-map-key]").textContent = data.map.key;
+    document.querySelector("[data-section-map-attribution]").textContent = data.map.attribution;
+    const directoryRecords = data.directory.filter(record => record.showInDirectory !== false);
+    const cities = new Set(directoryRecords.map(record => record.city));
     cities.forEach(cityName => { element("option", cityName, city).value = cityName; });
-    [...new Set(data.directory.map(record => record.category))].forEach(category => {
+    [...new Set(directoryRecords.map(record => record.category))].forEach(category => {
       element("option", category, type).value = category;
     });
     function render() {
       list.replaceChildren();
-      const matches = data.directory.filter(record =>
+      const matches = directoryRecords.filter(record =>
         (!city.value || city.value === record.city) && (!type.value || type.value === record.category)
       );
+      drawDirectoryMap(matches, list);
       byId("directory-count").textContent = matches.length
         ? "Найдено: " + matches.length
         : "В подборке нет секций с такими фильтрами.";
       matches.forEach(record => {
         const card = element("article", undefined, list);
+        card.id = "directory-card-" + record.id;
+        card.tabIndex = -1;
         card.className = "directory-card form-stack";
         element("p", record.city + " · " + record.category, card).className = "directory-meta";
         element("h3", record.name, card);
