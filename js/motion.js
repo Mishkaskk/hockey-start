@@ -209,6 +209,7 @@
       });
     },
     route(section) {
+      if (HK.experience) HK.experience.route(section);
       if (section.dataset.route === "home") {
         enter(section.querySelector("h1"), 0, 12, 35);
         enter(section.querySelector(".hero .primary"), 0, 12, 65);

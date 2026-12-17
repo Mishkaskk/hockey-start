@@ -1,0 +1,190 @@
+/* Динамика ледовой сцены и спокойные микровзаимодействия. Цвета берутся из tokens.css. */
+.hero {
+  isolation: isolate;
+  overflow: hidden;
+  background-image:
+    linear-gradient(138deg, var(--clear) 70%, var(--hero-stripe) 70%, var(--clear) 88%),
+    radial-gradient(ellipse at 86% 30%, var(--hero-glow), var(--strong) 70%);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -24% -8% -24% 40%;
+  border-radius: 50%;
+  background: repeating-radial-gradient(ellipse at center,
+    var(--clear) 0 2.25rem, var(--rink-stripe) 2.3rem 2.36rem, var(--clear) 2.42rem 3.45rem);
+  opacity: .8;
+  transform: rotate(-17deg) scale(1.08);
+  pointer-events: none;
+}
+
+.hero-art {
+  z-index: 1;
+  perspective: 900px;
+  transform-style: preserve-3d;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.hero-art.is-following { transition-duration: 0s; }
+
+.hero-art::before,
+.hero-art::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  width: 92%;
+  height: 35%;
+  border: 1px solid var(--rink-edge);
+  border-radius: 50%;
+  opacity: .46;
+  pointer-events: none;
+}
+
+.hero-art::before {
+  top: 24%;
+  transform: translateX(-50%) rotateX(68deg) translateZ(-2rem);
+  box-shadow: 0 0 1.6rem var(--rink-glass);
+}
+
+.hero-art::after {
+  bottom: 3%;
+  width: 75%;
+  height: 20%;
+  border-color: var(--rink-bright);
+  opacity: .22;
+  transform: translateX(-50%) rotateX(68deg) translateZ(-3rem);
+}
+
+.hero-art .rink {
+  transform: rotateX(17deg) rotateZ(-7deg) translateZ(1rem);
+  transform-style: preserve-3d;
+  border-color: var(--rink-bright);
+  background:
+    repeating-linear-gradient(165deg, var(--clear) 0 17px, var(--rink-stripe) 18px 19px),
+    radial-gradient(ellipse at 50% 45%, var(--rink-glass), var(--clear) 68%),
+    var(--rink-glass);
+  box-shadow: 0 1.3rem 2.2rem var(--shadow-heavy),
+    0 .15rem 0 var(--rink-edge), inset 0 0 1.8rem var(--rink-glass);
+}
+
+.hero-art .rink-line { box-shadow: 0 0 .7rem var(--rink-glass); }
+.hero-art .rink-center { box-shadow: 0 0 .8rem var(--rink-red-halo); }
+.hero-art .rink-circle { box-shadow: 0 0 1rem var(--rink-red-halo); }
+.hero-art .puck {
+  z-index: 2;
+  background: var(--strong);
+  box-shadow: 0 0 0 .24rem var(--accent-tint-blue),
+    0 .3rem .6rem var(--shadow-heavy), 0 0 1rem var(--rink-bright);
+  transform: translate(-50%, -50%) translateZ(1.8rem);
+}
+
+.hero-art.is-intro .puck {
+  animation: hk-puck-cross 900ms var(--ease-out) both;
+}
+
+.hero-jersey { box-shadow: 0 .25rem .8rem var(--shadow-heavy); }
+.hero-copy h1 { text-shadow: 0 .08em .5em var(--shadow-heavy); }
+.hero-copy > p { text-wrap: pretty; }
+
+.home-scoreboard {
+  position: relative;
+  overflow: hidden;
+  background-image: linear-gradient(110deg, var(--surface) 64%, var(--accent-tint-blue));
+}
+
+.home-scoreboard::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan), var(--accent));
+  opacity: .7;
+}
+
+.home-scoreboard h2,
+.home-shortcuts h2,
+.home-block > h2 { letter-spacing: -.025em; }
+
+.scoreboard-cell {
+  box-shadow: inset 0 1px 0 var(--surface), 0 .25rem .65rem var(--shadow);
+  transition: transform var(--dur-base) var(--ease-out), background-color var(--dur-theme) linear;
+}
+
+.home-shortcut {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-image: linear-gradient(145deg, var(--surface), var(--surface-quiet));
+}
+
+.home-shortcut::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 9rem;
+  aspect-ratio: 1;
+  right: -3rem;
+  bottom: -5.5rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.3rem var(--clear), 0 0 0 1.35rem var(--line),
+    0 0 0 2.7rem var(--clear), 0 0 0 2.75rem var(--line);
+  opacity: .34;
+  transform: translateZ(0);
+  pointer-events: none;
+}
+
+.home-shortcut .card-icon {
+  transition: transform var(--dur-base) var(--ease-spring),
+    background-color var(--dur-theme) linear;
+}
+
+.home-shortcut:hover .card-icon,
+.home-shortcut:focus-visible .card-icon { transform: translateY(-3px) rotate(-5deg); }
+
+.home-start-card {
+  background-image: linear-gradient(112deg, var(--surface), var(--accent-tint-cyan));
+}
+
+.route-transition::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, var(--clear) 24%, var(--transition-blue) 49%,
+    var(--transition-red) 50%, var(--clear) 73%);
+  opacity: .68;
+  transform: skewX(-12deg) scaleX(.7);
+  pointer-events: none;
+}
+
+.route-transition-rink { transform: perspective(800px) rotateX(9deg); }
+
+@keyframes hk-puck-cross {
+  0% { opacity: .35; transform: translate(-50%, -50%) translateX(calc(-1 * clamp(3rem, 11vw, 8rem))) translateZ(1.8rem) rotate(-15deg); }
+  18% { opacity: 1; }
+  50% { transform: translate(-50%, -50%) translateX(0) translateZ(2.8rem) rotate(0); }
+  100% { opacity: 1; transform: translate(-50%, -50%) translateX(clamp(3rem, 11vw, 8rem)) translateZ(1.8rem) rotate(15deg); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-shortcut:hover { box-shadow: 0 .7rem 1.5rem var(--shadow-heavy); }
+}
+
+@media (max-width: 40rem) {
+  .hero::before { inset: -6% -30% -10% 27%; opacity: .48; }
+  .hero-art { width: min(94%, 25rem); }
+  .hero-art .rink { transform: rotateX(12deg) rotateZ(-5deg) translateZ(.4rem); }
+  .hero-art::before { top: 25%; height: 30%; }
+  .hero-art::after { bottom: 4%; }
+  .home-scoreboard { background-image: linear-gradient(145deg, var(--surface), var(--accent-tint-blue)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-art, .scoreboard-cell, .home-shortcut .card-icon { transition: none; }
+  .hero-art.is-intro .puck { animation: none; }
+}
+
+:root[data-animations="off"] .hero-art.is-intro .puck { animation: none; }

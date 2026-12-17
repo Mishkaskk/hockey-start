@@ -4,8 +4,8 @@
   const HK = globalThis.HK = globalThis.HK || {};
   HK.data = HK.data || {};
   HK.data.config = {
-    siteVersion: "2.5.1",
-    updatedAt: "16.12.2026",
+    siteVersion: "2.5.2",
+    updatedAt: "17.12.2026",
     siteName: "Хоккейный старт",
     year: 2026,
     author: "Савельев Михаил",
